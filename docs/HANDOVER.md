@@ -2,7 +2,7 @@
 
 For whoever (person or agent) continues this project from `~/Developer/Operation`.
 Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `ROADMAP.md` →
-`design-system/README.md` → `ARCHITECTURE.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
+`design-system/README.md` → `ARCHITECTURE.md` → `migration/m5/README.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
 `migration/relocation/RELOCATION-REPORT.md`.
 
 ## Where things stand (2026-12-20)
@@ -12,10 +12,11 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 - M0, M1, M2, M3 and **M3.5 approved** (M3.5 on 2026-12-20); relocation complete. The approved
   design specification is in `docs/design-system/` (decisions DS-01 … DS-18 in `README.md` §5,
   six with conditions).
-- **M4 (dashboard shell and widgets):** functional and technical results accepted (`880806c`).
-  **M4.1** (harness removal, production E2E, visual refinement) delivered; evidence in
-  `docs/migration/m4/` and `docs/migration/m4.1/`. **Final M4 visual approval is pending. Do not
-  begin M5 until the owner gives it.**
+- **M4 (dashboard shell and widgets):** functional and technical completion approved (`880806c`,
+  M4.1 `6503a6a`); evidence in `docs/migration/m4/` and `docs/migration/m4.1/`. Final integrated
+  visual acceptance follows M6.
+- **M5 (ECharts analytics):** delivered, evidence in `docs/migration/m5/`. **Awaiting owner
+  approval. Do not begin M6 until the owner gives it.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
   (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
   uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
@@ -25,10 +26,11 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   English localization (`core/i18n`, `public/assets/i18n`); contracts in
   `docs/migration/m3/README.md`.
 - The app renders the M4 dashboard (`src/app/features/dashboard/`, `src/app/visualization/components/`)
-  on the approved design system (`src/styles/tokens/`). Charts (M5) and the 3D scene (M6) are
-  labelled placeholders. The M3 integration harness was removed in M4.1.
+  on the approved design system (`src/styles/tokens/`). Analytics charts are ECharts (M5,
+  `src/app/shared/charts/`); the 3D scene (M6) is a labelled placeholder. The M3 integration
+  harness was removed in M4.1.
 - Root dependencies installed (588 packages) from the committed lockfile; no new dependencies in
-  M4/M4.1. Builds, unit tests (623) and E2E tests (17, development and production) are green.
+  M4–M5. Builds, unit tests (687) and E2E tests (22, development and production) are green.
 - Bundled third-party assets (fonts, icons) are listed in `THIRD-PARTY-NOTICES.md`; the
   "Uicons by Flaticon" credit in the help popover must stay.
 
@@ -52,11 +54,12 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `7e6e3c0` | Original JPEG uploads of Design 02 / Design 03 (`design-0{2,3}-original.jpg`) |
 | `4b1ea85` | Design specification revised per the owner's conditions (DS-01, 06, 09, 11, 13, 18); M3.5 marked approved |
 | `880806c` | M4 dashboard shell and widgets, tokens, fonts, icons, tests, screenshots and evidence (`docs/migration/m4/`) |
-| M4.1 commit | Harness removal, production E2E, stylesheet warning fix, visual refinement, evidence (`docs/migration/m4.1/`) |
+| `6503a6a` | M4.1 harness removal, production E2E, stylesheet warning fix, visual refinement, evidence (`docs/migration/m4.1/`) |
+| M5 commit | ECharts directive and runtime, analytics charts, tests, screenshots and evidence (`docs/migration/m5/`) |
 
 ## Before doing anything else
 
-1. M4/M4.1 are delivered; **do not begin M5 until the owner gives final M4 visual approval.**
+1. M5 is delivered; **do not begin M6 until the owner approves M5.**
 2. Later milestones follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Open M4 items are listed
    in `docs/migration/m4/README.md` → Deferred / outstanding.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the
@@ -109,7 +112,7 @@ only `legacy/node_modules`.
 
 ## Known open items
 
-- Disk: 8.0–10 GiB free during M4.1 (system fluctuation); 8 GiB safety threshold. Avoid further downloads; free
+- Disk: 8.2–8.6 GiB free during M5 (system fluctuation); 8 GiB safety threshold. Avoid further downloads; free
   space before the asset- and browser-heavy milestones. The full legacy regression has been
   deferred since M2; E2E runs against both the development server and the production build (M4.1).
 - Translation files are generated (`npm run i18n:extract`); add non-legacy keys to

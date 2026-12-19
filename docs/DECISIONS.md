@@ -68,6 +68,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | M4 technical decisions D-M4-01 … D-M4-07 below. M4 delivered, awaiting owner approval. | M4 implementation |
 | 2026-12-20 | M4 functional and technical results accepted (`880806c`); final visual acceptance pending. M4.1 authorized: harness removal (with `harness.notice` and its 4 tests, after confirming equivalent coverage), desktop visual verification, limited refinement against Design 02 without redesigning the identity, production stylesheet warning, production E2E with existing tools. No ECharts/Three.js, no M5. | Owner M4.1 instructions |
 | 2026-12-20 | M4.1 decisions D-M4.1-01 … D-M4.1-03 below. | M4.1 implementation |
+| 2026-12-20 | M4/M4.1 functional and technical completion approved (`6503a6a`); final integrated visual acceptance after M6. M5 authorized: interactive analytics with the existing `echarts` dependency through a reusable directive; actual store data only (no generated history or invented metrics); keep effective widgets; Arabic/English with LTR time axes; no other chart libraries, no budget increases, no Three.js/globe, no M6. | Owner M5 instructions |
+| 2026-12-20 | M5 decisions D-M5-01 … D-M5-08 below. M5 delivered, awaiting owner approval. | M5 implementation |
 
 ## M1 technical decisions
 
@@ -254,6 +256,39 @@ packages.
 **D-M4.1-03 — Content-sized incident context.** The context and recent-actions cards size to their
 content with internal scrolling; the incident feed keeps a minimum share of the column. KPI tiles
 show the green threshold from `KPI_THRESHOLDS` as "Target", formatted as an LTR fragment.
+
+## M5 technical decisions
+
+**D-M5-01 — In-house chart directive over a lazy, tree-shaken runtime.** `[omcChart]`
+(`shared/charts/chart.directive.ts`) instead of a wrapper library (no new dependency). Only
+`shared/charts/echarts-runtime.ts` imports ECharts; it registers line, bar, pie and gauge series,
+grid and tooltip components and the SVG renderer, and is loaded by dynamic import after first
+render (lazy chunk, initial bundle +14.86 kB).
+
+**D-M5-02 — SVG renderer.** Crisp text at every UI scale, DOM-inspectable output for tests and
+E2E, works in jsdom unit tests; the six small charts do not need canvas performance.
+
+**D-M5-03 — Charts are left-to-right in both languages.** Chart hosts carry `dir="ltr"` (DS-16:
+time runs left to right). Text inside the SVG is still shaped as Arabic; tooltips set their own
+direction from the language.
+
+**D-M5-04 — Relative time axes.** Traffic shows "n min ago" (labels every 15 min) and attacks
+"n h ago" / "Now" from `FormatService` and translation keys. The legacy chart's fixed 22:00–22:45
+labels were placeholders, not sample times, and are not reproduced.
+
+**D-M5-05 — Attack bars are relative.** `attackBars` holds relative activity (0.08–1), not
+counts; bars and tooltips show the share of the peak hour. Counts are only shown where the store
+has them (`attackStats`).
+
+**D-M5-06 — Gauge display ranges.** Availability 90–100 %, response time 0–600 ms (twice the
+warning threshold), utilization 0–100 %. Presentation only: status and colour come from
+`kpiStatus()` / `KPI_STATUS_COLOR`, threshold bands from `KPI_THRESHOLDS`.
+
+**D-M5-07 — Widgets kept without ECharts.** Critical service availability keeps its labelled
+progress bars and the summary numbers stay text; a chart would add no information.
+
+**D-M5-08 — Chart typography follows the UI scale.** Axis and tooltip text use the caption/body
+sizes times `--omc-ui-scale` (read by `UiScale`) with the 12 px floor of the typography tokens.
 
 ## Decisions not available
 

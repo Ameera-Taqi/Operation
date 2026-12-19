@@ -41,8 +41,14 @@
     </div>
 
     <div class="dist">
-      <div class="donut" role="img" [attr.aria-label]="i18n.translate('dist.title') + ': ' + ringLabel()">
-        <div class="ring" [style.background]="ring()"></div>
+      <div class="donut">
+        <div
+          class="ring"
+          data-testid="chart"
+          data-chart="distribution"
+          [omcChart]="ring()"
+          [omcChartLabel]="i18n.translate('dist.title') + ': ' + ringLabel()"
+        ></div>
         <div class="center">
           <span class="pct omc-num" data-testid="health-pct">{{ format.number(monitoring.healthPct()) }}%</span>
           <span class="center-label">{{ i18n.translate('dist.center') }}</span>

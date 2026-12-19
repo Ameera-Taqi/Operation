@@ -35,7 +35,13 @@
     "legend.title": "دليل الرموز",
     "data.readonly": "عرض للقراءة فقط",
     "traffic.latest": "آخر قيمة",
-    "kpi.target": "الهدف"
+    "kpi.target": "الهدف",
+    "chart.currentHour": "الساعة الحالية",
+    "chart.hoursAgo": "قبل {{n}} س",
+    "attacks.activity": "نشاط الهجمات",
+    "attacks.relative": "{{p}}% من ساعة الذروة",
+    "attacks.currentShare": "الساعة الحالية عند {{p}}% من ساعة الذروة خلال آخر 24 ساعة",
+    "chart.now": "الآن"
   },
   "en": {
     "app.subtitle": "Infrastructure, network and cybersecurity monitoring",
@@ -72,6 +78,12 @@
     "legend.title": "Legend",
     "data.readonly": "Read-only view",
     "traffic.latest": "Latest",
-    "kpi.target": "Target"
+    "kpi.target": "Target",
+    "chart.currentHour": "Current hour",
+    "chart.hoursAgo": "{{n}} h ago",
+    "attacks.activity": "Attack activity",
+    "attacks.relative": "{{p}}% of the peak hour",
+    "attacks.currentShare": "Current hour at {{p}}% of the peak hour in the last 24 hours",
+    "chart.now": "Now"
   }
 }

@@ -3,12 +3,14 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import ar from '../../../../public/assets/i18n/ar.json';
 import en from '../../../../public/assets/i18n/en.json';
-import { ASSETS, KPI_THRESHOLDS } from '../../core/domain';
+import { ASSETS, KPI_THRESHOLDS, SCENARIOS } from '../../core/domain';
 import { LANGUAGE_STORAGE_KEY } from '../../core/i18n';
 import { MemoryLanguageStorage, provideI18nTesting } from '../../core/i18n/testing';
 import { provideMonitoring } from '../../core/providers';
 import { SeededSimulation } from '../../core/providers/testing';
 import { MonitoringStore, UIStore } from '../../core/state';
+import { loadChartRuntime } from '../../shared/charts/chart.directive';
+import { stubCanvasContext } from '../../shared/charts/testing';
 import { DashboardPageComponent } from './dashboard-page';
 
 const AREAS = ASSETS.filter((a) => !a.parent);
@@ -27,6 +29,10 @@ describe('DashboardPageComponent', () => {
     select.dispatchEvent(new Event('change'));
     await stable();
   };
+
+  let restoreCanvas: () => void;
+  beforeAll(() => (restoreCanvas = stubCanvasContext()));
+  afterAll(() => restoreCanvas());
 
   beforeEach(async () => {
     storage = new MemoryLanguageStorage();
@@ -89,7 +95,22 @@ describe('DashboardPageComponent', () => {
       expect(text('attack-total')).toBe(monitoring.attackStats().total24h.toLocaleString('ar-SA-u-nu-latn'));
       expect(el('attack-delta').getAttribute('dir')).toBe('ltr');
       expect(text('attack-delta')).toMatch(/^[▼▲] [-+]\d+%$/);
-      expect(all('chart-pending').length).toBeGreaterThanOrEqual(2);
+      expect(all('chart-pending')).toHaveLength(0);
+    });
+
+    it('renders the analytics charts with localized summaries', async () => {
+      await loadChartRuntime();
+      await stable();
+      const charts = all('chart');
+      expect(charts.map((c) => c.dataset['chart']).sort()).toEqual(
+        ['attacks', 'distribution', 'kpi-availability', 'kpi-responseMs', 'kpi-utilization', 'traffic'],
+      );
+      for (const chart of charts) {
+        expect(chart.dataset['chartReady']).toBe('true');
+        expect(chart.querySelector('svg')).not.toBeNull();
+      }
+      const traffic = root().querySelector<HTMLElement>('[data-chart="traffic"]')!;
+      expect(traffic.getAttribute('aria-label')).toContain(ar['traffic.title']);
     });
 
     it('describes KPI thresholds in the KPI tooltip text', () => {
@@ -120,6 +141,36 @@ describe('DashboardPageComponent', () => {
     expect(all('alert')[0]!.dataset['alertId']).toBe('scn-db');
     expect(el('overall-health').dataset['status']).toBe('critical');
     expect(el('incident-context').querySelector<HTMLElement>('[data-alert-id]')!.dataset['alertId']).toBe('scn-db');
+  });
+
+  it('keeps one chart instance per widget across all scenarios and languages', async () => {
+    const runtime = await loadChartRuntime();
+    await stable();
+    const before = runtime.liveCharts();
+    expect(before).toHaveLength(6);
+    const monitoring = TestBed.inject(MonitoringStore);
+    const traffic = root().querySelector<HTMLElement>('[data-chart="traffic"]')!;
+    const inboundOf = () =>
+      (runtime.liveCharts().find((c) => c.getDom() === traffic)!.getOption() as { series: { data: number[] }[] }).series[0]!.data;
+
+    for (let round = 0; round < 2; round++) {
+      for (const { id } of SCENARIOS) {
+        await selectScenario(id);
+        expect(runtime.liveChartCount()).toBe(6);
+        expect(inboundOf()).toEqual(monitoring.traffic().inbound);
+      }
+    }
+    expect(runtime.liveCharts()).toEqual(before);
+
+    const attackLabel = root().querySelector('[data-chart="attacks"]')!.getAttribute('aria-label');
+    el('lang-en').click();
+    await stable();
+    expect(runtime.liveChartCount()).toBe(6);
+    expect(root().querySelector('[data-chart="attacks"]')!.getAttribute('aria-label')).not.toBe(attackLabel);
+    expect(root().querySelector('[data-chart="traffic"]')!.getAttribute('aria-label')).toContain(en['traffic.title']);
+
+    fixture.destroy();
+    expect(runtime.liveChartCount()).toBe(0);
   });
 
   it('selects assets and focuses incidents', async () => {

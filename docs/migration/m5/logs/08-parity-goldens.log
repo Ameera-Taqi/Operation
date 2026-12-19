@@ -1,0 +1,22 @@
+❯ Building...
+✔ Building...
+Initial chunk files                          | Names                                     |  Raw size
+spec-app-core-domain-parity-legacy-parity.js | spec-app-core-domain-parity-legacy-parity |   2.20 MB | 
+styles.css                                   | styles                                    |  21.72 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+
+                                             | Initial total                             |   2.23 MB
+
+Application bundle generation complete. [2.679 seconds] - 2026-12-19T22:53:07.785Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  1 passed (1)
+      Tests  442 passed (442)
+   Start at  01:53:07
+   Duration  1.85s (transform 785ms, setup 187ms, import 911ms, tests 78ms, environment 592ms)
+

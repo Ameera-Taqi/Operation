@@ -7,8 +7,13 @@ import { App } from './app';
 import { LANGUAGE_STORAGE_KEY } from './core/i18n';
 import { MemoryLanguageStorage, provideI18nTesting } from './core/i18n/testing';
 import { provideMonitoring } from './core/providers';
+import { stubCanvasContext } from './shared/charts/testing';
 
 describe('App', () => {
+  let restoreCanvas: () => void;
+  beforeAll(() => (restoreCanvas = stubCanvasContext()));
+  afterAll(() => restoreCanvas());
+
   beforeEach(async () => {
     const storage = new MemoryLanguageStorage();
     storage.setItem(LANGUAGE_STORAGE_KEY, 'en');

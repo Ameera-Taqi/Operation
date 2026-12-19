@@ -250,6 +250,11 @@ States for every control: default, hover, pressed, focus-visible, selected, disa
 | Tooltips | same as §9 tooltip; values formatted by `FormatService` |
 | Motion | initial draw 400 ms, updates 250 ms, none with reduced motion |
 | Accessibility | each chart has an accessible name and a text summary (legacy `aria-label` pattern) |
+| Direction | chart hosts are `dir="ltr"` in both languages (DS-16); tooltips follow the language |
+
+Implemented in M5 (`src/app/shared/charts/`, D-M5-01 … 08). Deviations: the gauge value scales to
+the gauge size (container units, max `24px × --omc-ui-scale`) instead of the fixed KPI type so it
+stays inside the arc on smaller desktops; axis text is the caption size with its 12 px floor.
 
 ## 11. Motion
 

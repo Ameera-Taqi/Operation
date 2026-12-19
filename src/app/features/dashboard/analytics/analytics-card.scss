@@ -26,6 +26,10 @@ omc-card {
   min-width: 0;
 }
 
+.body--split .chart {
+  align-self: stretch;
+}
+
 .caption {
   color: var(--omc-text-muted);
   font-size: var(--omc-fs-caption);
@@ -74,12 +78,11 @@ omc-card {
   border-radius: 2px;
 
   &--inbound {
-    background: var(--omc-accent);
-    box-shadow: 0 0 6px var(--omc-accent);
+    background: var(--omc-series-2);
   }
 
   &--outbound {
-    background: var(--omc-series-2);
+    background: var(--omc-traffic);
   }
 }
 
@@ -183,8 +186,26 @@ omc-card {
   }
 }
 
+.gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: calc(64px * var(--omc-ui-scale));
+  container-type: size;
+}
+
+.gauge-chart {
+  position: absolute;
+  inset: 0;
+}
+
 .kpi-value {
-  font-size: calc(30px * var(--omc-ui-scale));
+  position: relative;
+  margin-block-start: 8%;
+  // The value sits inside the gauge arc, so it scales with the gauge's smaller side.
+  font-size: clamp(12px, 17cqmin, calc(24px * var(--omc-ui-scale)));
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;

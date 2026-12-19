@@ -1,0 +1,16 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+main-XWC6CNP2.js    | main            | 435.09 kB |               104.48 kB
+styles-WHF36TKJ.css | styles          |  17.93 kB |                 3.20 kB
+chunk-EOULDKCD.js   | -               | 725 bytes |               725 bytes
+
+                    | Initial total   | 453.75 kB |               108.41 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-LIE7LA6S.js   | echarts-runtime | 560.17 kB |               163.41 kB
+
+Application bundle generation complete. [2.421 seconds] - 2026-12-19T22:52:18.984Z
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

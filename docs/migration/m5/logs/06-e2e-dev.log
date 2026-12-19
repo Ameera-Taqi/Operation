@@ -1,0 +1,35 @@
+
+Running 22 tests using 4 workers
+
+(node:49390) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49391) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [chromium] › e2e/charts.e2e.ts:25:3 › Analytics charts › renders every chart as an accessible SVG image (3.1s)
+  ✓   2 [chromium] › e2e/charts.e2e.ts:56:3 › Analytics charts › resizes with the viewport (3.1s)
+  ✓   1 [chromium] › e2e/app-smoke.e2e.ts:4:3 › Dashboard smoke › boots the zoneless app and renders the dashboard without errors (3.1s)
+  ✓   4 [chromium] › e2e/charts.e2e.ts:39:3 › Analytics charts › does not leak chart instances across repeated scenario switching (3.5s)
+  ✓   8 [chromium] › e2e/dashboard-layout.e2e.ts:26:5 › Dashboard layout › fits 1440×900 without page scrolling (2.5s)
+  ✓   7 [chromium] › e2e/dashboard-layout.e2e.ts:26:5 › Dashboard layout › fits 1920×1080 without page scrolling (3.0s)
+  ✓   6 [chromium] › e2e/charts.e2e.ts:80:3 › Analytics charts › shows localized tooltips on hover (3.1s)
+  ✓   5 [chromium] › e2e/charts.e2e.ts:66:3 › Analytics charts › switches chart language while keeping time axes left-to-right (3.1s)
+  ✓  12 [chromium] › e2e/dashboard-layout.e2e.ts:58:3 › Dashboard layout › loads the bundled fonts and icon font (1.8s)
+  ✓  10 [chromium] › e2e/dashboard-layout.e2e.ts:26:5 › Dashboard layout › fits 1280×720 without page scrolling (2.2s)
+  ✓   9 [chromium] › e2e/dashboard-layout.e2e.ts:26:5 › Dashboard layout › fits 2560×1440 without page scrolling (2.2s)
+  ✓  11 [chromium] › e2e/dashboard-layout.e2e.ts:39:3 › Dashboard layout › mirrors the columns in Arabic while the scene host stays left-to-right (DS-01) (2.2s)
+  ✓  16 [chromium] › e2e/dashboard-layout.e2e.ts:132:3 › Dashboard layout › stacks for monitoring on a phone without horizontal scrolling (1.3s)
+  ✓  13 [chromium] › e2e/dashboard-layout.e2e.ts:73:3 › Dashboard layout › shows the icon licence credit in the help popover (1.7s)
+  ✓  15 [chromium] › e2e/dashboard-layout.e2e.ts:123:3 › Dashboard layout › opens the incident drawer from the header at 1024×768 (1.8s)
+  ✓  18 [chromium] › e2e/m3-integration.e2e.ts:80:3 › Dashboard integration (language, scenarios, selection, focus) › applies a stored English preference before first paint without a language flash (1.1s)
+  ✓  17 [chromium] › e2e/m3-integration.e2e.ts:64:3 › Dashboard integration (language, scenarios, selection, focus) › starts in Arabic, right-to-left, with the simulated provider state (1.2s)
+  ✓  21 [chromium] › e2e/m3-integration.e2e.ts:155:3 › Dashboard integration (language, scenarios, selection, focus) › opens incident details from the context card and exits focus from the focus chip (2.4s)
+  ✓  19 [chromium] › e2e/m3-integration.e2e.ts:96:3 › Dashboard integration (language, scenarios, selection, focus) › switches language and direction, and keeps the choice after reload (3.6s)
+  ✓  20 [chromium] › e2e/m3-integration.e2e.ts:121:3 › Dashboard integration (language, scenarios, selection, focus) › switches scenarios, selects assets and focuses incidents (3.3s)
+  ✓  14 [chromium] › e2e/dashboard-layout.e2e.ts:83:3 › Dashboard layout › keeps Arabic text free of untranslated English, apart from allowed names (5.9s)
+  ✓  22 [chromium] › e2e/m3-integration.e2e.ts:165:3 › Dashboard integration (language, scenarios, selection, focus) › switches the visualization mode with the keyboard (1.2s)
+
+  22 passed (16.6s)

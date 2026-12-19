@@ -43,7 +43,13 @@
   "legend.title",
   "data.readonly",
   "traffic.latest",
-  "kpi.target"
+  "kpi.target",
+  "chart.currentHour",
+  "chart.hoursAgo",
+  "attacks.activity",
+  "attacks.relative",
+  "attacks.currentShare",
+  "chart.now"
  ],
  "keyMap": {
   "app.title": {

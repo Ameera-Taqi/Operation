@@ -75,7 +75,7 @@ No Angular, Node or npm upgrade before an explicit decision (D-M1-01).
 |---|---|---|
 | `@angular/common`, `compiler`, `core`, `forms`, `platform-browser`, `router` | 21.2.28 | runtime |
 | `@ngx-translate/core`, `@ngx-translate/http-loader` | 18.2.0 | runtime (M3 localization) |
-| `echarts` | 6.1.0 | runtime (not used yet; M5) |
+| `echarts` | 6.1.0 | runtime (M5 charts; tree-shaken, lazy chunk via `shared/charts/echarts-runtime.ts`) |
 | `three` | 0.170.0 (same as legacy) | runtime (not used yet; M6) |
 | `rxjs` / `tslib` | 7.8.2 / 2.8.1 | runtime |
 | `@angular/build`, `@angular/cli` | 21.2.34 | dev |
@@ -108,6 +108,10 @@ Configuration:
   `README.md` and `.gitkeep`.
 - **App root:** `App` renders the dashboard page (`features/dashboard/`, M4). The M3 integration
   harness was removed in M4.1.
+- **Charts (M5):** `shared/charts/` — `[omcChart]` directive (lazy ECharts runtime with the SVG
+  renderer, signal-driven `setOption`, `ResizeObserver`, reduced motion, disposal), theme, typed
+  options; option builders are pure functions in `features/dashboard/analytics/chart-options.ts`
+  (D-M5-01 … 08, `docs/migration/m5/README.md`).
 
 ### Directory structure (M1)
 
@@ -118,7 +122,7 @@ src/
   app/
     app.ts|html|scss|spec.ts, app.config.ts, app.routes.ts
     core/                 models/ domain/ providers/ state/ i18n/ debug/
-    shared/               components/ directives/ pipes/ presentation/
+    shared/               components/ directives/ pipes/ presentation/ charts/ (M5)
     visualization/        engine/ components/ (stage, mode switcher, toolbar, rail, details panel) services/
     features/             dashboard/ (page, header, health, incidents, analytics) infrastructure/ network/ cybersecurity/ alerts/ reports/
 public/

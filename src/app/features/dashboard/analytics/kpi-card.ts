@@ -6,8 +6,10 @@ import { KpiKind } from '../../../core/models';
 import { MonitoringStore } from '../../../core/state';
 import { CardComponent } from '../../../shared/components/card/card';
 import { IconComponent } from '../../../shared/components/icon/icon';
+import { ChartDirective } from '../../../shared/charts/chart.directive';
 import { TooltipDirective } from '../../../shared/directives/tooltip';
 import { STATUS_ICON } from '../../../shared/presentation/icons';
+import { kpiGauge } from './chart-options';
 
 const LABEL: Record<KpiKind, string> = {
   availability: 'kpi.availability',
@@ -15,10 +17,10 @@ const LABEL: Record<KpiKind, string> = {
   utilization: 'kpi.utilization',
 };
 
-/** The three KPIs with their threshold status (legacy `renderKpis`); gauges are reserved for M5. */
+/** The three KPIs with their threshold status (legacy `renderKpis`) and gauges with threshold zones. */
 @Component({
   selector: 'omc-kpi-card',
-  imports: [CardComponent, IconComponent, TooltipDirective],
+  imports: [CardComponent, IconComponent, TooltipDirective, ChartDirective],
   template: `
     <omc-card [title]="i18n.translate('kpi.title')" icon="tachometer-fast" [help]="i18n.translate('kpi.help')">
       <ul class="kpis">
@@ -32,7 +34,17 @@ const LABEL: Record<KpiKind, string> = {
             [omcTooltip]="kpi.tip"
             [attr.aria-label]="kpi.tip"
           >
-            <span class="kpi-value omc-num omc-c-{{ kpi.status }}" dir="ltr">{{ kpi.text }}</span>
+            <div class="gauge">
+              <div
+                class="gauge-chart"
+                aria-hidden="true"
+                data-testid="chart"
+                [attr.data-chart]="'kpi-' + kpi.kind"
+                [omcChart]="kpi.gauge"
+                [omcChartLabel]="kpi.tip"
+              ></div>
+              <span class="kpi-value omc-num omc-c-{{ kpi.status }}" dir="ltr">{{ kpi.text }}</span>
+            </div>
             <span class="kpi-label">{{ kpi.label }}</span>
             <span class="kpi-state omc-c-{{ kpi.status }}">
               <omc-icon [name]="statusIcon[kpi.status]" [solid]="true" [size]="11" />
@@ -75,7 +87,9 @@ export class KpiCardComponent {
       const tip = `${label}: ${text[kind]} — ${t('kpi.state.' + status[kind])}. ${t('kpi.tip.' + kind, { g: String(th.good), w: String(th.warn) })}`;
       const op = th.direction === 'higher' ? '≥' : th.inclusive ? '≤' : '<';
       const target = `${op} ${th.good}${kind === 'responseMs' ? ` ${t('unit.ms')}` : '%'}`;
-      return { kind, label, text: text[kind], status: status[kind], tip, target, testId: testId[kind] };
+      const value = this.monitoring.kpis()[kind];
+      const gauge = kpiGauge(kind, value, status[kind]);
+      return { kind, label, text: text[kind], status: status[kind], tip, target, gauge, testId: testId[kind] };
     });
   });
 }

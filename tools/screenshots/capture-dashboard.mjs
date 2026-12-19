@@ -55,8 +55,13 @@ try {
         const page = await context.newPage();
         await page.goto(baseURL, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => {
+          const charts = document.querySelectorAll('[data-testid="chart"]');
+          return [...charts].every((c) => c.hasAttribute('data-chart-ready'));
+        });
         await state.run(page);
-        await page.waitForTimeout(400);
+        // Covers the 400 ms chart draw / 250 ms update animations.
+        await page.waitForTimeout(700);
         await page.screenshot({ path: file, fullPage: width < 1280 });
         const scroll = await page.evaluate(() => ({
           x: document.documentElement.scrollWidth - innerWidth,

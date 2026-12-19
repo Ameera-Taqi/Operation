@@ -2,12 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 
 import { FormatService, LanguageService } from '../../../core/i18n';
 import { MonitoringStore } from '../../../core/state';
+import { ChartDirective } from '../../../shared/charts/chart.directive';
 import { CardComponent } from '../../../shared/components/card/card';
+import { attackChart, attackSummary } from './chart-options';
+import { injectChartText } from './chart-text';
 
-/** Attack attempts in the last 24 hours with the change against the previous window. */
+/** Attack attempts in the last 24 hours, change against the previous window, relative hourly bars. */
 @Component({
   selector: 'omc-attack-card',
-  imports: [CardComponent],
+  imports: [CardComponent, ChartDirective],
   template: `
     @let stats = monitoring.attackStats();
     <omc-card [title]="i18n.translate('attacks.title')" icon="shield-exclamation" [help]="i18n.translate('attacks.help')">
@@ -20,9 +23,7 @@ import { CardComponent } from '../../../shared/components/card/card';
             {{ i18n.translate('attacks.compare') }} (<span class="omc-num">{{ format.number(stats.previous24h) }}</span>)
           </span>
         </div>
-        <div class="omc-pending chart" data-testid="chart-pending" [attr.aria-label]="i18n.translate('a11y.attackChart')" role="img">
-          {{ i18n.translate('chart.pending') }}
-        </div>
+        <div class="chart" data-testid="chart" data-chart="attacks" [omcChart]="option()" [omcChartLabel]="summary()"></div>
       </div>
     </omc-card>
   `,
@@ -33,6 +34,10 @@ export class AttackCardComponent {
   protected readonly monitoring = inject(MonitoringStore);
   protected readonly i18n = inject(LanguageService);
   protected readonly format = inject(FormatService);
+
+  private readonly text = injectChartText();
+  protected readonly option = computed(() => attackChart(this.monitoring.attackBars(), this.text()));
+  protected readonly summary = computed(() => attackSummary(this.monitoring.attackBars(), this.text()));
 
   /** Legacy `renderAttacks`: "▼ -37%" / "▲ +12%". */
   protected readonly delta = computed(() => {

@@ -352,6 +352,53 @@
   padding: var(--omc-space-4);
 }
 
+/* —— Chart host and chart tooltip (ChartDirective / chart-theme.ts) —— */
+.omc-chart {
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omc-chart-tip {
+  z-index: var(--omc-z-tooltip) !important;
+  backdrop-filter: var(--omc-blur-overlay);
+  font-size: var(--omc-fs-body-sm);
+  line-height: calc(1.4 * var(--omc-lh-factor));
+  pointer-events: none;
+
+  &__title {
+    margin-block-end: var(--omc-space-2);
+    color: var(--omc-text-secondary);
+    font-size: var(--omc-fs-caption);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--omc-space-3);
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  &__label {
+    flex: 1;
+    color: var(--omc-text-secondary);
+  }
+
+  &__value {
+    margin-inline-start: var(--omc-space-5);
+    color: var(--omc-text-primary);
+    font-family: var(--omc-font-numeric);
+    font-weight: 600;
+  }
+}
+
 /* —— Tooltip (single overlay, TooltipService) —— */
 .omc-tooltip {
   position: fixed;

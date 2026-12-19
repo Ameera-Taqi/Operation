@@ -2,8 +2,9 @@
 
 **Status: approved by the owner on 2026-12-20, with the conditions recorded in §5.** This folder is
 the governing design specification for M4–M9. M4 implemented the tokens, typography, icons and
-dashboard layout (`src/styles/tokens/`, `docs/migration/m4/`); chart and Three.js sections apply
-from M5 and M6.
+dashboard layout (`src/styles/tokens/`, `docs/migration/m4/`); M5 implemented the chart theme
+(DESIGN-SYSTEM §10, `src/app/shared/charts/`, `docs/migration/m5/`); the Three.js sections apply
+from M6.
 
 **Precedence:** the approved visual references (Design 02, Design 03) take precedence over the
 appearance of the legacy dashboard. `legacy/` remains the functional reference only.
