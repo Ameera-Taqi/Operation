@@ -1,0 +1,4 @@
+./docs/migration/m0/legacy-regression-postmove/retry/node_modules -> ../../../../../legacy/node_modules
+./docs/migration/m0/legacy-regression-postmove/run/node_modules -> ../../../../../legacy/node_modules
+./legacy/node_modules/.bin/playwright -> ../playwright/cli.js
+./legacy/node_modules/.bin/playwright-core -> ../playwright-core/cli.js

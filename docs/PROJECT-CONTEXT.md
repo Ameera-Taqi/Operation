@@ -1,0 +1,109 @@
+# Project context — Operations Monitoring Center (OMC)
+
+Written 2026-12-19 during the relocation from `~/Desktop/Operation` (iCloud-synced) to
+`~/Developer/Operation`. Cursor chat history is tied to the old workspace path, so this folder
+(`docs/PROJECT-CONTEXT.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DECISIONS.md`, `HANDOVER.md`) is the
+carried-over record. Everything here is sourced from the original requests, the code, or the M0
+evidence; items that could not be recovered are listed explicitly in
+[Unrecoverable context](#unrecoverable-context).
+
+## Vision (from the Phase 01 brief, 2026-12-17)
+
+> "Build a unified, interactive Operations and Security Monitoring Center that provides centralized
+> visibility into: network infrastructure, servers, databases, applications and services,
+> cybersecurity threats, operational incidents, system dependencies, service availability,
+> incident impact and potential root causes."
+
+> "The platform is a centralized observability and visualization layer, not a replacement for
+> existing specialized monitoring and administration tools."
+
+- Primary users: computer engineers and IT operations specialists. Priorities: ease of use, rapid
+  incident identification, clear hierarchy, minimal cognitive load, progressive disclosure,
+  technical accuracy.
+- Read-only by design: the dashboard must not modify databases, restart servers, change firewall or
+  network configuration, or execute remediation. It links out to specialised admin tools
+  (placeholder `adminTool` URLs in `legacy/scripts/mock-data.js`).
+- Responsibility: detection visibility, correlation, visualization, impact analysis, incident
+  tracking.
+- Bilingual: Arabic (RTL, Cairo) and English (LTR, Inter); **one active language at a time** (no
+  duplicated bilingual subtitles); panel physical positions do not mirror between languages.
+
+## Current state (2026-12-19)
+
+| Area | State |
+|---|---|
+| Legacy prototype (`legacy/`) | Working HTML/CSS/JS + Three.js 0.170 dashboard, simulated data only. Phase 01–03 refinements + Flaticon UIcons/asset-rail UI pass complete. Regression: Phase 01 (9 runs, 0 errors), i18n OK, Phase 02 69/69, Phase 03 109/109. |
+| Dashboard visual approval | **No explicit approval of the Phase 03 dashboard is recorded** in the available history. The standing rule "Do not proceed to the internal pages until the dashboard receives explicit approval" still applies. |
+| Blender assets (`blender/`) | 11 asset library GLBs + Data Center source, renders, contact sheet, composition. Must not be regenerated or modified. |
+| Angular migration (Phase 04) | **M0 complete and approved** by the user on 2026-12-19. **M1 incomplete and paused** (scaffold files exist, uncommitted, no dependencies installed). M2 not started. |
+| Location | Relocated to `~/Developer/Operation` on 2026-12-19; original left intact at `~/Desktop/Operation`. See `docs/migration/relocation/`. |
+
+## Approved visual references (actual files)
+
+| Reference | File in this project | SHA-256 (prefix) | Role (as stated in the requests) |
+|---|---|---|---|
+| Original approved dashboard design ("Reference A") | `legacy/references/approved-dashboard.webp` (source upload) and `legacy/references/approved-dashboard.png` (PNG of a phone screenshot of the same design) | `3e0494e7…` (webp) / `6d584801…` (png) | "The approved visual reference and the single source of truth for the initial UI implementation." Re-attached unchanged on 2026-12-19 for Phase 01 final composition (identical checksum). |
+| Approved Blender Data Center render ("Reference B") | `blender/renders/data_center_v01.png`; library version `blender/library/renders/data_center_v01.png` | `80c8e436…` / `582d04d8…` | "The attached Blender render is the approved visual quality reference" (Data Center integration, 2026-12-18). |
+| Asset-library concept sheet (user upload, 2026-12-18 23:31) | `docs/design-references/asset-library-concept-reference_2026-12-18.jpg` | `0b0df892…` | Attached to the Blender asset-library request. 3×3 concept grid: Firewall, Databases, Data Center ("تم الدمج مبدئياً" — initially integrated), Branches, IDS/IPS & VPN, Corporate Network, User Services, Applications, Internet. |
+| Live Network Topology mesh reference (user upload, 2026-12-19 13:37) | `docs/design-references/live-topology-mesh-reference_2026-12-19.jpg` | `d7535354…` | "Redesign its visual presentation to resemble a premium three-dimensional interconnected network mesh, using the attached visual reference" (Phase 02). |
+| Blender asset library outputs | `blender/library/renders/*_v01.png` (11), `blender/library/showcase/contact_sheet_v01.png`, `blender/library/showcase/composition_v01.png` | — | Phase 01 final-composition brief: "The new Blender-generated infrastructure assets represent a significant improvement and must be preserved." |
+| Latest implemented dashboard (evidence, not a design reference) | `legacy/validation/screenshots/phase03/`, `docs/migration/m0/legacy-regression-postmove/retry/validation/screenshots/phase03/` | — | Phase 03 regression captures (1440×900 and 1920×1080, AR/EN, both modes, incidents, panels). |
+
+The original uploads also remain in Cursor's per-workspace store
+`~/.cursor/projects/Users-ameerataqi-Desktop-Operation/assets/` (not part of this project).
+
+### "Design 02" and "Design 03"
+
+The relocation request names "Design 02" and "Design 03" as previously approved visual concepts.
+**No file, document, commit or chat message in the available history uses these names**, and no
+mapping between them and the images above was ever recorded. They are therefore listed as
+unrecoverable. Do not assume that they correspond to Phase 02 / Phase 03 or to any of the images
+above until the owner identifies the files.
+
+## Functionality preserved in `legacy/`
+
+- Top navigation (Dashboard active; Infrastructure, Cybersecurity, Network, Alerts, Reports are
+  placeholders — internal pages are out of scope), clock, user, AR/EN switch.
+- Left: overall health, system stats (142 systems / 98 network / 24 security in `normal`), health
+  distribution donut (counts and percentages derived from one state).
+- Centre: two Three.js modes in one container — **Infrastructure View** (orthographic isometric, 11
+  Blender GLBs, animated status-coloured links, labels with icon badges, asset rail, focus chip,
+  reset view, panel-aware framing) and **Live Network Topology** (perspective, data-driven nodes and
+  links only, clusters, pulses, incident paths). Switching modes keeps selection, incident focus and
+  surrounding panels.
+- Right: active alerts (selectable → incident focus + details panel; severity, lifecycle,
+  detection confidence), recent actions.
+- Bottom: network traffic (Mbps), attack attempts (24 h vs previous 24 h), critical service
+  availability, KPIs with configurable thresholds (`legacy/scripts/kpi-thresholds.js`:
+  availability ≥ 99 green / ≥ 95 amber; response time ≤ 150 / ≤ 300 ms; utilization < 70 / < 85 %).
+- Asset and incident details panels (independently scrollable; missing / stale / simulated data
+  distinguished), contextual help, tooltips, legend.
+- "Simulation mode · demo data" badge — simulated data is never presented as live.
+
+### Simulation scenarios (10, `legacy/scripts/simulation-engine.js`)
+
+`normal` (Normal operations), `dbOutage` (Database outage), `serverFailure` (Server failure),
+`networkDisconnect` (Network interruption), `highLatency` (High network latency), `appOutage`
+(Application outage), `cyberThreat` (Cybersecurity threat detected), `serviceDegradation`
+(Service degradation), `threatBlocked` (Threat blocked by firewall), `recovery` (Service recovery).
+
+### Infrastructure assets (`legacy/scripts/mock-data.js`)
+
+Areas: `dc-core` (with `rack-1..3`), `internet`, `firewall`, `ids-ips`, `vpn`, `core-systems`,
+`databases`, `applications`, `user-services`, `corporate-network`, `branches`; network groups
+edge, security, datacenter, apps, campus, wan.
+
+## Unrecoverable context
+
+The following was referenced by the owner but is **not present** in this project, its Git history,
+or any locally available Cursor conversation. M0 was executed in a separate session whose
+transcript is not available on this machine.
+
+1. The written Angular migration plan (milestone list, M1/M2 scope, acceptance criteria). The owner
+   answered "changes" at plan approval; the requested changes were never recorded.
+2. The "revised migration roadmap".
+3. The "Design System approval milestone" (position in the roadmap, scope, approval criteria).
+4. "Design 02" and "Design 03" (files and their mapping to the images above).
+5. Any explicit visual approval of the Phase 03 dashboard.
+
+These must be re-supplied by the owner; see `docs/HANDOVER.md`.

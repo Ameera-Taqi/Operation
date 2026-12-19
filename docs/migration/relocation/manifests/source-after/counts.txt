@@ -1,0 +1,8 @@
+root=/Users/ameerataqi/Desktop/Operation
+generated=2026-12-19T19:31:27Z
+files=1048
+dirs=326
+symlinks=4
+bytes=421617808
+du=414196K
+fsck=ok

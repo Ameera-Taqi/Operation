@@ -1,0 +1,78 @@
+{
+  "root": "/Users/ameerataqi/Developer/Operation/legacy",
+  "viewports": [
+    {
+      "viewport": "1920x1080",
+      "scenario": "normal",
+      "simulated": true,
+      "assetRail": 11,
+      "canvas": true,
+      "lang": "ar",
+      "dir": "rtl",
+      "dcStatus": {
+        "source": "glb",
+        "glb": {
+          "status": "ready",
+          "stats": {
+            "label": "data_center_v01",
+            "meshes": 12,
+            "triangles": 28640,
+            "uniqueMaterials": 12
+          },
+          "error": null,
+          "url": "./assets/models/library/data_center_v01.glb"
+        },
+        "bboxSize": [
+          3.708,
+          3.075,
+          2.293
+        ]
+      },
+      "topologyActive": true,
+      "topoSelected": "true",
+      "glbResponses": 11,
+      "glbNon200": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "/Users/ameerataqi/Developer/_relocation/smoke/smoke-1920x1080-ar-infrastructure.png"
+    },
+    {
+      "viewport": "1440x900",
+      "scenario": "normal",
+      "simulated": true,
+      "assetRail": 11,
+      "canvas": true,
+      "lang": "en",
+      "dir": "ltr",
+      "dcStatus": {
+        "source": "glb",
+        "glb": {
+          "status": "ready",
+          "stats": {
+            "label": "data_center_v01",
+            "meshes": 12,
+            "triangles": 28640,
+            "uniqueMaterials": 12
+          },
+          "error": null,
+          "url": "./assets/models/library/data_center_v01.glb"
+        },
+        "bboxSize": [
+          3.708,
+          3.075,
+          2.293
+        ]
+      },
+      "topologyActive": true,
+      "topoSelected": "true",
+      "glbResponses": 11,
+      "glbNon200": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "/Users/ameerataqi/Developer/_relocation/smoke/smoke-1440x900-en-infrastructure.png"
+    }
+  ],
+  "distinctFilesServed": 33
+}

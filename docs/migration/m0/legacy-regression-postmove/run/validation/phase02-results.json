@@ -1,0 +1,1109 @@
+{
+  "consistency": [
+    {
+      "scenario": "normal",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "dbOutage",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 93,
+      "pctFromCounts": 93,
+      "dist": {
+        "healthy": 132,
+        "warning": 2,
+        "critical": 2,
+        "unavailable": 6
+      },
+      "overall": "critical",
+      "kpiAvail": 64.5,
+      "svcMean": 64.5,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 93,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "serverFailure",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 96,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 136,
+        "warning": 3,
+        "critical": 1,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 94.6,
+      "svcMean": 94.6,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 96,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "networkDisconnect",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 46,
+      "pctFromCounts": 46,
+      "dist": {
+        "healthy": 65,
+        "warning": 13,
+        "critical": 0,
+        "unavailable": 64
+      },
+      "overall": "critical",
+      "kpiAvail": 96.1,
+      "svcMean": 96.1,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 46,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "highLatency",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 95,
+      "pctFromCounts": 95,
+      "dist": {
+        "healthy": 135,
+        "warning": 5,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 95,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "appOutage",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 94,
+      "pctFromCounts": 94,
+      "dist": {
+        "healthy": 133,
+        "warning": 2,
+        "critical": 5,
+        "unavailable": 2
+      },
+      "overall": "critical",
+      "kpiAvail": 55,
+      "svcMean": 55,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 94,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "cyberThreat",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 137,
+        "warning": 3,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": 28,
+      "expectDelta": 28,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "serviceDegradation",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 96,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 136,
+        "warning": 4,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 97.3,
+      "svcMean": 97.3,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 96,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "threatBlocked",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -12,
+      "expectDelta": -12,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "recovery",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 2,
+      "domAlerts": 2,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "normal",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "dbOutage",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 93,
+      "pctFromCounts": 93,
+      "dist": {
+        "healthy": 132,
+        "warning": 2,
+        "critical": 2,
+        "unavailable": 6
+      },
+      "overall": "critical",
+      "kpiAvail": 64.5,
+      "svcMean": 64.5,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 93,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "serverFailure",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 96,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 136,
+        "warning": 3,
+        "critical": 1,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 94.6,
+      "svcMean": 94.6,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 96,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "networkDisconnect",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 46,
+      "pctFromCounts": 46,
+      "dist": {
+        "healthy": 65,
+        "warning": 13,
+        "critical": 0,
+        "unavailable": 64
+      },
+      "overall": "critical",
+      "kpiAvail": 96.1,
+      "svcMean": 96.1,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 46,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "highLatency",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 95,
+      "pctFromCounts": 95,
+      "dist": {
+        "healthy": 135,
+        "warning": 5,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 95,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "appOutage",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 94,
+      "pctFromCounts": 94,
+      "dist": {
+        "healthy": 133,
+        "warning": 2,
+        "critical": 5,
+        "unavailable": 2
+      },
+      "overall": "critical",
+      "kpiAvail": 55,
+      "svcMean": 55,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 94,
+      "domHealth": "critical",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "cyberThreat",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 137,
+        "warning": 3,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": 28,
+      "expectDelta": 28,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "serviceDegradation",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 96,
+      "pctFromCounts": 96,
+      "dist": {
+        "healthy": 136,
+        "warning": 4,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 97.3,
+      "svcMean": 97.3,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 96,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "threatBlocked",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -12,
+      "expectDelta": -12,
+      "alerts": 4,
+      "domAlerts": 4,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    },
+    {
+      "scenario": "recovery",
+      "ok": true,
+      "total": 142,
+      "distSum": 142,
+      "catSum": 142,
+      "pctSum": 100,
+      "healthPct": 97,
+      "pctFromCounts": 97,
+      "dist": {
+        "healthy": 138,
+        "warning": 2,
+        "critical": 0,
+        "unavailable": 2
+      },
+      "overall": "warning",
+      "kpiAvail": 98.9,
+      "svcMean": 98.9,
+      "deltaPct": -37,
+      "expectDelta": -37,
+      "alerts": 2,
+      "domAlerts": 2,
+      "domTotal": 142,
+      "domDistSum": 142,
+      "domDonut": 97,
+      "domHealth": "warning",
+      "badRefs": [],
+      "suspectedButConfirmedPath": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "layout 1440x900-en infrastructure",
+      "pass": true,
+      "detail": "{\"clipped\":0,\"outside\":0,\"overlaps\":0,\"selectWidth\":220,\"visibleAlerts\":4}"
+    },
+    {
+      "name": "single language 1440x900-en infrastructure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-en topology",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-en incident panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-en asset panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "consistency normal",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "consistency dbOutage",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 93%, overall critical, KPI 64.5/64.5, attacks Δ-37%"
+    },
+    {
+      "name": "consistency serverFailure",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 96%, overall warning, KPI 94.6/94.6, attacks Δ-37%"
+    },
+    {
+      "name": "consistency networkDisconnect",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 46%, overall critical, KPI 96.1/96.1, attacks Δ-37%"
+    },
+    {
+      "name": "consistency highLatency",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 95%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "consistency appOutage",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 94%, overall critical, KPI 55/55, attacks Δ-37%"
+    },
+    {
+      "name": "consistency cyberThreat",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ28%"
+    },
+    {
+      "name": "consistency serviceDegradation",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 96%, overall warning, KPI 97.3/97.3, attacks Δ-37%"
+    },
+    {
+      "name": "consistency threatBlocked",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-12%"
+    },
+    {
+      "name": "consistency recovery",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "alert selection focuses incident",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"panel\":\"incident\",\"chip\":true}"
+    },
+    {
+      "name": "unrelated infrastructure dimmed, not hidden",
+      "pass": true,
+      "detail": "dimmed 8, focused 3"
+    },
+    {
+      "name": "suspected incident not presented as confirmed",
+      "pass": true,
+      "detail": "confidence chip shows suspected"
+    },
+    {
+      "name": "incident preserved across mode switch (topology)",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"mode\":\"topology\",\"chip\":true,\"topoFocus\":\"scn-cyber\",\"dimmed\":8}"
+    },
+    {
+      "name": "incident preserved switching back (infrastructure)",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"dimmed\":8}"
+    },
+    {
+      "name": "exit focus clears highlighting",
+      "pass": true,
+      "detail": "{\"focus\":null,\"chip\":false,\"dimmed\":0,\"open\":false}"
+    },
+    {
+      "name": "keyboard: Enter focuses alert, Escape exits",
+      "pass": true,
+      "detail": "scn-cyber → null"
+    },
+    {
+      "name": "asset selection (infrastructure) opens details",
+      "pass": true,
+      "detail": "Databases | Database"
+    },
+    {
+      "name": "device selection (topology) DB-01",
+      "pass": true,
+      "detail": "selected DB-01, flags live,simulated"
+    },
+    {
+      "name": "device selection (topology) BS-09",
+      "pass": true,
+      "detail": "selected BS-09, flags stale,simulated"
+    },
+    {
+      "name": "device selection (topology) SVC-04",
+      "pass": true,
+      "detail": "selected SVC-04, flags missing,live,simulated"
+    },
+    {
+      "name": "reset view restores default camera",
+      "pass": true,
+      "detail": "moved 7.71, after reset 0.00 [1.11,28.16,21.3] [1.11,28.16,21.3]"
+    },
+    {
+      "name": "no resource growth over scenario cycles (1440x900)",
+      "pass": true,
+      "detail": "{\"first\":{\"geometries\":44,\"textures\":16},\"second\":{\"geometries\":44,\"textures\":16}}"
+    },
+    {
+      "name": "only the visible view runs a render loop (1440x900)",
+      "pass": true,
+      "detail": "{\"infra\":true,\"topo\":false}"
+    },
+    {
+      "name": "layout 1440x900-ar infrastructure",
+      "pass": true,
+      "detail": "{\"clipped\":0,\"outside\":0,\"overlaps\":0,\"selectWidth\":220,\"visibleAlerts\":4}"
+    },
+    {
+      "name": "single language 1440x900-ar infrastructure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-ar topology",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-ar incident panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1440x900-ar asset panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout 1920x1080-en infrastructure",
+      "pass": true,
+      "detail": "{\"clipped\":0,\"outside\":0,\"overlaps\":0,\"selectWidth\":220,\"visibleAlerts\":4}"
+    },
+    {
+      "name": "single language 1920x1080-en infrastructure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-en topology",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-en incident panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-en asset panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "consistency normal",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "consistency dbOutage",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 93%, overall critical, KPI 64.5/64.5, attacks Δ-37%"
+    },
+    {
+      "name": "consistency serverFailure",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 96%, overall warning, KPI 94.6/94.6, attacks Δ-37%"
+    },
+    {
+      "name": "consistency networkDisconnect",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 46%, overall critical, KPI 96.1/96.1, attacks Δ-37%"
+    },
+    {
+      "name": "consistency highLatency",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 95%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "consistency appOutage",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 94%, overall critical, KPI 55/55, attacks Δ-37%"
+    },
+    {
+      "name": "consistency cyberThreat",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ28%"
+    },
+    {
+      "name": "consistency serviceDegradation",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 96%, overall warning, KPI 97.3/97.3, attacks Δ-37%"
+    },
+    {
+      "name": "consistency threatBlocked",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-12%"
+    },
+    {
+      "name": "consistency recovery",
+      "pass": true,
+      "detail": "total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%"
+    },
+    {
+      "name": "alert selection focuses incident",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"panel\":\"incident\",\"chip\":true}"
+    },
+    {
+      "name": "unrelated infrastructure dimmed, not hidden",
+      "pass": true,
+      "detail": "dimmed 8, focused 3"
+    },
+    {
+      "name": "suspected incident not presented as confirmed",
+      "pass": true,
+      "detail": "confidence chip shows suspected"
+    },
+    {
+      "name": "incident preserved across mode switch (topology)",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"mode\":\"topology\",\"chip\":true,\"topoFocus\":\"scn-cyber\",\"dimmed\":8}"
+    },
+    {
+      "name": "incident preserved switching back (infrastructure)",
+      "pass": true,
+      "detail": "{\"focus\":\"scn-cyber\",\"dimmed\":8}"
+    },
+    {
+      "name": "exit focus clears highlighting",
+      "pass": true,
+      "detail": "{\"focus\":null,\"chip\":false,\"dimmed\":0,\"open\":false}"
+    },
+    {
+      "name": "keyboard: Enter focuses alert, Escape exits",
+      "pass": true,
+      "detail": "scn-cyber → null"
+    },
+    {
+      "name": "asset selection (infrastructure) opens details",
+      "pass": true,
+      "detail": "Databases | Database"
+    },
+    {
+      "name": "device selection (topology) DB-01",
+      "pass": true,
+      "detail": "selected DB-01, flags live,simulated"
+    },
+    {
+      "name": "device selection (topology) BS-09",
+      "pass": true,
+      "detail": "selected BS-09, flags stale,simulated"
+    },
+    {
+      "name": "device selection (topology) SVC-04",
+      "pass": true,
+      "detail": "selected SVC-04, flags missing,live,simulated"
+    },
+    {
+      "name": "reset view restores default camera",
+      "pass": true,
+      "detail": "moved 6.56, after reset 0.00 [1.12,23.82,18.28] [1.12,23.82,18.28]"
+    },
+    {
+      "name": "no resource growth over scenario cycles (1920x1080)",
+      "pass": true,
+      "detail": "{\"first\":{\"geometries\":44,\"textures\":16},\"second\":{\"geometries\":44,\"textures\":16}}"
+    },
+    {
+      "name": "only the visible view runs a render loop (1920x1080)",
+      "pass": true,
+      "detail": "{\"infra\":true,\"topo\":false}"
+    },
+    {
+      "name": "layout 1920x1080-ar infrastructure",
+      "pass": true,
+      "detail": "{\"clipped\":0,\"outside\":0,\"overlaps\":0,\"selectWidth\":220,\"visibleAlerts\":4}"
+    },
+    {
+      "name": "single language 1920x1080-ar infrastructure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-ar topology",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-ar incident panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single language 1920x1080-ar asset panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "performance": {
+    "1440x900": {
+      "frames": [
+        {
+          "label": "infrastructure idle",
+          "renderCpuMs": 6,
+          "fps": 60,
+          "p95FrameMs": 16.7,
+          "maxFrameMs": 16.8,
+          "drawCalls": 726,
+          "triangles": 790909,
+          "geometries": 655,
+          "textures": 19
+        },
+        {
+          "label": "topology idle",
+          "renderCpuMs": 1,
+          "fps": 60,
+          "p95FrameMs": 16.7,
+          "maxFrameMs": 16.8,
+          "drawCalls": 118,
+          "triangles": 47260,
+          "geometries": 44,
+          "textures": 16
+        },
+        {
+          "label": "topology incident focus",
+          "renderCpuMs": 1.1,
+          "fps": 60,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 16.8,
+          "drawCalls": 76,
+          "triangles": 39336,
+          "geometries": 45,
+          "textures": 16
+        },
+        {
+          "label": "infrastructure after mode round-trip",
+          "renderCpuMs": 5.7,
+          "fps": 58.8,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "drawCalls": 726,
+          "triangles": 790909,
+          "geometries": 666,
+          "textures": 19
+        }
+      ],
+      "timings": {
+        "scenarioSwitchTopoMs": 52,
+        "incidentFocusMs": 29.5,
+        "selectionMs": 27.6
+      },
+      "leak": {
+        "first": {
+          "geometries": 44,
+          "textures": 16
+        },
+        "second": {
+          "geometries": 44,
+          "textures": 16
+        }
+      }
+    },
+    "1920x1080": {
+      "frames": [
+        {
+          "label": "infrastructure idle",
+          "renderCpuMs": 5.9,
+          "fps": 60,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 16.8,
+          "drawCalls": 726,
+          "triangles": 790909,
+          "geometries": 655,
+          "textures": 19
+        },
+        {
+          "label": "topology idle",
+          "renderCpuMs": 0.9,
+          "fps": 60,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 16.8,
+          "drawCalls": 118,
+          "triangles": 47260,
+          "geometries": 44,
+          "textures": 16
+        },
+        {
+          "label": "topology incident focus",
+          "renderCpuMs": 0.8,
+          "fps": 60,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 16.8,
+          "drawCalls": 74,
+          "triangles": 39270,
+          "geometries": 45,
+          "textures": 16
+        },
+        {
+          "label": "infrastructure after mode round-trip",
+          "renderCpuMs": 5.7,
+          "fps": 59.8,
+          "p95FrameMs": 16.8,
+          "maxFrameMs": 33.4,
+          "drawCalls": 726,
+          "triangles": 790909,
+          "geometries": 666,
+          "textures": 19
+        }
+      ],
+      "timings": {
+        "scenarioSwitchTopoMs": 60.2,
+        "incidentFocusMs": 28.2,
+        "selectionMs": 50.6
+      },
+      "leak": {
+        "first": {
+          "geometries": 44,
+          "textures": 16
+        },
+        "second": {
+          "geometries": 44,
+          "textures": 16
+        }
+      }
+    }
+  },
+  "language": {
+    "1440x900-en infrastructure": [],
+    "1440x900-en topology": [],
+    "1440x900-en incident panel": [],
+    "1440x900-en asset panel": [],
+    "1440x900-ar infrastructure": [],
+    "1440x900-ar topology": [],
+    "1440x900-ar incident panel": [],
+    "1440x900-ar asset panel": [],
+    "1920x1080-en infrastructure": [],
+    "1920x1080-en topology": [],
+    "1920x1080-en incident panel": [],
+    "1920x1080-en asset panel": [],
+    "1920x1080-ar infrastructure": [],
+    "1920x1080-ar topology": [],
+    "1920x1080-ar incident panel": [],
+    "1920x1080-ar asset panel": []
+  },
+  "errors": [],
+  "screenshots": [
+    "validation/screenshots/phase02/1440x900-en-01-normal-infrastructure.png",
+    "validation/screenshots/phase02/1440x900-en-02-normal-topology.png",
+    "validation/screenshots/phase02/1440x900-en-03-cyber-incident-infrastructure.png",
+    "validation/screenshots/phase02/1440x900-en-03b-cyber-incident-topology.png",
+    "validation/screenshots/phase02/1440x900-en-04-database-outage.png",
+    "validation/screenshots/phase02/1440x900-en-05-incident-details-topology.png",
+    "validation/screenshots/phase02/1440x900-en-06-asset-details.png",
+    "validation/screenshots/phase02/1440x900-ar-01-normal-infrastructure.png",
+    "validation/screenshots/phase02/1440x900-ar-02-normal-topology.png",
+    "validation/screenshots/phase02/1440x900-ar-03-cyber-incident-infrastructure.png",
+    "validation/screenshots/phase02/1440x900-ar-03b-cyber-incident-topology.png",
+    "validation/screenshots/phase02/1440x900-ar-04-database-outage.png",
+    "validation/screenshots/phase02/1440x900-ar-05-incident-details-topology.png",
+    "validation/screenshots/phase02/1440x900-ar-06-asset-details.png",
+    "validation/screenshots/phase02/1920x1080-en-01-normal-infrastructure.png",
+    "validation/screenshots/phase02/1920x1080-en-02-normal-topology.png",
+    "validation/screenshots/phase02/1920x1080-en-03-cyber-incident-infrastructure.png",
+    "validation/screenshots/phase02/1920x1080-en-03b-cyber-incident-topology.png",
+    "validation/screenshots/phase02/1920x1080-en-04-database-outage.png",
+    "validation/screenshots/phase02/1920x1080-en-05-incident-details-topology.png",
+    "validation/screenshots/phase02/1920x1080-en-06-asset-details.png",
+    "validation/screenshots/phase02/1920x1080-ar-01-normal-infrastructure.png",
+    "validation/screenshots/phase02/1920x1080-ar-02-normal-topology.png",
+    "validation/screenshots/phase02/1920x1080-ar-03-cyber-incident-infrastructure.png",
+    "validation/screenshots/phase02/1920x1080-ar-03b-cyber-incident-topology.png",
+    "validation/screenshots/phase02/1920x1080-ar-04-database-outage.png",
+    "validation/screenshots/phase02/1920x1080-ar-05-incident-details-topology.png",
+    "validation/screenshots/phase02/1920x1080-ar-06-asset-details.png"
+  ],
+  "assetPanelSample": "Databases\nDatabase\nID\nDATABASES\nCurrent health\nHealthy\nReporting systems\n4 of 4\nOperational metrics\nAvailability\n99.76%\nResponse time\n113 ms\nCPU utilization\n37%\nMemory utilization\n49%\nNetwork traffic\n1,070 Mbps\nLast successful health check\n8 s ago\nData freshness\nCurrent Simulated data\nConnected assets\nCore Systems\nData Center\nApplications\nDB-01\nDB-02\nDB-03\nDB-04\nDependent assets\nApplications\nUser Services\nCore Systems\nRelated active incidents\n—\n\nThis platform is read-only and does not execute remediation.\n\nOpen admin tool →"
+}

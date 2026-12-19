@@ -1,0 +1,365 @@
+[
+  {
+    "size": "1440x900",
+    "lang": "ar",
+    "fps": 60,
+    "pulseMoved": true,
+    "tooltip": "قواعد البيانات سليم قاعدة بيانات",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "قواعد البيانات",
+        "التطبيقات"
+      ],
+      "warningLabels": [
+        "الأنظمة الأساسية",
+        "خدمات المستخدمين"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "rtl",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 22,
+      "nav": 16,
+      "cardHeading": 17,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 28,
+      "infraLabel": 13.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "1440x900",
+    "lang": "en",
+    "fps": 60,
+    "pulseMoved": true,
+    "tooltip": "Databases Healthy Database",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "Databases",
+        "Applications"
+      ],
+      "warningLabels": [
+        "Core Systems",
+        "User Services"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "ltr",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 22,
+      "nav": 16,
+      "cardHeading": 17,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 28,
+      "infraLabel": 13.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "1440x900",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "size": "1920x1080",
+    "lang": "ar",
+    "fps": 60,
+    "pulseMoved": true,
+    "tooltip": "قواعد البيانات سليم قاعدة بيانات",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "قواعد البيانات",
+        "التطبيقات"
+      ],
+      "warningLabels": [
+        "الأنظمة الأساسية",
+        "خدمات المستخدمين"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "rtl",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 23,
+      "nav": 16,
+      "cardHeading": 18,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 32,
+      "infraLabel": 13.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "1920x1080",
+    "lang": "en",
+    "fps": 60,
+    "pulseMoved": true,
+    "tooltip": "Databases Healthy Database",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "Databases",
+        "Applications"
+      ],
+      "warningLabels": [
+        "Core Systems",
+        "User Services"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "ltr",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 23,
+      "nav": 16,
+      "cardHeading": 18,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 32,
+      "infraLabel": 13.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "1920x1080",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "size": "2560x1440",
+    "lang": "ar",
+    "fps": 59,
+    "pulseMoved": true,
+    "tooltip": "قواعد البيانات سليم قاعدة بيانات",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "قواعد البيانات",
+        "التطبيقات"
+      ],
+      "warningLabels": [
+        "الأنظمة الأساسية",
+        "خدمات المستخدمين"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "rtl",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 23,
+      "nav": 16,
+      "cardHeading": 18,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 32,
+      "infraLabel": 14.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "2560x1440",
+    "lang": "en",
+    "fps": 59,
+    "pulseMoved": true,
+    "tooltip": "Databases Healthy Database",
+    "selection": {
+      "selected": "databases",
+      "detailsOpen": true,
+      "labelSelected": true
+    },
+    "scenario": {
+      "criticalLabels": [
+        "Databases",
+        "Applications"
+      ],
+      "warningLabels": [
+        "Core Systems",
+        "User Services"
+      ],
+      "linkColors": [
+        "27c5ff",
+        "35db65",
+        "6d8096"
+      ]
+    },
+    "topo": {
+      "infraHidden": true,
+      "bottomUnchanged": true
+    },
+    "dir": "ltr",
+    "assetsLoaded": 11,
+    "labelOverlaps": [],
+    "outOfHost": [],
+    "overlayHits": [],
+    "assetOverlaps": [],
+    "cardOrder": [
+      "traffic.title",
+      "attacks.title",
+      "availability.title",
+      "kpi.title"
+    ],
+    "orderOk": true,
+    "typography": {
+      "appTitle": 23,
+      "nav": 16,
+      "cardHeading": 18,
+      "content": 15,
+      "secondary": 12,
+      "kpi": 32,
+      "infraLabel": 14.5,
+      "tag": 12
+    },
+    "tooSmall": [],
+    "clipped": [],
+    "linkCount": 30,
+    "pulses": 21
+  },
+  {
+    "size": "2560x1440",
+    "errors": [],
+    "failedRequests": []
+  }
+]

@@ -1,0 +1,4 @@
+validate-phase01 exit=0 seconds=156
+capture-i18n exit=1 seconds=38
+validate-phase02 exit=0 seconds=289
+validate-phase03 exit=1 seconds=208

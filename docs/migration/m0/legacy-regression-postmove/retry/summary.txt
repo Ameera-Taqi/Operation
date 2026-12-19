@@ -1,0 +1,4 @@
+load before capture-i18n: 17.75 29.44 24.63
+capture-i18n exit=0 seconds=22
+load before validate-phase03: 18.61 28.82 24.52
+validate-phase03 exit=0 seconds=490
