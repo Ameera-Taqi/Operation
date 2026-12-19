@@ -14,7 +14,7 @@ Two applications share this repository root:
 | `legacy/` | Prototype app: `index.html`, `scripts/`, `styles/`, `assets/models/` (served GLBs), `vendor/uicons/`, `references/`, `validation/`, `serve.json`, `README.md`, `DESIGN-SPEC.md`. `node_modules/` (Playwright 1.66.0, serve-handler) on disk only. | tracked (except `node_modules/`) |
 | `blender/` | Blender sources and outputs: `library/` (11 `.blend`, 11 `.glb`, metadata, renders, showcase, `build.py`, `composition.py`, `lib/`, `assets/`), `assets/data_center/`, `scripts/`, `pipeline/`, `exports/`, `renders/`. | tracked (except `.blend1`, `__pycache__`) |
 | `backups/` | M0 archive `omc-baseline-2026-12-19.tar.gz` (on disk only) + `.sha256`, `.files.sha256` (540 entries, `prototype/…` paths), restore-check log. | manifests tracked, archive ignored |
-| `docs/` | This context set, `design-references/`, `migration/` (M0 evidence, `PATH-MAP.md`, `relocation/`, `m1/`). | tracked |
+| `docs/` | This context set, `design-references/` (incl. the official Design 02 / Design 03 images), `design-system/` (M3.5 design proposal, awaiting approval), `migration/` (M0 evidence, `PATH-MAP.md`, `relocation/`, `m1/` … `m3/`, `m3.5/`). | tracked |
 | `tools/backup/` | `verify-backup.sh`, `smoke-restored.mjs`. | tracked |
 | Root Angular files | `angular.json`, `package.json`, `package-lock.json`, `src/`, `public/`, `e2e/`, `playwright.config.ts`, `tsconfig*.json`, `.editorconfig`, `.npmrc`, `.prettierrc`, `.vscode/` | tracked (M1); `node_modules/`, `dist/`, `.angular/`, `test-results/` ignored |
 

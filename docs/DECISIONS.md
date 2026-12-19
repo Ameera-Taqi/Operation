@@ -59,6 +59,9 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-19 | M2 technical decisions D-M2-01 … D-M2-04 below. | M2 implementation |
 | 2026-12-19 | M2 approved (`ba9d558`); M3 scope approved: provider architecture, Signals stores, Arabic/English localization with the approved ngx-translate dependencies, minimal integration harness; no dashboard, charts, Three.js or integrations. | Owner M3 authorization |
 | 2026-12-19 | M3 technical decisions D-M3-01 … D-M3-06 below. | M3 implementation |
+| 2026-12-20 | M3 approved (`c35610d`). M3.5 started: design and planning only — no code, token files, components, charts, Three.js, asset changes, dependencies or M4. | Owner M3 approval / M3.5 instructions |
+| 2026-12-20 | Design 02 (`design-02.png`, SHA-256 `4d9efa0f…`) and Design 03 (`design-03.png`, `b8aa2516…`) are the official visual references; committed in a dedicated commit (`7f88cde`). Design 02 governs the main dashboard and Infrastructure view; Design 03 the network/cybersecurity view; one shared design system; placeholder bars in Design 03 are guidance only; no geographic locations, threats or data may be invented. | Owner M3.5 instructions |
+| 2026-12-20 | M3.5 design proposal delivered (`docs/design-system/`). Proposed decisions DS-01 … DS-18 are **pending owner approval** and are not in force. | M3.5 deliverables |
 
 ## M1 technical decisions
 
@@ -205,6 +208,7 @@ dashboard shell exists.
 
 - The original migration plan text and the owner's requested changes to it (superseded for
   planning by the approved roadmap).
-- The original Design 02 / Design 03 image files (to be provided before M3.5).
-- The Design System structure (M3.5). State management and the i18n library were settled in M3
-  (the owner's M3 authorization names the approved ngx-translate dependencies; D-M3-02, D-M3-04).
+- ~~The original Design 02 / Design 03 image files.~~ **Supplied** 2026-12-20 (`7f88cde`).
+- The Design System: **proposed** in `docs/design-system/` (M3.5), awaiting the owner's approval
+  and answers to DS-01 … DS-18. State management and the i18n library were settled in M3 (the
+  owner's M3 authorization names the approved ngx-translate dependencies; D-M3-02, D-M3-04).

@@ -1,0 +1,16 @@
+# M3.5 integrity verification — 2026-12-20 00:22:27 +03
+## M0 baseline manifest (prototype/blender/ -> blender/, prototype/ -> legacy/; node_modules included)
+M0 manifest: 538/540 files match
+GLB: 28/28 match; .blend: 14/14 match
+differences: ["blender/DATA_CENTER_DELIVERABLES.md","blender/library/showcase/contact_sheet.html"]
+missing: []
+## git status legacy/ blender/ (expect empty)
+## tracked changes vs c35610d in legacy/ blender/ src/ e2e/ tools/ public/ package*.json (expect 0)
+       0
+## working-tree changes outside docs/ (expect empty)
+## reference images
+4d9efa0f704f8f8c1e6433c598589afb036dee541f3c26caa51864bde5f144ed  docs/design-references/design-02.png
+b8aa251603a3cf51c9e077e909a935c516072a0d2c82923082343f3a162ec9b9  docs/design-references/design-03.png
+## archive checksum (from project root)
+backups/omc-baseline-2026-12-19.tar.gz: OK
+note: the .blend count above includes Blender autosaves — .blend: 13/13 match (as reported in M3), .blend1: 1/1 match

@@ -64,7 +64,7 @@ Consequences:
 | Legacy prototype (`legacy/`) | Working HTML/CSS/JS + Three.js 0.170 dashboard, simulated data only. Phase 01–03 refinements + Flaticon UIcons/asset-rail UI pass complete. Regression: Phase 01 (9 runs, 0 errors), i18n OK, Phase 02 69/69, Phase 03 109/109. |
 | Dashboard visual approval | **No explicit approval of the Phase 03 dashboard is recorded** in the available history. The standing rule "Do not proceed to the internal pages until the dashboard receives explicit approval" still applies. |
 | Blender assets (`blender/`) | 11 asset library GLBs + Data Center source, renders, contact sheet, composition. Must not be regenerated or modified. |
-| Angular migration (Phase 04) | **M0 complete and approved** (2026-12-19). Relocation complete. **M1 complete and approved** (with documented limitations). **M2 complete and approved** (`ba9d558`; legacy domain in `src/app/core/{models,domain}`, golden parity 442/442). **M3 providers, state and localization complete — awaiting owner approval** (simulated provider behind `MONITORING_PROVIDER`, Signals stores, Arabic/English via ngx-translate with 328/328 legacy keys; see `docs/ROADMAP.md`, `docs/migration/m3/`). M3.5 not started. |
+| Angular migration (Phase 04) | **M0 complete and approved** (2026-12-19). Relocation complete. **M1 complete and approved** (with documented limitations). **M2 complete and approved** (`ba9d558`; legacy domain in `src/app/core/{models,domain}`, golden parity 442/442). **M3 complete and approved** (`c35610d`; simulated provider behind `MONITORING_PROVIDER`, Signals stores, Arabic/English via ngx-translate with 328/328 legacy keys). **M3.5 design system and visual architecture: proposal complete — awaiting the owner's design approval, not approved** (`docs/design-system/`; decisions DS-01 … DS-18 open). M4 not started. |
 | Root dependencies | Installed on 2026-12-19 (588 packages, `node_modules/` ≈ 403 MB) from exact pins; `package-lock.json` committed; `legacy-peer-deps=true` in `.npmrc` as a temporary npm 10.9.4 workaround (`docs/DECISIONS.md` D-M1-02). Production audit: 0 vulnerabilities; 16 accepted dev-tooling findings (D-M1-03). |
 | Location | Relocated to `~/Developer/Operation` on 2026-12-19; original left intact at `~/Desktop/Operation`. See `docs/migration/relocation/`. |
 
@@ -88,11 +88,17 @@ M3.5.
 
 ### "Design 02" and "Design 03"
 
-The owner has described both concepts (see [Approved product vision](#approved-product-vision-owner-2026-12-19)).
-The **image files are still not in the project**: no file, document, commit or chat message in the
-available history uses these names. The owner will provide the originals before the Design System
-milestone (M3.5). Until then, do not assume that they correspond to Phase 02 / Phase 03 or to any of
-the images above, and do not generate substitutes.
+Supplied by the owner on 2026-12-20 and declared the **official visual references**:
+
+| Reference | File | SHA-256 | Role |
+|---|---|---|---|
+| Design 02 — main dashboard | `docs/design-references/design-02.png` | `4d9efa0f704f8f8c1e6433c598589afb036dee541f3c26caa51864bde5f144ed` | Overall composition, identity, realistic interactive 3D infrastructure, lighting/materials, platforms, health indicators, alerts and incident details, charts/KPIs, navigation and visualization controls |
+| Design 03 — network and cybersecurity | `docs/design-references/design-03.png` | `b8aa251603a3cf51c9e077e909a935c516072a0d2c82923082343f3a162ec9b9` | Holographic network visualization, 3D globe, nodes and connections, data-flow particles, threat indicators, incident highlighting, depth and controlled neon |
+
+Both are 1024 × 576 PNGs, pixel-identical to the macOS decoding of the JPEGs the owner uploaded
+(checksums of the uploads in `docs/design-system/README.md` §1); committed in `7f88cde`. They are
+visual references, not application backgrounds; Design 03's placeholder bars are guidance only. The
+M3.5 analysis and proposal are in `docs/design-system/` (awaiting approval).
 
 ## Functionality preserved in `legacy/`
 
@@ -137,6 +143,6 @@ transcript is not available on this machine.
    **Superseded** for planning purposes by the approved roadmap of 2026-12-19 (`docs/ROADMAP.md`).
 2. ~~The "revised migration roadmap".~~ **Supplied** by the owner on 2026-12-19.
 3. ~~The "Design System approval milestone".~~ **Defined** as M3.5 (scope in `docs/ROADMAP.md`).
-4. "Design 02" and "Design 03": **described** by the owner; the **original image files are still
-   outstanding** (to be provided before M3.5).
+4. ~~"Design 02" and "Design 03" image files.~~ **Supplied** on 2026-12-20 (`7f88cde`; see
+   [above](#design-02-and-design-03)).
 5. Any explicit visual approval of the Phase 03 dashboard — still not recorded.

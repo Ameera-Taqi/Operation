@@ -25,8 +25,8 @@ is the functional reference, not the final visual design.
 | **Workspace relocation** | `~/Desktop/Operation` → `~/Developer/Operation` with verification | **Completed** (`docs/migration/relocation/RELOCATION-REPORT.md`) |
 | **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Completed and approved** (2026-12-19, with documented limitations) |
 | **M2 — Domain and Simulation Migration** | See [M2 acceptance criteria](#m2--domain-and-simulation-migration-acceptance-criteria) | **Completed and approved** (2026-12-19, `ba9d558`) |
-| **M3 — Providers, State and Localization** | See [M3 acceptance criteria](#m3--providers-state-and-localization-acceptance-criteria) | **Complete — awaiting owner approval** |
-| **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | Not started; owner to provide the original images before this milestone |
+| **M3 — Providers, State and Localization** | See [M3 acceptance criteria](#m3--providers-state-and-localization-acceptance-criteria) | **Completed and approved** (2026-12-20, `c35610d`) |
+| **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | **Design proposal complete — awaiting the owner's design approval (not approved).** References committed (`7f88cde`); proposal in `docs/design-system/`; decisions DS-01 … DS-18 open. See [M3.5 acceptance criteria](#m35--design-system-and-visual-architecture-acceptance-criteria) |
 | **M4 — New Dashboard Shell and Widgets** | — | Not started |
 | **M5 — ECharts Integration** | In-house directive over tree-shaken `echarts/core` | Not started |
 | **M6 — Immersive Three.js Integration** | Existing GLB assets, unchanged | Not started |
@@ -97,15 +97,32 @@ ECharts, Three.js, topology/cybersecurity UI, backend or real integrations.
 
 Deferred: production-bundle E2E, full legacy regression (from M2). Evidence: `docs/migration/m3/`.
 
+### M3.5 — Design System and Visual Architecture: acceptance criteria
+
+Scope: design and planning only. No application code, token files, components, charts, Three.js
+scenes, asset changes, dependencies or M4 work.
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | Original references in the project with checksums, dedicated commit | Met | `docs/design-references/design-0{2,3}.png`, `7f88cde`; `docs/design-system/README.md` §1 |
+| 2 | Reference analysis and reference-vs-proposal comparison | Met | `docs/design-system/README.md` §2–§4 |
+| 3 | Design system with proposed SCSS tokens / CSS custom properties (documentation only) | Met | `DESIGN-SYSTEM.md` |
+| 4 | Layout for 1920 × 1080, 1440 × 900, 2560 × 1440 and smaller screens | Met | `DASHBOARD-LAYOUT.md`, `RESPONSIVE-AND-RTL.md` |
+| 5 | Three.js and network/cybersecurity visual plans; asset limitations and separate improvement proposals | Met | `THREEJS-VISUAL-ARCHITECTURE.md`, `NETWORK-VISUALIZATION.md` |
+| 6 | Angular component architecture on the M3 contracts | Met | `COMPONENT-ARCHITECTURE.md` |
+| 7 | Measurable visual acceptance criteria and implementation plan | Met | `VISUAL-ACCEPTANCE-CRITERIA.md`, `IMPLEMENTATION-PLAN.md` |
+| 8 | No code, asset, legacy or dependency changes; tests and goldens untouched | Met | Commit contains documentation only; integrity log `docs/migration/m3.5/integrity.log` |
+| 9 | **Owner design approval** (including decisions DS-01 … DS-18) | **Open** | — |
+
 ## Known risks
 
 | Risk | Detail | Mitigation |
 |---|---|---|
-| Disk space | ≈ 8.56 GiB free at the end of M3 (10.96 GiB after the approved cleanup; mostly system cache growth). | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
+| Disk space | ≈ 8.56 GiB free at the end of M3; ≈ 9.3 GiB during M3.5 (system cache fluctuation). | No further downloads without approval; free space before M4–M6 (fonts, assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
 | Playwright browsers | No browser in the standard Playwright cache. E2E currently uses an existing compatible Chromium via `PLAYWRIGHT_BROWSERS_PATH` (a temporary cache path) or the installed Google Chrome via `OMC_E2E_CHANNEL=chrome`. | Owner to approve `npx playwright install chromium` into the standard cache when disk allows. |
 | npm peer-resolver workaround | `legacy-peer-deps=true` disables automatic peer installation. | Removal criteria in `docs/DECISIONS.md` D-M1-02. |
 | Dev-tooling vulnerabilities | 16 (15 moderate, 1 high) in Angular CLI/build tooling; production 0. | Accepted with monitoring, D-M1-03. |
-| Missing visual originals | Design 02 / Design 03 images not yet in the project. | Owner provides them before M3.5; no substitutes. |
+| Visual originals at low resolution | Design 02 / Design 03 supplied at 1024 × 576 (committed `7f88cde`); fine details are inferred. | Owner review checkpoints in M4 and M6; higher-resolution originals welcome; no substitutes generated. |
 | Two copies of the project | `~/Desktop/Operation` (original, iCloud) and `~/Developer/Operation` (working copy) can drift. | Work only in `~/Developer/Operation`; deleting the original is the owner's decision. |
 | CDN dependency of legacy | Three.js loads from CDN; offline runs fail. | Angular target bundles `three` 0.170.0 locally. |
 | Regression flakiness under load | Legacy `capture-i18n` / `validate-phase03` have timed out at high system load. | Run on a quiet machine; record load average; run copies of the scripts outside the repo so tracked screenshots are not overwritten (D-M1-07). |
