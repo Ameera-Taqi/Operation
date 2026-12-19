@@ -133,8 +133,10 @@ Dependency rules (`src/app/README.md`): `features → visualization, shared, cor
 `visualization → shared, core`; `shared → core/models`; `core` → nothing outside `core`. Features
 never import each other. `core/models` and `core/domain` stay Angular-free for parity testing.
 
-Planned mapping of legacy modules: `mock-data.js`, `simulation-engine.js`, `monitoring-state.js`,
-`kpi-thresholds.js` → `core/models` + `core/domain` (M2); `data-provider.js` → `core/providers`,
+Mapping of legacy modules: `mock-data.js`, `simulation-engine.js`, `monitoring-state.js`,
+`kpi-thresholds.js` → `core/models` + `core/domain` (**done in M2**: pure functions, randomness and
+time injected, parity-tested against golden snapshots of the legacy modules — D-M2-01…03; the
+engine's listener mechanics move to the M3 provider); planned: `data-provider.js` → `core/providers`,
 state → `core/state`, `translations.js` → `core/i18n` + `public/assets/i18n` (M3);
 `infrastructure-view.js`, `network-topology.js`, `asset-factory.js`, `path-overlay.js` →
 `visualization/engine` (M6); GLBs → `public/assets/models` (M6, copied unchanged).
@@ -144,6 +146,7 @@ state → `core/state`, `translations.js` → `core/i18n` + `public/assets/i18n`
 | Layer | Tool | Location / pattern | Command |
 |---|---|---|---|
 | Unit | Vitest 4 via `@angular/build:unit-test` (jsdom) | `src/**/*.spec.ts` | `npm test` |
+| Legacy domain parity | Vitest, golden snapshots extracted from `legacy/scripts/` | `src/app/core/domain/parity/` | `npm test`; re-extract with `npm run parity:golden` |
 | E2E | Playwright 1.66 | `e2e/**/*.e2e.ts` (`testDir` + `testMatch` in `playwright.config.ts`) | `npm run e2e` |
 | Legacy regression | Playwright scripts | `legacy/validation/*.mjs` | see `docs/HANDOVER.md` |
 

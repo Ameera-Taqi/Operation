@@ -1,0 +1,13 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size
+main.js             | main          |   1.27 MB | 
+styles.css          | styles        | 261 bytes | 
+
+                    | Initial total |   1.27 MB
+
+Application bundle generation complete. [0.963 seconds] - 2026-12-19T20:28:37.994Z
+
+Output location: /tmp/omc-m2-dist-dev
+
+exit=0

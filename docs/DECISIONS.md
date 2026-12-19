@@ -55,6 +55,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-19 | Product vision: premium, immersive, enterprise-grade operations command center. Legacy prototype = functional reference, not final visual design. Visual direction Design 02 (cinematic 3D dashboard) and Design 03 (holographic topology / cybersecurity); original images to be provided before M3.5. Functional parity mandatory; pixel parity not required. | M1 authorization (see `PROJECT-CONTEXT.md`) |
 | 2026-12-19 | Approved roadmap M0 → M9 including M3.5 Design System and Visual Architecture Approval; each milestone needs explicit approval. | M1 authorization (see `ROADMAP.md`) |
 | 2026-12-19 | M1 technical decisions D-M1-01 … D-M1-07 below. | M1 authorization |
+| 2026-12-19 | M1 approved with documented limitations; M2 scope approved (domain and simulation only, golden parity against legacy, no UI/provider/state work). | Owner M2 authorization |
+| 2026-12-19 | M2 technical decisions D-M2-01 … D-M2-04 below. | M2 implementation |
 
 ## M1 technical decisions
 
@@ -117,6 +119,40 @@ directory (with a `node_modules` symlink to `legacy/node_modules`) and run the c
 did. During M1 the Phase 01 / i18n scripts were first run in place and overwrote 18 tracked PNGs;
 they were restored from Git and re-verified against the M0 manifest (record in
 `docs/migration/m1/README.md`).
+
+## M2 technical decisions
+
+M1 approved by the owner on 2026-12-19 with its documented limitations and deferred verification
+items (real clean `npm ci`, dev-tooling vulnerabilities, the temporary npm workaround and browser
+configuration remain follow-ups).
+
+**D-M2-01 — Framework-independent domain with injected randomness and time.** `core/models` holds
+the contracts derived from the legacy source (no new fields or rules); `core/domain` holds pure
+functions ported from `mock-data.js`, `simulation-engine.js`, `monitoring-state.js` and
+`kpi-thresholds.js`. Random and clock inputs are parameters (`RandomSource`, `now`), defaulting to
+`Math.random` / `Date.now()`, so production behaviour is unchanged and tests are deterministic.
+
+**D-M2-02 — Deliberate deviations (no effect on compared output).**
+1. `deriveMonitoringState` derives from a structured clone instead of mutating its input.
+2. `selectAsset` / `focusAlert` are immutable transitions; like legacy they do not re-derive.
+3. One injected `now` per scenario build for `scenarioStartedAt`, action time and `generatedAt`
+   (legacy read the clock separately, milliseconds apart).
+4. `resolveScenarioId` accepts own scenario keys only (`Object.hasOwn`); legacy would have accepted
+   inherited keys such as `toString` and thrown.
+5. The engine's listener mechanics (`subscribe`, `emit`, `getState`, `applyScenario`) are not part
+   of the domain; they become the replaceable provider in M3.
+
+**D-M2-03 — Golden snapshot parity against the legacy modules.** `tools/parity/extract-legacy-golden.mjs`
+(`npm run parity:golden`) imports the legacy modules read-only with a seeded `Math.random`
+(mulberry32, seed 20261219, reseeded per scenario) and a pinned clock, and writes the goldens to
+`src/app/core/domain/parity/golden/`. They are generated output only: never edited by hand, and
+regenerated only when the legacy reference itself changes (with owner approval). Normalization is
+limited to lossless encoding (`undefined`, `Set`, non-finite numbers) and rewriting local `HH:MM`
+action times when the test time zone differs from the extraction zone (`Asia/Kuwait`). Details and
+results: `docs/migration/m2/README.md`.
+
+**D-M2-04 — JSON imports in specs.** `tsconfig.spec.json` sets `resolveJsonModule` so the parity
+spec imports the goldens directly; the application configuration is unchanged.
 
 ## Decisions not available
 

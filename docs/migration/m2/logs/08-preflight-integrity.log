@@ -1,0 +1,48 @@
+## workspace
+/Users/ameerataqi/Developer/Operation
+## disk
+/dev/disk3s1s1   228Gi    12Gi   9.9Gi    55%    459k  103M    0%   /
+available: 9.85 GiB
+## load
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+## git
+0fcadb7 docs: M1 approved vision, roadmap, decisions and validation evidence
+6b35075 M1: Angular foundation
+1555002 docs: relocation records and recovered project context
+b3dc053 relocation: replace absolute paths with relative
+c7916a8 M0: reorganise legacy layout (prototype/ -> legacy/, prototype/blender/ -> blender/)
+9cb1ee2 M0: backup manifest, verification tooling and baseline regression evidence
+e1adf4a Baseline: legacy Operations Monitoring Center prototype (pre-Angular)
+ M package.json
+ D src/app/core/domain/.gitkeep
+ D src/app/core/models/.gitkeep
+ M tsconfig.spec.json
+?? docs/migration/m2/
+?? src/app/core/domain/index.ts
+?? src/app/core/domain/kpi-thresholds.spec.ts
+?? src/app/core/domain/kpi-thresholds.ts
+?? src/app/core/domain/mock-data.spec.ts
+?? src/app/core/domain/mock-data.ts
+?? src/app/core/domain/monitoring-state.spec.ts
+?? src/app/core/domain/monitoring-state.ts
+?? src/app/core/domain/parity/
+?? src/app/core/domain/simulation.spec.ts
+?? src/app/core/domain/simulation.ts
+?? src/app/core/models/alert.ts
+?? src/app/core/models/device.ts
+?? src/app/core/models/index.ts
+?? src/app/core/models/infrastructure.ts
+?? src/app/core/models/kpi.ts
+?? src/app/core/models/metrics.ts
+?? src/app/core/models/monitoring-state.ts
+?? src/app/core/models/operations.ts
+?? src/app/core/models/scenario.ts
+?? src/app/core/models/status.ts
+?? tools/parity/
+## legacy / Blender / GLB tracked changes (expect none)
+       0
+## legacy domain sources sha256
+0c30931bf39664bd48b77fbe5680d24d319f1f9837d86d81e51d1ab33441fbb6  legacy/scripts/mock-data.js
+892309bf7f7b4ca82450355b247397c7bb76bbfe25f126d68e4d098b26a102a5  legacy/scripts/simulation-engine.js
+b0d45930dc125a130e69dd86a1358e17e16923e423203bbd4f67891a6aca5d5a  legacy/scripts/monitoring-state.js
+8593102f592a9dcfa9f3b734930f9cc1326bb089248f55ed62949333b0f52c07  legacy/scripts/kpi-thresholds.js

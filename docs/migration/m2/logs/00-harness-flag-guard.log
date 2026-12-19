@@ -1,0 +1,2 @@
+Usage: node tools/parity/extract-legacy-golden.mjs [outputDir]
+exit=2

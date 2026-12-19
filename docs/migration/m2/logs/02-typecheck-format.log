@@ -1,0 +1,5 @@
+app: 0 errors
+spec: 0 errors
+e2e: 0 errors
+Checking formatting...
+All matched files use Prettier code style!

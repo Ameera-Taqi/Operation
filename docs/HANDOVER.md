@@ -2,16 +2,20 @@
 
 For whoever (person or agent) continues this project from `~/Developer/Operation`.
 Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `ROADMAP.md` →
-`ARCHITECTURE.md` → `migration/m1/README.md` → `migration/relocation/RELOCATION-REPORT.md`.
+`ARCHITECTURE.md` → `migration/m2/README.md` → `migration/m1/README.md` →
+`migration/relocation/RELOCATION-REPORT.md`.
 
 ## Where things stand (2026-12-19)
 
 - Working copy: `~/Developer/Operation` (local, not iCloud-synced). Original:
   `~/Desktop/Operation` (iCloud Desktop), left untouched; deleting it is the owner's manual decision.
-- M0 approved; relocation complete. **M1 corrective actions complete — awaiting the owner's
-  explicit approval.** **M2 must not start** until M1 is approved.
-- Root dependencies installed (588 packages) from the committed lockfile; builds, unit tests and
-  the E2E smoke test are green.
+- M0 and M1 approved; relocation complete. **M2 (domain and simulation) complete — awaiting the
+  owner's explicit approval.** **M3 must not start** until M2 is approved.
+- The legacy domain lives in `src/app/core/{models,domain}` as pure, strictly typed TypeScript,
+  verified against golden snapshots of the legacy modules (`docs/migration/m2/README.md`). The app
+  does not use it yet; providers, state and localization are M3.
+- Root dependencies installed (588 packages) from the committed lockfile; builds, unit tests
+  (473) and the E2E smoke test are green.
 - The Angular app shows a neutral foundation placeholder; it is not a design. Visual design work
   waits for M3.5 and the original Design 02 / Design 03 images.
 
@@ -27,12 +31,13 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `b3dc053` | Relocation: absolute → relative paths |
 | `1555002` | Relocation records and recovered project context (as recovered) |
 | `6b35075` | M1 Angular foundation, `package-lock.json`, `.npmrc` workaround, modular structure, test setup |
-| next commit | M1 documentation updates and evidence (`docs/migration/m1/`) |
+| `0fcadb7` | M1 documentation updates and evidence (`docs/migration/m1/`) |
+| M2 commit | M2 domain models, domain, golden parity harness, goldens, tests, documentation and evidence (`docs/migration/m2/`) |
 
 ## Before doing anything else
 
-1. Get the owner's explicit approval of M1 (`docs/ROADMAP.md` → M1 acceptance criteria).
-2. Do not begin M2 until that approval; then follow the M2 scope only.
+1. Get the owner's explicit approval of M2 (`docs/ROADMAP.md` → M2 acceptance criteria).
+2. Do not begin M3 until that approval; then follow the M3 scope only.
 3. Still outstanding from the owner: the original Design 02 / Design 03 images (before M3.5); an
    explicit visual approval of the legacy dashboard is not recorded.
 4. Approvals still needed for: a real clean `npm ci`, any dependency/browser download, any Angular,
@@ -45,7 +50,8 @@ cd ~/Developer/Operation
 npm start                      # Angular dev server → http://localhost:4200
 npm run build                  # production build (dist/)
 npm run build:dev              # development build
-npm test                       # Vitest unit tests (src/**/*.spec.ts)
+npm test                       # Vitest unit tests (src/**/*.spec.ts), incl. legacy parity
+npm run parity:golden -- /tmp/golden-check   # re-extract legacy goldens elsewhere, then diff -r with src/app/core/domain/parity/golden
 npx tsc -p tsconfig.app.json --noEmit && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p e2e/tsconfig.json --noEmit
 
 # E2E (e2e/**/*.e2e.ts). Needs a browser without downloading one — pick one:
@@ -78,8 +84,11 @@ only `legacy/node_modules`.
 
 ## Known open items
 
-- Disk: ≈ 4.2 GB free on a 98 % full volume. Avoid further downloads; free space before the asset-
-  and browser-heavy milestones.
+- Disk: ≈ 9.85 GiB free at the end of M2, below the 10 GiB working threshold. Avoid further
+  downloads; free space before the asset- and browser-heavy milestones. The full legacy regression
+  was skipped in M2 for this reason.
+- Golden snapshots (`src/app/core/domain/parity/golden/`) are generated, never hand-edited; parity
+  failures mean the TypeScript domain diverged from legacy (D-M2-03).
 - No Playwright browser in the standard cache (`~/Library/Caches/ms-playwright`). Installing
   Chromium there (`npx playwright install chromium`) needs owner approval.
 - `legacy-peer-deps=true` is temporary (D-M1-02); 16 dev-tooling audit findings are accepted with

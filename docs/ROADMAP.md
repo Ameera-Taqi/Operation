@@ -23,8 +23,8 @@ is the functional reference, not the final visual design.
 |---|---|---|
 | **M0 — Safety baseline and backup** | Git baseline, tag, archive, checksum manifest, legacy reorganisation | **Completed and approved** (2026-12-19) |
 | **Workspace relocation** | `~/Desktop/Operation` → `~/Developer/Operation` with verification | **Completed** (`docs/migration/relocation/RELOCATION-REPORT.md`) |
-| **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Corrective actions complete — awaiting owner approval** |
-| **M2 — Domain and Simulation Migration** | See [M2 scope](#m2--domain-and-simulation-migration-scope) | Not started (requires M1 approval) |
+| **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Completed and approved** (2026-12-19, with documented limitations) |
+| **M2 — Domain and Simulation Migration** | See [M2 acceptance criteria](#m2--domain-and-simulation-migration-acceptance-criteria) | **Complete — awaiting owner approval** |
 | **M3 — Providers, State and Localization** | Replaceable monitoring provider interface; RxJS provider; Angular Signals stores; Arabic RTL and English LTR; single selected language; translation parity | Not started |
 | **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | Not started; owner to provide the original images before this milestone |
 | **M4 — New Dashboard Shell and Widgets** | — | Not started |
@@ -54,21 +54,32 @@ Criteria as approved by the owner; status as of the M1 corrective actions (2026-
 
 Evidence: `docs/migration/m1/`.
 
-### M2 — Domain and Simulation Migration: scope
+### M2 — Domain and Simulation Migration: acceptance criteria
 
-- Typed domain models.
-- Existing mock data.
-- All ten simulation scenarios.
-- Monitoring-state derivation.
-- Selectors and KPI thresholds.
-- Golden snapshot parity tests against the legacy implementation.
-- No dashboard redesign.
+Scope: typed domain models, the existing mock data, all ten simulation scenarios, monitoring-state
+derivation, selectors and KPI thresholds, golden snapshot parity tests against the legacy
+implementation. No providers, state, localization, widgets, charts, Three.js or redesign.
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | Strict TypeScript, 0 errors | Met | app, spec and e2e configs |
+| 2 | All required entities represented | Met | `src/app/core/models/` (assets, devices, connections, status, alerts/incidents, severity, services, KPIs, metrics, scenarios, derived state, selection and focus) |
+| 3 | All ten scenarios implemented | Met | `core/domain/simulation.ts` |
+| 4 | Golden parity tests pass | Met | 442/442, first run, no discrepancies; sensitivity verified with planted defects |
+| 5 | Domain unit tests pass | Met | 28/28 |
+| 6 | Development and production builds | Met | Both green |
+| 7 | Existing M1 tests pass | Met | Unit 3/3, E2E smoke 1/1 |
+| 8 | Legacy, Blender and GLB integrity | Met | No changes; legacy domain hashes unchanged (full legacy regression not run — disk below 10 GiB, owner approved) |
+| 9 | Documentation updated | Met | This file, `DECISIONS.md` D-M2-01…04, `ARCHITECTURE.md`, `HANDOVER.md`, `PROJECT-CONTEXT.md`, `src/app/core/README.md` |
+| 10 | Dedicated local M2 commit | Met | See `docs/HANDOVER.md` → Git |
+
+Evidence: `docs/migration/m2/`.
 
 ## Known risks
 
 | Risk | Detail | Mitigation |
 |---|---|---|
-| Disk space | Data volume 98 % used, ≈ 4.2 GB free after the M1 install. | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
+| Disk space | ≈ 9.85 GiB free at the end of M2 (10.96 GiB after the approved cleanup; system caches grow over time). | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
 | Playwright browsers | No browser in the standard Playwright cache. E2E currently uses an existing compatible Chromium via `PLAYWRIGHT_BROWSERS_PATH` (a temporary cache path) or the installed Google Chrome via `OMC_E2E_CHANNEL=chrome`. | Owner to approve `npx playwright install chromium` into the standard cache when disk allows. |
 | npm peer-resolver workaround | `legacy-peer-deps=true` disables automatic peer installation. | Removal criteria in `docs/DECISIONS.md` D-M1-02. |
 | Dev-tooling vulnerabilities | 16 (15 moderate, 1 high) in Angular CLI/build tooling; production 0. | Accepted with monitoring, D-M1-03. |

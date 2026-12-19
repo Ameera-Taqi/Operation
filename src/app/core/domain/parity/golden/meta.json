@@ -1,0 +1,33 @@
+{
+ "description": "Golden snapshots of the legacy domain (functional reference) for the M2 parity tests.",
+ "generator": "tools/parity/extract-legacy-golden.mjs",
+ "legacySources": {
+  "legacy/scripts/mock-data.js": "0c30931bf39664bd48b77fbe5680d24d319f1f9837d86d81e51d1ab33441fbb6",
+  "legacy/scripts/simulation-engine.js": "892309bf7f7b4ca82450355b247397c7bb76bbfe25f126d68e4d098b26a102a5",
+  "legacy/scripts/monitoring-state.js": "b0d45930dc125a130e69dd86a1358e17e16923e423203bbd4f67891a6aca5d5a",
+  "legacy/scripts/kpi-thresholds.js": "8593102f592a9dcfa9f3b734930f9cc1326bb089248f55ed62949333b0f52c07"
+ },
+ "seed": 20261219,
+ "random": "mulberry32, reseeded before every scenario build",
+ "fixedNow": 1797710400000,
+ "fixedNowIso": "2026-12-19T20:00:00.000Z",
+ "timeZone": "Asia/Kuwait",
+ "node": "v22.21.0",
+ "scenarios": [
+  "normal",
+  "dbOutage",
+  "serverFailure",
+  "networkDisconnect",
+  "highLatency",
+  "appOutage",
+  "cyberThreat",
+  "serviceDegradation",
+  "threatBlocked",
+  "recovery"
+ ],
+ "encoding": {
+  "$undefined": "property or element whose value is undefined",
+  "$set": "Set serialized in insertion order",
+  "$number:": "non-finite number (NaN, Infinity)"
+ }
+}

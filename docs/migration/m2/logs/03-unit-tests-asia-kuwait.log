@@ -1,0 +1,503 @@
+❯ Building...
+✔ Building...
+Initial chunk files                          | Names                                     |  Raw size
+spec-app-core-domain-parity-legacy-parity.js | spec-app-core-domain-parity-legacy-parity |   2.16 MB | 
+chunk-HSVEE225.js                            | -                                         |  43.04 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+spec-app-core-domain-mock-data.js            | spec-app-core-domain-mock-data            |   4.02 kB | 
+spec-app-app.js                              | spec-app-app                              |   3.29 kB | 
+spec-app-core-domain-simulation.js           | spec-app-core-domain-simulation           |   3.22 kB | 
+spec-app-core-domain-monitoring-state.js     | spec-app-core-domain-monitoring-state     |   2.74 kB | 
+spec-app-core-domain-kpi-thresholds.js       | spec-app-core-domain-kpi-thresholds       |   1.59 kB | 
+chunk-XNQXWA64.js                            | -                                         |   1.50 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+styles.css                                   | styles                                    | 222 bytes | 
+
+                                             | Initial total                             |   2.22 MB
+
+Application bundle generation complete. [1.694 seconds] - 2026-12-19T20:28:29.986Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+ ✓ |operations-monitoring-center| src/app/core/domain/kpi-thresholds.spec.ts > kpiStatus > availability: higher is better, boundaries inclusive 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/kpi-thresholds.spec.ts > kpiStatus > response time: lower is better, boundaries inclusive 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/kpi-thresholds.spec.ts > kpiStatus > utilization: lower is better, boundaries exclusive 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/kpi-thresholds.spec.ts > kpiStatus > is unavailable for missing values and unknown KPIs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/kpi-thresholds.spec.ts > kpiStatus > accepts alternative thresholds 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > mock data inventory > has 142 monitored devices: 98 network, 24 security, 20 servers 3ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > mock data inventory > has eleven infrastructure areas plus three racks, all with unique ids 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > mock data inventory > references only known entities in every relationship 4ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > mock data inventory > references only known entities and relationships in the incident catalogue 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > series generators > are deterministic for the same random source 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > series generators > keep attack bars within [0.08, 1] and traffic at 45 points 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > createInitialState > applies the baseline device conditions and base alerts 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/mock-data.spec.ts > createInitialState > returns copies that do not share references with the shared templates 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > deriveMonitoringState > does not modify its input 6ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > deriveMonitoringState > keeps the rounded health distribution at exactly 100 % in every scenario 14ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > deriveMonitoringState > clears a focus that no longer matches an alert 3ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > deriveMonitoringState > times alerts from the scenario start 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > selectors > resolve racks as devices and areas as assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > selectors > find related alerts and defined connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/monitoring-state.spec.ts > selectors > resolve an incident focus with only the reported path 0ms
+ ✓ |operations-monitoring-center| src/app/app.spec.ts > App > should create the app 40ms
+ ✓ |operations-monitoring-center| src/app/app.spec.ts > App > should render the neutral foundation placeholder 8ms
+ ✓ |operations-monitoring-center| src/app/app.spec.ts > App > should run without zone.js 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > scenarios > defines the ten legacy scenarios 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > scenarios > falls back to normal for unknown ids, including inherited object keys 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > scenarios > is deterministic for the same clock and random seed 53ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > scenarios > starts every scenario without selection or focus and with the scenario clock 8ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > scenarios > never mutates the shared templates 8ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > nowAction > stamps the scenario clock as local HH:MM 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > selection and incident focus > returns new states and leaves the input unchanged 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/simulation.spec.ts > selection and incident focus > stores unknown focus ids as given; focus resolution then yields nothing 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — golden metadata > covers exactly the ten migrated scenarios in order 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > exports the same set of constants 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > ASSETS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > CONNECTIONS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > DEPENDENCIES matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > NETWORK_GROUPS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > DEVICE_KINDS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > DEVICES matches the legacy value 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > BASELINE_DEVICE_STATUS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > DATA_QUALITY matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > ALERT_LIBRARY matches the legacy value 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > BASE_ALERT_IDS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > BASE_ACTIONS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > SERVICES matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > BASE_RESPONSE_MS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > ATTACK_WINDOWS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > SCENARIOS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > KPI_THRESHOLDS matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — static domain data > KPI_STATUS_COLOR matches the legacy value 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, null) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, $undefined) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, $number:NaN) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 0) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 8) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 12) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 42) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 50) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 69) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 69.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 70) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 84.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 85) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 86) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 94.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 95) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 98.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 99) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 99.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 100) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 149) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 150) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 151) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 299) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 300) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 301) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 1200) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(availability, 2400) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, null) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, $undefined) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, $number:NaN) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 0) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 8) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 12) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 42) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 50) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 69) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 69.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 70) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 84.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 85) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 86) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 94.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 95) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 98.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 99) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 99.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 100) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 149) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 150) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 151) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 299) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 300) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 301) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 1200) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(responseMs, 2400) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, null) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, $undefined) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, $number:NaN) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 0) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 8) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 12) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 42) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 50) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 69) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 69.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 70) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 84.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 85) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 86) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 94.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 95) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 98.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 99) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 99.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 100) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 149) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 150) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 151) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 299) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 300) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 301) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 1200) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(utilization, 2400) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, null) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, $undefined) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, $number:NaN) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 0) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 8) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 12) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 42) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 50) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 69) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 69.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 70) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 84.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 85) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 86) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 94.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 95) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 98.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 99) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 99.9) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 100) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 149) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 150) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 151) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 299) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 300) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 301) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 1200) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — KPI status thresholds > kpiStatus(unknownKpi, 2400) 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — unknown scenario fallback > falls back to normal with the identical state 5ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.devices 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.links 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.metrics 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > full derived state 3ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario normal > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.devices 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.links 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.metrics 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario dbOutage > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serverFailure > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.links 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario networkDisconnect > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.devices 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario highLatency > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario appOutage > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario cyberThreat > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario serviceDegradation > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario threatBlocked > selection and focus interaction 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > resolves the scenario id 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > derived state has the same fields 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.assets 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.devices 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.connections 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.links 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.alerts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.actions 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.services 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.systemCounts 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.distribution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.distributionPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.healthPct 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.overallHealth 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.metrics 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.kpis 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.attackStats 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.attackWindows 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.attackBars 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.traffic 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.responseMs 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.metricOverrides 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.selectedAssetId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.focusAlertId 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.scenarioStartedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > state.generatedAt 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > full derived state 2ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > entity selectors (entity, area, connections, related alerts, dependents) 1ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > incident focus resolution 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > KPI and service availability status 0ms
+ ✓ |operations-monitoring-center| src/app/core/domain/parity/legacy-parity.spec.ts > legacy parity — scenario recovery > selection and focus interaction 0ms
+
+ Test Files  6 passed (6)
+      Tests  473 passed (473)
+   Start at  23:28:30
+   Duration  2.40s (transform 1.10s, setup 1.67s, import 1.21s, tests 240ms, environment 6.58s)
+
+exit=0

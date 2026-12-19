@@ -1,0 +1,30 @@
+❯ Building...
+✔ Building...
+Initial chunk files                          | Names                                     |  Raw size
+spec-app-core-domain-parity-legacy-parity.js | spec-app-core-domain-parity-legacy-parity |   2.16 MB | 
+chunk-HSVEE225.js                            | -                                         |  43.04 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+spec-app-core-domain-mock-data.js            | spec-app-core-domain-mock-data            |   4.02 kB | 
+spec-app-app.js                              | spec-app-app                              |   3.29 kB | 
+spec-app-core-domain-simulation.js           | spec-app-core-domain-simulation           |   3.22 kB | 
+spec-app-core-domain-monitoring-state.js     | spec-app-core-domain-monitoring-state     |   2.74 kB | 
+spec-app-core-domain-kpi-thresholds.js       | spec-app-core-domain-kpi-thresholds       |   1.59 kB | 
+chunk-XNQXWA64.js                            | -                                         |   1.50 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+styles.css                                   | styles                                    | 222 bytes | 
+
+                                             | Initial total                             |   2.22 MB
+
+Application bundle generation complete. [1.387 seconds] - 2026-12-19T20:28:34.538Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  6 passed (6)
+      Tests  473 passed (473)
+   Start at  20:28:34
+   Duration  1.76s (transform 943ms, setup 1.52s, import 1.11s, tests 236ms, environment 2.84s)
+
+exit=0
