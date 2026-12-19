@@ -1,6 +1,6 @@
 # Network and Cybersecurity Visualization (Design 03)
 
-Status: **proposal (M3.5); implementation in M6.** Real-time Three.js geometry, shaders, particles
+Status: **approved (M3.5, 2026-12-20; DS-06 with conditions); implementation in M6.** Real-time Three.js geometry, shaders, particles
 and interactive objects — no images or videos. Shares the renderer, post-processing, camera rig,
 picking, labels, theme and lifecycle of `THREEJS-VISUAL-ARCHITECTURE.md`. Replaces the legacy
 flat "Live Network Topology" presentation while keeping its functional behaviour.
@@ -22,6 +22,10 @@ Rules: every visual state comes from these fields. No geographic positions, thre
 attack counts per node or extra connections are invented. Design 03's placeholder bars and world
 map are layout guidance only (DS-06).
 
+DS-06 as approved: an **abstract holographic globe without invented geographic data**, the
+**infrastructure platform beneath the globe retained as in Design 03** (§5a), and **adaptive
+quality settings** (§11).
+
 ## 2. Composition
 
 ```
@@ -33,7 +37,9 @@ map are layout guidance only (DS-06).
             ·      apps sector ◉ apps ◉ user-svcs   campus ◉ corp   wan ◉ branches
               ·                    ∘∘∘∘                ∘∘∘∘∘∘∘∘        ∘∘∘∘∘∘ ·
                     · · · ·   graticule 15°, fresnel rim   · · · ·
-         ════════════════ scanner floor ring (grounding only) ════════════════
+                         ╲ ┊ tether on hover/selection ┊ ╱
+      ▣ internet ▣ vpn ▣ firewall ▣ ids-ips ▣ dc-core ▣ core ▣ db ▣ apps ▣ users ▣ corp ▣ branches
+         ════════ infrastructure platform: front arc of plinths + scanner floor ════════
 ```
 
 ## 3. Holographic globe geometry
@@ -44,7 +50,7 @@ map are layout guidance only (DS-06).
 | Graticule | Latitude/longitude lines every 15° as one `LineSegments` (`#27c5ff`, 0.10 alpha; equator and prime meridian 0.18) | 1 |
 | Dot lattice | Fibonacci sphere, 5,000 points at R × 1.002, `Points` with a shader: size 1.6 px, alpha by view-facing (front 0.5, back 0.08), slow per-point twinkle (period 6–10 s, disabled with reduced motion) | 1 |
 | Orbit rings | Two thin tilted rings (R × 1.25, R × 1.4) at 0.12 alpha — depth cue only, static | 1 |
-| Scanner floor | Disc under the globe (radius R × 2.2) with radial grid shader and one slow sweep (8 s; off with reduced motion) | 1 |
+| Scanner floor | Disc under the globe (radius R × 2.2) with radial grid shader and one slow sweep (8 s; off with reduced motion); carries the infrastructure platform (§5a) | 1 |
 
 No continents or map textures (no geography exists in the data). The globe does not auto-rotate:
 node positions must stay where operators learned them.
@@ -81,6 +87,28 @@ node positions must stay where operators learned them.
   `#ffad32`, critical `#ff414d`, unavailable `#6d8096`.
 - Only links in `state.links` are drawn.
 
+## 5a. Infrastructure platform beneath the globe (DS-06, retained from Design 03)
+
+- **Content:** the 11 existing library GLBs (one per area), unchanged, cloned from the cached
+  templates of `AssetLibraryService` (shared geometry and materials with the Infrastructure view;
+  no second download, no asset modification), each on the runtime plinth of
+  `THREEJS-VISUAL-ARCHITECTURE.md` §9.
+- **Placement:** a front arc on the scanner floor (radius R × 1.9, spanning −80°…+80° around the
+  globe's base), ordered by the same group sectors as the hubs (edge → security → datacenter →
+  apps → campus → wan), so each model sits under its hub's longitude. Data Center at the arc
+  centre, scaled 1.15; other models at 0.55 of their Infrastructure-view scale. Deterministic,
+  identical in both languages (never mirrored).
+- **Status:** plinth status ring and critical beacon exactly as the Infrastructure view (same
+  `SceneInput` fields, same shared materials); no other status logic.
+- **Connections:** none drawn on the platform. Area links stay on the globe (one representation
+  per link). On hover or selection of a model or its hub, a thin vertical **tether** (cyan,
+  0.5 alpha, `Line2` 1.5 px) joins the model to its hub on the globe.
+- **Interaction:** models are pickable (proxy boxes) and call the same commands as hubs
+  (`UIStore.setHovered`, `UIStore.openEntity`); incident focus dims unrelated models like hubs.
+- **Labels:** short CSS2D captions (icon + status) below each plinth; full names in the tooltip
+  (avoids duplicating the hub labels).
+- **Layers menu:** "Infrastructure platform" can be hidden (presentation only, default on).
+
 ## 6. Animated data flow
 
 - GPU particles as in the infrastructure view (one instanced draw, curves in a `DataTexture`,
@@ -110,7 +138,7 @@ Rendered **only** from security alerts in the state:
   segmented ring whose colour is the alert severity.
 - **Confidence:** `confirmed` → solid ring; `high`/`medium` → dashed ring and the label tag
   "suspected" (legacy confidence keys). Example: `scn-cyber` is critical but `confidence: medium`,
-  so it renders as a *suspected* critical threat, never as confirmed.
+  so it renders as a "suspected" critical threat, never as confirmed.
 - **Lifecycle:** `contained`/`resolved` → ring stops pulsing and shows a check/shield glyph
   (e.g. `scn-block`, `a1`: confirmed, contained).
 - **Path:** only `pathConnIds` with their `pathKind` (`observed` amber, `failed` red,
@@ -135,30 +163,51 @@ Rendered **only** from security alerts in the state:
 
 ## 10. Camera controls
 
-- `PerspectiveCamera` fov 32°, distance fitted to the front-hemisphere node bounds within the
-  usable rectangle (iterative fit as legacy `_frameFor`, using measured overlay rectangles).
+- `PerspectiveCamera` fov 32°, distance fitted to the front-hemisphere node bounds plus the
+  infrastructure platform arc within the usable rectangle (iterative fit as legacy `_frameFor`, using measured overlay rectangles).
 - `OrbitControls`: damping 0.08, azimuth ± 60°, polar 60°–115°, distance 0.6×–1.5× of the fit
   distance, pan disabled (globe stays centred), zoom speed 0.8. Toolbar: reset, zoom in/out.
 - No auto-rotation; no camera motion without user action except focus/exit transitions.
 
-## 11. Performance budget (Network view)
+## 11. Performance budget and adaptive quality (Network view)
 
 | Metric | Budget |
 |---|---|
 | Frame time | p95 ≤ 16.7 ms at 1920 × 1080 (DPR ≤ 1.5); ≥ 30 fps at 2560 × 1440 |
-| Draw calls | ≤ 60 (shell, graticule, lattice, rings, floor, hubs ≈ 11 × 3 batched to instancing, devices 2, links 3, particles 1, overlays) |
-| Vertices | ≤ 150 k (shell 6 k, lattice 5 k points, arcs ≈ 15 × 64 + 176 × 16, devices 142 × 42) |
+| Draw calls | ≤ 250: globe ≤ 60 (shell, graticule, lattice, rings, floor, hubs batched to instancing, devices 2, links 3, particles 1, overlays) + platform ≤ 190 (11 GLB clones ≈ 180, plinths and rings instanced) |
+| Triangles / vertices | ≤ 350 k triangles in total; globe ≤ 150 k vertices (shell 6 k, lattice 5 k points, arcs ≈ 15 × 64 + 176 × 16, devices 142 × 42) |
 | Particles | ≤ 600 instances |
 | Transparent overdraw | Shell + lattice + floor only; glow sprites only for non-healthy nodes |
 | CPU per frame | No per-node JavaScript work; uniforms only (time, emphasis) |
 | Rebuild on scenario change | ≤ 30 ms (colours/emphasis via instance attributes, no geometry rebuild) |
 
+**Adaptive quality** (`QualityGovernor`, shared with the Infrastructure view). The tier is chosen
+automatically from measured frame time (drop when p95 > 20 ms for 2 s, raise after 10 s below
+12 ms; never more than one step per 10 s). The layers menu offers *Auto* (default), *High*,
+*Balanced* and *Low* as a presentation-only override for the session (not persisted, no store
+change). Monitoring content is identical in every tier; only rendering cost changes.
+
+| Setting | High | Balanced (default start) | Low |
+|---|---|---|---|
+| DPR cap | min(dpr, 2) | min(dpr, 1.5) | 1.0 |
+| Bloom | half-res | half-res | quarter-res or off |
+| Lattice points | 5,000 | 3,500 | 2,000 |
+| Shell segments | 96 × 64 | 64 × 48 | 48 × 32 |
+| Particles | all | all | area links only |
+| Platform shadows | contact quads + shadow map | contact quads | contact quads |
+| Platform models | GLB clones | GLB clones | GLB clones (labels icon-only) |
+| Scanner sweep, twinkle | on | on | off |
+
+The xs layout (< 768 px) starts at *Low*; reduced motion disables sweep, twinkle and particles in
+every tier.
+
 ## 12. Differences from Design 03
 
 | Design 03 | Proposal | Reason |
 |---|---|---|
-| Globe with dotted continents | Abstract lattice + graticule | No geographic data (DS-06) |
+| Globe with dotted continents | Abstract holographic lattice + graticule | No invented geographic data (DS-06) |
 | Nodes spread over the globe incl. far side | Front hemisphere only | Nothing hidden; stable positions |
-| Infrastructure models on the platform under the globe | Scanner floor only | One representation per entity; models live in Infrastructure mode (DS-06) |
+| Infrastructure models on the platform under the globe | Retained: the 11 existing GLBs on a front arc of plinths, status rings, tether to their hub on hover/selection | DS-06 (approved condition) |
+| Placeholder bars and numbers | Not reproduced; real data only | Visual guidance only |
 | World map panel with arcs | Not included | No geography |
 | Side panels around the globe | The common dashboard layout (same panels in both modes) | One design system; switching mode changes only the stage (legacy rule) |

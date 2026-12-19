@@ -9,12 +9,14 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 
 - Working copy: `~/Developer/Operation` (local, not iCloud-synced). Original:
   `~/Desktop/Operation` (iCloud Desktop), left untouched; deleting it is the owner's manual decision.
-- M0, M1, M2 and M3 approved; relocation complete. **M3.5 (design system and visual
-  architecture) design proposal complete — awaiting the owner's design approval; it is not
-  approved.** The proposal is in `docs/design-system/` with open decisions DS-01 … DS-18.
-  **M4 must not start** until the M3.5 design specification is explicitly approved.
+- M0, M1, M2, M3 and **M3.5 approved** (M3.5 on 2026-12-20); relocation complete. The approved
+  design specification is in `docs/design-system/` (decisions DS-01 … DS-18 in `README.md` §5,
+  six with conditions). **M4 has not started and must not start until the owner's next
+  instruction.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
-  (committed in `7f88cde`, checksums in `design-system/README.md`).
+  (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
+  uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
+  the legacy dashboard appearance; functional parity remains mandatory.
 - The legacy domain lives in `src/app/core/{models,domain}` (M2, golden-tested). M3 added the
   replaceable monitoring provider (`core/providers`), Signals stores (`core/state`) and Arabic/
   English localization (`core/i18n`, `public/assets/i18n`); contracts in
@@ -24,7 +26,7 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 - Root dependencies installed (588 packages) from the committed lockfile; builds, unit tests
   (574) and E2E tests (5) are green.
 - The Angular app shows a neutral foundation placeholder; it is not a design. Visual design
-  implementation waits for the owner's approval of the M3.5 proposal (M4 onwards).
+  implementation (M4 onwards) follows the approved M3.5 specification once M4 is started.
 
 ## Git
 
@@ -42,14 +44,16 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `ba9d558` | M2 domain models, domain, golden parity harness, goldens, tests, documentation and evidence (`docs/migration/m2/`) |
 | `c35610d` | M3 providers, stores, localization, translation files, integration harness, tests, documentation and evidence (`docs/migration/m3/`) |
 | `7f88cde` | Approved Design 02 / Design 03 visual references (`docs/design-references/`) |
-| M3.5 commit | M3.5 design system and visual architecture proposal (`docs/design-system/`), project documentation updates, integrity log (`docs/migration/m3.5/`) |
+| `98b32b0` | M3.5 design system and visual architecture proposal (`docs/design-system/`), project documentation updates, integrity log (`docs/migration/m3.5/`) |
+| `7e6e3c0` | Original JPEG uploads of Design 02 / Design 03 (`design-0{2,3}-original.jpg`) |
+| M3.5 approval commit | Design specification revised per the owner's conditions (DS-01, 06, 09, 11, 13, 18); M3.5 marked approved |
 
 ## Before doing anything else
 
-1. Get the owner's explicit approval of the M3.5 design specification and answers to DS-01 …
-   DS-18 (`docs/design-system/README.md` §5; `docs/ROADMAP.md` → M3.5 acceptance criteria).
-2. Do not begin M4 until that approval; then follow `docs/design-system/IMPLEMENTATION-PLAN.md`
-   (its prerequisites — fonts download, icon copy, additive contract changes — need approval).
+1. M3.5 is approved; **do not begin M4 until the owner's next instruction.**
+2. When M4 starts, follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Its prerequisites (font
+   download, icon copy after the licence gate in `DESIGN-SYSTEM.md` §6.1, additive contract
+   changes without duplicated business logic) are approved.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the
    functional reference only, and the standing rule "do not proceed to the internal pages until
    the dashboard receives explicit approval" still applies.

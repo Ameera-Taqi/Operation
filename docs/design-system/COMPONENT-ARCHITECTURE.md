@@ -1,6 +1,6 @@
 # Angular Component Architecture
 
-Status: **proposal (M3.5)**. Builds on the M3 contracts: `MonitoringStore` (monitoring facts and
+Status: **approved (M3.5, 2026-12-20)**. Builds on the M3 contracts: `MonitoringStore` (monitoring facts and
 selectors), `UIStore` (view mode, details panel, hover), `LanguageService` / `FormatService`
 (language, direction, formatting), `MONITORING_PROVIDER` (replaceable source). Folder rules from
 `docs/ARCHITECTURE.md`: `features → visualization, shared, core`; `visualization → shared, core`;
@@ -117,16 +117,34 @@ Shared: CardComponent · IconComponent · StatusIndicatorComponent · SeverityBa
 | `SceneInputMapper` (pure) | Maps `MonitoringState` + UI state to a typed `SceneInput` (entities, links, status, emphasis sets) — presentation mapping only | function | domain types | — | — | M6 |
 | `SceneEngine` services | `RendererHost`, `InfrastructureSceneController`, `NetworkSceneController`, `AssetLibraryService` (GLB cache), `PostFxPipeline`, `PickingService`, `CameraRig`, `LabelLayer`, `QualityGovernor`, `MotionPolicy`, `VisualizationCommands` | see `THREEJS-VISUAL-ARCHITECTURE.md` | — | — | — | M6 |
 
-## 6. Proposed additions to the existing contracts (need approval with M4)
+## 6. Additions to the existing contracts (approved 2026-12-20, implemented in M4)
 
-These are additive; no existing behaviour, test or golden changes.
+Approved on the condition that they **introduce no duplicated business logic**. They are additive;
+no existing behaviour, test or golden changes. Binding rules:
+
+- Each selector is a pure function over `MonitoringState` that only filters, counts or composes
+  fields the domain already derives (`alerts` with their `severity`/`status` and existing order,
+  `assets` with their derived `status`, `metrics[id].values`, `focusAlertId`). It never
+  re-computes a status, health value, threshold, focus set or ordering.
+- Existing derivations are reused, not re-implemented: `resolveFocus` for the focused incident,
+  `kpiStatus` for KPI states, `deriveMonitoringState` for statuses and alert order.
+- Checked on 2026-12-20: `core/domain` has no existing open-alert count, area-row or
+  context-incident derivation, so these selectors add none twice. `core/domain/selectors.ts`
+  does not exist yet and is created in M4.
+- Unit tests assert equality with the underlying derived fields for all 10 scenarios (for
+  example, `openAlertCounts().total` equals the number of non-resolved `alerts`).
+- `UiState.layers` is presentation state only (no monitoring facts) and never affects
+  `MonitoringStore`.
 
 | Addition | Where | Purpose | Rule source |
 |---|---|---|---|
 | `openAlertCounts(state)` → `{critical, warning, info, unavailable, total}` excluding `resolved` | `core/domain/selectors.ts` + `MonitoringStore.openAlertCounts` | Health hero, incident button badge | Alert severity/lifecycle as defined in M2 |
 | `areaHealthRows(state)` → areas with status and `metrics[id]?.values.availability` | same | Area list | Existing derived metrics |
 | `contextIncident(state)` → focused alert, else first non-resolved alert (`alerts` is already ordered most important first) | same | Incident context card (DS-04) | Existing ordering |
-| `UiState.layers: {labels, traffic, grid}` + `toggleLayer()` | `core/state/ui-state.ts`, `UIStore` | Layers menu (DS-07) | Presentation only |
+| `UiState.layers: {labels, traffic, grid, platform}` + `toggleLayer()` | `core/state/ui-state.ts`, `UIStore` | Layers menu (DS-07; `platform` = globe infrastructure platform, DS-06) | Presentation only |
+
+The quality override (*Auto / High / Balanced / Low*, `NETWORK-VISUALIZATION.md` §11) is local
+state of `QualityGovernor`, not part of either store.
 
 ## 7. Localization requirements (all components)
 

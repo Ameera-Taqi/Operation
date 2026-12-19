@@ -1,9 +1,9 @@
 # Dashboard Layout Architecture
 
-Status: **proposal (M3.5)**. Physical positions follow decision DS-01 (side panels and stage
-overlays keep their physical positions in both languages; the header and all in-panel content
-follow the reading direction). Wireframes are drawn for English; Arabic differences are listed in
-§7 and in `RESPONSIVE-AND-RTL.md`.
+Status: **approved (M3.5, 2026-12-20)**. Positions are expressed in logical terms (inline-start
+/ inline-end). Per DS-01 the whole dashboard layout mirrors between English LTR and Arabic RTL;
+the 3D scenes never mirror. Wireframes and pixel tables are drawn for English (inline-start =
+left); the Arabic layout is their mirror image (§7, `RESPONSIVE-AND-RTL.md`).
 
 ## 1. Regions and content
 
@@ -15,11 +15,11 @@ follow the reading direction). Wireframes are drawn for English; Arabic differen
 | **Centre — Immersive stage** | Three.js canvas (Infrastructure or Live Network mode) + overlays below | D02 centre, D03 globe |
 | Stage overlay: mode switcher | Segmented control, top centre | D02 |
 | Stage overlay: status strip | Top start: simulation badge (compact), focus chip when an incident is focused | legacy |
-| Stage overlay: visualization controls | Vertical stack at the physical right edge: full screen, reset view, zoom in, zoom out, layers, help | D02 |
-| Stage overlay: asset rail | Vertical icon rail at the physical left edge, Infrastructure mode only; 11 areas + healthy summary | legacy |
+| Stage overlay: visualization controls | Vertical stack at the stage's inline-end edge: full screen, reset view, zoom in, zoom out, layers, help | D02 |
+| Stage overlay: asset rail | Vertical icon rail at the stage's inline-start edge, Infrastructure mode only; 11 areas + healthy summary | legacy |
 | Stage overlay: simulation controls | Bottom start: scenario selector (only when `isSimulated`) | legacy |
 | Stage overlay: legend | Bottom centre compact legend chips at lg; moved to the bottom row at xl/xxl | legacy / D02 legend |
-| Stage overlay: details panel | Asset or incident details, physical right inside the stage | legacy |
+| Stage overlay: details panel | Asset or incident details, at the stage's inline-end edge (next to the incident column) | legacy |
 | **Right — Live alerts** | Incident feed (`alerts`, most important first): icon tile, title, description, relative time, severity badge, lifecycle and confidence tags; 4 visible at xl; click toggles incident focus | D02 Live Incident Feed |
 | **Right — Incident focus context** | Focused incident, else highest-priority active alert (labelled): affected entities (chips, max 4 + "more"), reported path (from → to list, path-kind note), impact statement (`impactKey`); "Details" opens the incident panel | D02 Root Cause + Impact (DS-04) |
 | **Right — Recent actions** | Last 3 (xl) / 2 (lg) actions with time | legacy |
@@ -71,7 +71,8 @@ y:0 ┌────────────────────────�
   height: 100dvh;
   grid-template-rows: 72px minmax(0, 1fr) 256px;
   grid-template-columns: 352px minmax(0, 1fr) 432px;
-  grid-template-areas: "header header header" "left stage right" "bottom bottom bottom";
+  grid-template-areas: "header header header" "start stage end" "bottom bottom bottom";
+  /* grid columns follow the inline direction: "start" is left in LTR and right in RTL */
   column-gap: 12px; row-gap: 12px; padding: 0 12px 12px;
 }
 .omc-bottom { display: grid; gap: 12px;
@@ -81,9 +82,9 @@ y:0 ┌────────────────────────�
 | Box | x | y | width | height |
 |---|---|---|---|---|
 | Header | 0 | 0 | 1920 | 72 |
-| Left column | 12 | 84 | 352 | 716 |
+| Start column (health; left in EN) | 12 | 84 | 352 | 716 |
 | Stage | 376 | 84 | 1088 | 716 |
-| Right column | 1476 | 84 | 432 | 716 |
+| End column (incidents; right in EN) | 1476 | 84 | 432 | 716 |
 | Bottom row | 12 | 812 | 1896 | 256 |
 | Bottom cards (5) | — | 812 | 470 / 324 / 357 / 438 / 259 (± 1) | 256 |
 | Left: health hero / stat tiles / areas | — | — | 352 | 212 / 76 / 404 (gaps 12) |
@@ -167,7 +168,7 @@ The incident feed shows 6 alerts; the renderer's pixel-ratio cap keeps GPU cost 
 
 | Width | Layout | What stays visible without scrolling |
 |---|---|---|
-| 1024–1279 (md) | Left column becomes a horizontal **health strip** above the stage (hero condensed, 3 stats, area count); right column becomes a **slide-over drawer** opened from a header "Incidents (n)" button that is badged with the open critical count; bottom row is a 2 × 2 grid below the stage (page scrolls vertically) | Header, health strip, stage, incident button with count |
+| 1024–1279 (md) | Start (health) column becomes a horizontal **health strip** above the stage (hero condensed, 3 stats, area count); end (incident) column becomes a **slide-over drawer** from the inline-end opened from a header "Incidents (n)" button that is badged with the open critical count; bottom row is a 2 × 2 grid below the stage (page scrolls vertically) | Header, health strip, stage, incident button with count |
 | 768–1023 (sm) | Single column: header (navigation in a menu), health strip, stage (16:10, min 360 px tall), incidents list (inline, 4), KPIs, services, traffic, attacks | Overall health, open incidents, stage |
 | < 768 (xs) | Monitoring-only stack: health hero, incidents list, KPIs, services; the stage stays available as a reduced-quality block (no static image) with mode switcher and reset; details open as full-screen sheets | Overall health, incidents |
 
@@ -184,11 +185,28 @@ incident details and focus, KPIs, language switch, simulation badge, both visual
 - Focus chip and simulation badge share the top-start strip; the mode switcher stays centred; on
   narrow stages (< 820 px) the switcher shows icons + short labels.
 
-## 7. Arabic layout (DS-01 recommendation)
+## 7. Arabic layout (DS-01, approved: mirror the layout, never the 3D scene)
 
-- Header: brand at the right, navigation order reversed (reading order), actions at the left.
-- Left/right columns, bottom card order and stage overlays keep their physical positions; inside
-  every card, text, icons and rows follow RTL (title and icon at the right, values at the left,
-  progress bars fill from the right).
-- The 3D scenes do not mirror (spatial layout is data, not text).
-- Charts: time axis left → right in both languages (DS-16); legends and titles RTL.
+The Arabic layout is the mirror image of the English wireframes:
+
+```
+English (LTR)                                    Arabic (RTL)
+┌ brand · nav ·················· actions ┐       ┌ actions ·················· nav · brand ┐
+│ health │        stage        │ alerts  │       │ alerts  │        stage        │ health │
+│ stats  │ rail▕   3D   ▏tools │ context │       │ context │ tools▕   3D   ▏rail │ stats  │
+│ areas  │        [panel→]     │ actions │       │ actions │     [←panel]        │ areas  │
+├ traffic · attacks · services · KPIs · legend ┤ ├ legend · KPIs · services · attacks · traffic ┤
+```
+
+- No separate RTL template is needed: CSS grid places column 1 at the inline-start, so the
+  `start` area (health column, 352 px at xl) moves to the right and the `end` area (incident
+  column, 432 px) to the left when `dir="rtl"`.
+- Header, bottom-row order, stage overlays (rail, tool stack, focus chip, scenario selector,
+  details panel) and in-card content follow the reading direction; progress bars fill from the
+  inline-start.
+- **The 3D scenes do not mirror:** the camera, asset positions, globe sectors and particle
+  directions are identical in both languages. The camera framing re-computes from the mirrored
+  overlay rectangles, so the scene stays fully visible.
+- Charts: time axis left → right in both languages (DS-16); gauges and donut clockwise; legends
+  and titles follow RTL.
+- Pixel tables in §2–§4 apply with x mirrored: `x_ar = viewportWidth − x_en − width`.

@@ -1,6 +1,6 @@
 # Responsive Behaviour, Arabic RTL and English LTR
 
-Status: **proposal (M3.5)**. Preserves the M3 behaviour: Arabic default, `omc.lang` persistence,
+Status: **approved (M3.5, 2026-12-20)**. Preserves the M3 behaviour: Arabic default, `omc.lang` persistence,
 pre-paint `lang`/`dir`, synchronous re-render before the direction changes, `FormatService`
 formatting with Latin digits, one language at a time.
 
@@ -42,15 +42,16 @@ pinch, tap = select, long-press = tooltip. The 3D view is never replaced by a st
 | `<html>` | `lang="ar" dir="rtl"` | `lang="en" dir="ltr"` |
 | Header | Brand right → navigation → actions left | Brand left → navigation → actions right |
 | Navigation item order | Reading order (Dashboard first, at the right) | Dashboard first, at the left |
-| Left column (health, stats, areas) | Physical left | Physical left |
-| Right column (incidents, context, actions) | Physical right | Physical right |
-| Bottom card order | Same physical order | Same |
+| Start column (health, stats, areas) | Right (inline-start) | Left (inline-start) |
+| End column (incidents, context, actions) | Left (inline-end) | Right (inline-end) |
+| Bottom card order | Traffic first at the right, legend last at the left | Traffic first at the left |
 | Inside cards | Title + icon at the right, values at the left, rows read right → left | Mirror image |
 | Progress/availability bars | Fill from the right | Fill from the left |
 | Gauges, donut | Not mirrored (clockwise) | Same |
 | Chart time axes | Left → right (DS-16) | Left → right |
-| Stage overlays (rail left, tools right, details panel right) | Physical positions | Same |
-| 3D scenes | Not mirrored | Same |
+| Stage overlays (rail inline-start, tools and details panel inline-end) | Rail right; tools and details panel left | Rail left; tools and details panel right |
+| Focus chip, simulation badge, scenario selector | Inline-start corners | Inline-start corners |
+| 3D scenes (camera, positions, globe sectors, particle directions) | **Never mirrored** | Same scene |
 | 3D labels | RTL text inside the pill | LTR |
 | Details panel content | RTL; close button at the start (left) | LTR; close at the right |
 | Tooltips | Prefer opening towards the inline end | Same rule |
@@ -58,15 +59,19 @@ pinch, tap = select, long-press = tooltip. The 3D view is never replaced by a st
 | Status, entity, media icons | Not mirrored | Not mirrored |
 | Keyboard arrows in segmented controls/lists | ← moves to the next item in reading order | → next |
 
-If the owner prefers full mirroring (DS-01 alternative), only the grid-area template changes
-(`left`/`right` swap) and the stage overlay positions use logical insets; the 3D scene stays
-unmirrored either way.
+DS-01 (approved 2026-12-20) mirrors the dashboard layout and never the 3D scene. This supersedes
+the earlier standing rule "panel physical positions do not mirror between languages". The 3D
+canvas is a single element in the stage; mirroring the DOM around it does not transform it, and
+the camera fit uses the measured (mirrored) overlay rectangles.
 
 ## 4. Implementation rules (M4)
 
 - CSS logical properties only (`margin-inline-start`, `inset-inline-end`, `padding-block`,
-  `border-start-start-radius`, `text-align: start`); physical properties only where a physical
-  position is intended (DS-01 columns, stage overlays) and marked with a comment.
+  `border-start-start-radius`, `text-align: start`). Grid areas are named `start`/`end`, so no
+  RTL-specific template exists. Physical properties are not used for layout; the only
+  physical-direction exceptions are chart time axes (DS-16), clockwise gauges and the 3D canvas.
+- The 3D canvas and its WebGL content are never transformed (`scaleX(-1)` or similar is
+  forbidden on the stage, canvas or label layer).
 - Icons that must mirror use `IconComponent [mirrorInRtl]` (`transform: scaleX(-1)` under
   `:dir(rtl)`).
 - Numbers, percentages, times, IDs and units: `FormatService`; wrapped in `<bdi>` or

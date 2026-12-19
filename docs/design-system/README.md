@@ -1,8 +1,11 @@
-# M3.5 — Design System and Visual Architecture (proposal)
+# M3.5 — Design System and Visual Architecture
 
-**Status: proposal awaiting the owner's design approval. Nothing in this folder is implemented.**
-M3.5 is design and planning only: no application code, SCSS token files, charts, Three.js scenes or
-asset changes were made. Token values appear here as documentation only.
+**Status: approved by the owner on 2026-12-20, with the conditions recorded in §5.** This folder is
+the governing design specification for M4–M9. Nothing in it is implemented yet: M3.5 was design
+and planning only, and token values appear here as documentation until M4.
+
+**Precedence:** the approved visual references (Design 02, Design 03) take precedence over the
+appearance of the legacy dashboard. `legacy/` remains the functional reference only.
 
 | Document | Content |
 |---|---|
@@ -22,11 +25,14 @@ asset changes were made. Token values appear here as documentation only.
 | Design 02 — main dashboard | `docs/design-references/design-02.png` | `4d9efa0f704f8f8c1e6433c598589afb036dee541f3c26caa51864bde5f144ed` | 1024 × 576 |
 | Design 03 — network and cybersecurity | `docs/design-references/design-03.png` | `b8aa251603a3cf51c9e077e909a935c516072a0d2c82923082343f3a162ec9b9` | 1024 × 576 |
 
-Provenance: the owner supplied two JPEG files (Design 02 SHA-256 `73d5c880a62f7be1e4bbf4e9be2022bb4a9e31d4dd1044345a3f4a25ea685f52`,
-Design 03 `8a412f836d8a02256cc80f9037d70aa691553bd2333610e9906c29ab2621e2cc`) and asked for them to
-be saved as `design-02.png` / `design-03.png`. They were converted with macOS `sips`; each PNG is
+| Design 02 — original upload | `docs/design-references/design-02-original.jpg` | `73d5c880a62f7be1e4bbf4e9be2022bb4a9e31d4dd1044345a3f4a25ea685f52` | 1024 × 576 JPEG |
+| Design 03 — original upload | `docs/design-references/design-03-original.jpg` | `8a412f836d8a02256cc80f9037d70aa691553bd2333610e9906c29ab2621e2cc` | 1024 × 576 JPEG |
+
+Provenance: the owner supplied two JPEG files and asked for them to be saved as
+`design-02.png` / `design-03.png`. They were converted with macOS `sips`; each PNG is
 pixel-identical (maximum channel difference 0) to the macOS decoding of its JPEG, with the ICC
-profile preserved. Committed unchanged in `7f88cde`.
+profile preserved (PNGs committed in `7f88cde`). At the owner's request the original uploads are
+preserved byte-for-byte alongside the PNGs (`*-original.jpg`, committed in `7e6e3c0`).
 
 Earlier references (`legacy/references/approved-dashboard.*` "Reference A", the Blender render
 "Reference B", the asset-library concept sheet and the topology mesh reference) remain historical
@@ -139,7 +145,8 @@ style, overlay controls and motion language. Full detail in [DESIGN-SYSTEM.md](D
 | D02 category rows (Network 99.6 %…) | Infrastructure areas list: 11 real areas, status icon + label, area availability (derived metric), click selects area | Category groupings do not exist in the data; areas do (**DS-03**) |
 | D02 "Incidents 12 Open" row | Open-incident count in the health hero | Derived from alerts |
 | — (legacy) System statistics | Three compact stat tiles (total / network / security systems) | Legacy feature kept |
-| D02 central 3D (isometric, round lit platforms, badges, flow links) | Same composition using the 11 existing GLBs, runtime round plinths, status badges in labels, fat-line links with GPU particles | Positions from the domain data (already a ring around the Data Center); no fake buildings backdrop (**DS-09**) |
+| D02 central 3D (isometric, round lit platforms, badges, flow links) | Same composition using the 11 existing GLBs, runtime round plinths, status badges in labels, fat-line links with GPU particles; configurable cinematic isometric camera validated against D02 (**DS-13**) | Positions from the domain data (already a ring around the Data Center) |
+| D02 backdrop (dim server hall / city, haze, grid) | Subtle cinematic environment: depth haze, horizon glow, detailed floor grid with soft reflections, ambient and rim lighting (**DS-09**) | No skyline or building silhouettes (distracting decoration) |
 | D02 mode switcher + tool stack | Same placement; tools: full screen, reset, zoom in/out, layers, help | Full screen, zoom and layers are new presentation-only controls (**DS-07**) |
 | — (legacy) asset rail, focus chip, scenario selector, simulation badge | Kept as scene overlays | Legacy features |
 | D02 Live Incident Feed | Incident feed: severity icon tile, title, description, time, severity badge, lifecycle and confidence tags; 4 visible | "View all" omitted (internal Alerts page out of scope) |
@@ -151,32 +158,32 @@ style, overlay controls and motion language. Full detail in [DESIGN-SYSTEM.md](D
 | D02 Key Resource Utilization bars | Critical services availability bars (ERP, documents, e-mail, portal) | Storage/DB-connection metrics do not exist (**DS-05**) |
 | D03 three radial gauges | KPI gauges: availability, response time, utilization with legacy thresholds | Direct match |
 | D02 Observability + Legend | "Legend and data mode": status legend, traffic/path keys, read-only statement, simulation state | D02's "Data from monitored systems" would be false while simulated |
-| D03 globe with continents, world map panel | Abstract holographic globe without geography; no world map | The data has no locations (**DS-06**) |
-| D03 platform of infrastructure models under the globe | Low scanner floor ring only; infrastructure models stay in Infrastructure mode | Avoid two competing representations of the same entities (**DS-06**) |
+| D03 globe with continents, world map panel | Abstract holographic globe without geographic data; no world map | The data has no locations (**DS-06**) |
+| D03 platform of infrastructure models under the globe | **Retained (DS-06):** circular infrastructure platform beneath the globe with the 11 existing area GLBs, status rings and the defined area connections; each model is linked to its hub on the globe on hover/selection | Same entities and statuses as the globe — one data source; adaptive quality tiers |
+| D03 / D02 panel arrangement in Arabic | Whole dashboard layout mirrors in RTL (**DS-01**); 3D scenes never mirror | Owner decision |
 | D03 chamfered panel frames, luminous edges | Rounded cards with 1 px luminous top edge; no chamfers | Restraint rule; chamfers optional (**DS-10**) |
 | D03 placeholder bars | Replaced by real widgets listed above | Placeholders are guidance only |
 
-## 5. Decisions requiring the owner's approval
+## 5. Approved design decisions (owner, 2026-12-20)
 
-Each has a recommendation; nothing is implemented until approved.
-
-| ID | Question | Recommendation | Alternatives |
+| ID | Subject | Approved decision | Where specified |
 |---|---|---|---|
-| DS-01 | Panel positions in Arabic | Keep the standing rule: side panels and scene overlays keep their physical positions; only the header order and in-panel content follow the reading direction | Mirror the whole layout in RTL |
-| DS-02 | Navigation items | Keep the legacy six (Dashboard, Infrastructure, Cybersecurity, Network, Alerts, Reports) styled as D02 tabs; non-dashboard items stay visibly unavailable | Adopt D02's eight items (needs new keys; pages still out of scope) |
-| DS-03 | Left-column rows | 11 infrastructure areas with derived availability | Six network groups (needs a new group-availability aggregation) |
-| DS-04 | Incident context card | Focused incident, otherwise the highest-priority active alert, labelled as such; reported facts only | Show only when an incident is focused (empty state otherwise) |
-| DS-05 | D02 widgets without data | Replace with the legacy data-backed widgets (traffic, attacks, services, KPIs) in D02/D03 styling | Add new simulated series to the domain (changes monitoring logic; not recommended now) |
-| DS-06 | Design 03 globe | Abstract globe (lattice + graticule, no continents, no map panel); nodes placed by network group sectors; no asset platform under the globe | Decorative continents (implies geography — not recommended) |
-| DS-07 | New scene controls | Add full screen, zoom in/out and a layers menu (labels, traffic particles, grid) — presentation only | Keep legacy reset + help only |
-| DS-08 | Fonts | Self-host Cairo and Inter (OFL) WOFF2 subsets in `public/assets/fonts` (≈ 0.5 MB, one download, needs approval) | Google Fonts CDN as in legacy (offline failure, third-party request) |
-| DS-09 | 3D backdrop | Gradient + fog + floor grid; no fake skyline/buildings | Faint skyline silhouettes as in legacy/D02 |
-| DS-10 | Panel frame style | Rounded corners (10 px), 1 px border with luminous top edge | D03 chamfered corners (clip-path) |
-| DS-11 | Icons | Reuse the vendored Flaticon UIcons 3.3.1 (regular/solid rounded), copied unchanged; attribution kept | New icon set (new dependency) |
-| DS-12 | Status colours | Keep legacy values (`#35db65`, `#ffad32`, `#ff414d`, `#6d8096`) — they are in the golden-tested domain (`KPI_STATUS_COLOR`) | Shift amber towards D02's yellow `#f6c408` |
-| DS-13 | Infrastructure camera | Front isometric view (azimuth 0°, elevation 35°) matching D02's symmetric ring; user orbit limited to ± 35° | Legacy angle (azimuth 14°, elevation 40°) |
-| DS-14 | Round platforms | Runtime-generated round plinths under the unchanged GLBs (their square bases stay) | No plinths (square bases only) |
-| DS-15 | Minimum supported viewport | Full layout from 1280 × 720; adaptive layouts down to 768 px wide; below that, a monitoring-only stacked layout | Desktop only (≥ 1280) |
-| DS-16 | Chart time axes in Arabic | Time runs left → right in both languages (Latin digits, as legacy) | Mirror time axes in RTL |
-| DS-17 | Standing constraint "Do not redesign the entire dashboard" | Treat the approved Design 02/03 vision as superseding it, with all functionality preserved | Restyle legacy layout only |
-| DS-18 | Asset improvements (THREEJS §16) | Approve none now; revisit after M6 | Approve individual items |
+| DS-01 | Layout direction | **Approved with condition:** the dashboard layout mirrors appropriately between Arabic RTL and English LTR (header, columns, bottom-row order, stage overlays, details panel, in-card content). **The 3D scenes are never mirrored.** Supersedes the earlier rule "panel physical positions do not mirror" | `DASHBOARD-LAYOUT.md` §7, `RESPONSIVE-AND-RTL.md` §3 |
+| DS-02 | Navigation items | Approved: legacy six items in D02 tab style; non-dashboard items visibly unavailable | `DASHBOARD-LAYOUT.md` §1 |
+| DS-03 | Left-column rows | Approved: 11 infrastructure areas with derived availability | `DASHBOARD-LAYOUT.md` §1 |
+| DS-04 | Incident context card | Approved: focused incident, otherwise the highest-priority active alert, labelled; reported facts only | `COMPONENT-ARCHITECTURE.md` §6 |
+| DS-05 | D02 widgets without data | Approved: replaced by the data-backed legacy widgets in D02/D03 styling | §4 above |
+| DS-06 | Design 03 globe | **Approved with conditions:** abstract holographic globe without invented geographic data; **the infrastructure platform beneath the globe is retained as in Design 03**; adaptive quality settings | `NETWORK-VISUALIZATION.md` §3, §5a, §11 |
+| DS-07 | Scene controls | Approved: full screen, zoom in/out, layers menu (presentation only) | `COMPONENT-ARCHITECTURE.md` §5–§6 |
+| DS-08 | Fonts | Approved: self-hosted Cairo and Inter WOFF2 (download in M4) | `DESIGN-SYSTEM.md` §3 |
+| DS-09 | 3D environment | **Approved with condition:** subtle cinematic environment with depth, grid details and ambient lighting; no distracting decorative elements | `THREEJS-VISUAL-ARCHITECTURE.md` §7 |
+| DS-10 | Panel frames | Approved: rounded corners, 1 px border with luminous top edge | `DESIGN-SYSTEM.md` §5, §9 |
+| DS-11 | Icons | **Approved with condition:** licensing and attribution are verified before reuse (M4 gate) | `DESIGN-SYSTEM.md` §6.1 |
+| DS-12 | Status colours | Approved: legacy values kept | `DESIGN-SYSTEM.md` §2.3 |
+| DS-13 | Infrastructure camera | **Approved with condition:** configurable cinematic isometric camera; final framing visually validated against Design 02 | `THREEJS-VISUAL-ARCHITECTURE.md` §3, VA-3D13 |
+| DS-14 | Round platforms | Approved: runtime plinths under the unchanged GLBs | `THREEJS-VISUAL-ARCHITECTURE.md` §9 |
+| DS-15 | Viewports | Approved: full layout from 1280 × 720, adaptive below | `RESPONSIVE-AND-RTL.md` §1–§2 |
+| DS-16 | Chart time axes | Approved: left → right in both languages | `RESPONSIVE-AND-RTL.md` §3 |
+| DS-17 | Redesign constraint | Approved: the Design 02/03 vision supersedes "do not redesign the entire dashboard"; all functionality preserved. The approved references take precedence over the legacy appearance | `DECISIONS.md` |
+| DS-18 | Asset improvements | **Approved with condition:** all existing assets preserved for now; visual quality reassessed during M6; any improvement needs a separate approval | `THREEJS-VISUAL-ARCHITECTURE.md` §18 |
+| — | Contract additions | Approved: read-only selectors, incident-context selection and layers control, **provided they introduce no duplicated business logic** | `COMPONENT-ARCHITECTURE.md` §6 |

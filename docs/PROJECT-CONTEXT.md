@@ -30,7 +30,9 @@ roadmap (`docs/ROADMAP.md`).
 - Responsibility: detection visibility, correlation, visualization, impact analysis, incident
   tracking.
 - Bilingual: Arabic (RTL, Cairo) and English (LTR, Inter); **one active language at a time** (no
-  duplicated bilingual subtitles); panel physical positions do not mirror between languages.
+  duplicated bilingual subtitles). Since M3.5 (DS-01, 2026-12-20) the dashboard layout mirrors
+  between Arabic RTL and English LTR; the 3D scene is never mirrored (previously: panel physical
+  positions did not mirror).
 
 ## Approved product vision (owner, 2026-12-19)
 
@@ -57,14 +59,14 @@ Consequences:
   Design System and Visual Architecture approval (M3.5).
 - The Angular app currently shows a neutral foundation placeholder; it is not a design.
 
-## Current state (2026-12-19)
+## Current state (2026-12-20)
 
 | Area | State |
 |---|---|
 | Legacy prototype (`legacy/`) | Working HTML/CSS/JS + Three.js 0.170 dashboard, simulated data only. Phase 01–03 refinements + Flaticon UIcons/asset-rail UI pass complete. Regression: Phase 01 (9 runs, 0 errors), i18n OK, Phase 02 69/69, Phase 03 109/109. |
 | Dashboard visual approval | **No explicit approval of the Phase 03 dashboard is recorded** in the available history. The standing rule "Do not proceed to the internal pages until the dashboard receives explicit approval" still applies. |
 | Blender assets (`blender/`) | 11 asset library GLBs + Data Center source, renders, contact sheet, composition. Must not be regenerated or modified. |
-| Angular migration (Phase 04) | **M0 complete and approved** (2026-12-19). Relocation complete. **M1 complete and approved** (with documented limitations). **M2 complete and approved** (`ba9d558`; legacy domain in `src/app/core/{models,domain}`, golden parity 442/442). **M3 complete and approved** (`c35610d`; simulated provider behind `MONITORING_PROVIDER`, Signals stores, Arabic/English via ngx-translate with 328/328 legacy keys). **M3.5 design system and visual architecture: proposal complete — awaiting the owner's design approval, not approved** (`docs/design-system/`; decisions DS-01 … DS-18 open). M4 not started. |
+| Angular migration (Phase 04) | **M0 complete and approved** (2026-12-19). Relocation complete. **M1 complete and approved** (with documented limitations). **M2 complete and approved** (`ba9d558`; legacy domain in `src/app/core/{models,domain}`, golden parity 442/442). **M3 complete and approved** (`c35610d`; simulated provider behind `MONITORING_PROVIDER`, Signals stores, Arabic/English via ngx-translate with 328/328 legacy keys). **M3.5 design system and visual architecture complete and approved** (2026-12-20; `docs/design-system/`; decisions DS-01 … DS-18 approved, six with conditions). M4 not started — waits for the owner's next instruction. |
 | Root dependencies | Installed on 2026-12-19 (588 packages, `node_modules/` ≈ 403 MB) from exact pins; `package-lock.json` committed; `legacy-peer-deps=true` in `.npmrc` as a temporary npm 10.9.4 workaround (`docs/DECISIONS.md` D-M1-02). Production audit: 0 vulnerabilities; 16 accepted dev-tooling findings (D-M1-03). |
 | Location | Relocated to `~/Developer/Operation` on 2026-12-19; original left intact at `~/Desktop/Operation`. See `docs/migration/relocation/`. |
 
@@ -96,9 +98,11 @@ Supplied by the owner on 2026-12-20 and declared the **official visual reference
 | Design 03 — network and cybersecurity | `docs/design-references/design-03.png` | `b8aa251603a3cf51c9e077e909a935c516072a0d2c82923082343f3a162ec9b9` | Holographic network visualization, 3D globe, nodes and connections, data-flow particles, threat indicators, incident highlighting, depth and controlled neon |
 
 Both are 1024 × 576 PNGs, pixel-identical to the macOS decoding of the JPEGs the owner uploaded
-(checksums of the uploads in `docs/design-system/README.md` §1); committed in `7f88cde`. They are
-visual references, not application backgrounds; Design 03's placeholder bars are guidance only. The
-M3.5 analysis and proposal are in `docs/design-system/` (awaiting approval).
+(checksums of the uploads in `docs/design-system/README.md` §1); committed in `7f88cde`. The
+original JPEG uploads are kept alongside as `design-0{2,3}-original.jpg` (`7e6e3c0`). They are
+visual references, not application backgrounds; Design 03's placeholder bars are guidance only.
+The approved references take precedence over the legacy dashboard appearance. The approved M3.5
+specification is in `docs/design-system/`.
 
 ## Functionality preserved in `legacy/`
 

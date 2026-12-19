@@ -26,7 +26,7 @@ is the functional reference, not the final visual design.
 | **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Completed and approved** (2026-12-19, with documented limitations) |
 | **M2 — Domain and Simulation Migration** | See [M2 acceptance criteria](#m2--domain-and-simulation-migration-acceptance-criteria) | **Completed and approved** (2026-12-19, `ba9d558`) |
 | **M3 — Providers, State and Localization** | See [M3 acceptance criteria](#m3--providers-state-and-localization-acceptance-criteria) | **Completed and approved** (2026-12-20, `c35610d`) |
-| **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | **Design proposal complete — awaiting the owner's design approval (not approved).** References committed (`7f88cde`); proposal in `docs/design-system/`; decisions DS-01 … DS-18 open. See [M3.5 acceptance criteria](#m35--design-system-and-visual-architecture-acceptance-criteria) |
+| **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | **Completed and approved (2026-12-20).** References committed (`7f88cde`, original JPEGs `7e6e3c0`); specification in `docs/design-system/` (`98b32b0`, revised per the owner's conditions in the M3.5 approval commit); decisions DS-01 … DS-18 approved (six with conditions). M4 not started — waits for the owner's next instruction. See [M3.5 acceptance criteria](#m35--design-system-and-visual-architecture-acceptance-criteria) |
 | **M4 — New Dashboard Shell and Widgets** | — | Not started |
 | **M5 — ECharts Integration** | In-house directive over tree-shaken `echarts/core` | Not started |
 | **M6 — Immersive Three.js Integration** | Existing GLB assets, unchanged | Not started |
@@ -112,7 +112,7 @@ scenes, asset changes, dependencies or M4 work.
 | 6 | Angular component architecture on the M3 contracts | Met | `COMPONENT-ARCHITECTURE.md` |
 | 7 | Measurable visual acceptance criteria and implementation plan | Met | `VISUAL-ACCEPTANCE-CRITERIA.md`, `IMPLEMENTATION-PLAN.md` |
 | 8 | No code, asset, legacy or dependency changes; tests and goldens untouched | Met | Commit contains documentation only; integrity log `docs/migration/m3.5/integrity.log` |
-| 9 | **Owner design approval** (including decisions DS-01 … DS-18) | **Open** | — |
+| 9 | **Owner design approval** (including decisions DS-01 … DS-18) | **Met** (2026-12-20) | Owner approval: DS-02/03/04/05/07/08/10/12/14/15/16/17 as proposed; DS-01, DS-06, DS-09, DS-11, DS-13, DS-18 with conditions; contract additions approved provided they introduce no duplicated business logic. Recorded in `docs/design-system/README.md` §5 and `DECISIONS.md` |
 
 ## Known risks
 

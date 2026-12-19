@@ -1,7 +1,7 @@
 # Design System — Operations Monitoring Center
 
-Status: **proposal (M3.5), not implemented.** Token values below are documentation; the SCSS/CSS
-files are created in M4 after approval. Values marked *legacy* are carried over unchanged from
+Status: **approved (M3.5, 2026-12-20), not implemented.** Token values below are documentation;
+the SCSS/CSS files are created in M4. Values marked *legacy* are carried over unchanged from
 `legacy/styles/tokens.css` or the domain; values marked *ref* were measured from Design 02/03.
 
 ## 1. Principles
@@ -150,6 +150,35 @@ over the 3D stage; cards are opaque. If `backdrop-filter` is unsupported the ove
 - **Set:** Flaticon UIcons 3.3.1 (vendored in legacy; attribution required) — regular-rounded
   (`fi-rr-*`) for navigation and controls, solid-rounded (`fi-sr-*`) for status and entity type
   (decision DS-11). Mappings reuse the legacy `icons.js` tables (type, device and status icons).
+  Reuse is subject to the licence gate in §6.1.
+
+### 6.1 Icon licensing and attribution (DS-11 condition)
+
+Verified on 2026-12-20 from the vendored files (read-only):
+
+| Source | Finding |
+|---|---|
+| `legacy/vendor/uicons/README.txt` | "Flaticon UIcons v3.3.1 (@flaticon/flaticon-uicons) … Icons: "Uicons by Flaticon" – https://www.flaticon.com/uicons … Free use requires attribution to Flaticon (see LICENSE)." |
+| `legacy/vendor/uicons/LICENSE` (Flaticon License) | Free use is allowed when the content is credited to Flaticon (and the collaborator, as stated by Flaticon); without credit a Premium Subscription is needed. Not allowed: items made for resale in which the icons are the main element. Full terms at freepikcompany.com/legal#nav-flaticon |
+| `legacy/README.md` | Credit shown in the visualization help tooltip |
+| Angular app (M2/M3) | `viz.help` in `public/assets/i18n/{ar,en}.json` already contains the credit ("Icons: Uicons by Flaticon" / "الأيقونات: Uicons من Flaticon") |
+
+Assessment: the dashboard is an internal monitoring tool in which icons are supporting elements,
+not the main element of a resold item, so free use with credit fits the vendored terms.
+
+Gate before copying the icon files in M4 (no copy happens until all are true):
+
+1. Re-check the current terms at the Flaticon licence URL; if they differ from the vendored
+   `LICENSE`, stop and report to the owner.
+2. Copy `LICENSE` and `README.txt` alongside the fonts and CSS (unchanged) into
+   `public/assets/icons/uicons/`.
+3. Keep a visible in-app credit: the existing `viz.help` text, plus a "Uicons by Flaticon" link
+   in the help popover.
+4. Add a `THIRD-PARTY-NOTICES.md` entry (name, version, source, licence, attribution text).
+5. Acceptance: VA-I7 (attribution visible in both languages; licence files present).
+
+If any step fails, the alternative (a different icon set) is brought back to the owner; it is a
+new dependency and needs approval.
 - **Sizes:** 14 (inline tags), 16 (rows, buttons), 20 (card titles, navigation), 24 (stage
   controls, rail), 32 (health hero, details header tile).
 - **Icon tiles:** entity and incident icons sit in 32 × 32 rounded tiles (`--omc-radius-sm`) tinted
@@ -194,7 +223,7 @@ States for every control: default, hover, pressed, focus-visible, selected, disa
   width 280, caption/body-sm text; appears after 300 ms hover or immediately on keyboard focus;
   dismisses on Escape; never covers the hovered element; repositions inside the viewport and
   outside the open details panel (legacy rule).
-- **Details panel:** floats inside the stage at the physical right edge, width 380 (xl) / 340 (lg)
+- **Details panel:** floats inside the stage at its inline-end edge, width 380 (xl) / 340 (lg)
   / 440 (xxl), full stage height minus 16 px insets; `--omc-surface-overlay` + blur,
   `--omc-radius-lg`; sticky header (icon tile, title, subtitle, close); sections with 14 px titled
   dividers; independently scrollable body; footer actions (admin link, exit focus). Opening it

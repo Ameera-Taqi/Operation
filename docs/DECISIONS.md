@@ -20,7 +20,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
   confirmed, gray unavailable/disconnected; never colour alone (labels + icons); asset health is
   distinct from incident severity and detection confidence.
 - Single active language (AR RTL Cairo / EN LTR Inter); keep acronyms (VPN, IDS/IPS, ERP, IP);
-  panel physical positions do not mirror.
+  ~~panel physical positions do not mirror~~ — **superseded 2026-12-20 by DS-01:** the dashboard
+  layout mirrors between Arabic RTL and English LTR; the 3D scene is never mirrored.
 - Validate with Playwright screenshots and inspect them; never claim visual fidelity without it.
 - Relocation-time restrictions (2026-12-19), as amended by the M1 corrective-action authorization
   (2026-12-19):
@@ -62,6 +63,7 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | M3 approved (`c35610d`). M3.5 started: design and planning only — no code, token files, components, charts, Three.js, asset changes, dependencies or M4. | Owner M3 approval / M3.5 instructions |
 | 2026-12-20 | Design 02 (`design-02.png`, SHA-256 `4d9efa0f…`) and Design 03 (`design-03.png`, `b8aa2516…`) are the official visual references; committed in a dedicated commit (`7f88cde`). Design 02 governs the main dashboard and Infrastructure view; Design 03 the network/cybersecurity view; one shared design system; placeholder bars in Design 03 are guidance only; no geographic locations, threats or data may be invented. | Owner M3.5 instructions |
 | 2026-12-20 | M3.5 design proposal delivered (`docs/design-system/`). Proposed decisions DS-01 … DS-18 are **pending owner approval** and are not in force. | M3.5 deliverables |
+| 2026-12-20 | **M3.5 approved.** DS-02, DS-03, DS-04, DS-05, DS-07, DS-08, DS-10, DS-12, DS-14, DS-15, DS-16, DS-17 approved as proposed. With conditions: **DS-01** mirror the dashboard layout between Arabic RTL and English LTR, never mirror the 3D scene (supersedes "panel physical positions do not mirror"); **DS-06** abstract holographic globe without invented geographic data, infrastructure platform beneath the globe retained as in Design 03, adaptive quality settings; **DS-09** subtle cinematic environment with depth, grid details and ambient lighting, no distracting decorative elements; **DS-11** verify icon licensing and attribution before reuse; **DS-13** configurable cinematic isometric camera, final framing visually validated against Design 02; **DS-18** preserve all existing assets, reassess their visual quality in M6 and request approval for any improvement. Read-only selectors, incident-context selection and layers control approved provided they introduce no duplicated business logic. The approved visual references take precedence over the legacy dashboard appearance (functional parity still mandatory). Original JPEG uploads preserved next to the PNGs (`7e6e3c0`). M4 waits for the next instruction. | Owner M3.5 approval |
 
 ## M1 technical decisions
 
@@ -209,6 +211,6 @@ dashboard shell exists.
 - The original migration plan text and the owner's requested changes to it (superseded for
   planning by the approved roadmap).
 - ~~The original Design 02 / Design 03 image files.~~ **Supplied** 2026-12-20 (`7f88cde`).
-- The Design System: **proposed** in `docs/design-system/` (M3.5), awaiting the owner's approval
-  and answers to DS-01 … DS-18. State management and the i18n library were settled in M3 (the
+- ~~The Design System.~~ **Approved** 2026-12-20 (M3.5, `docs/design-system/`, decisions
+  DS-01 … DS-18 with the recorded conditions). State management and the i18n library were settled in M3 (the
   owner's M3 authorization names the approved ngx-translate dependencies; D-M3-02, D-M3-04).

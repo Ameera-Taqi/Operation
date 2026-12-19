@@ -1,6 +1,7 @@
 # Three.js Visual Architecture — Infrastructure View (Design 02)
 
-Status: **proposal (M3.5); implementation in M6.** Uses the installed `three` 0.170.0 (same as
+Status: **approved (M3.5, 2026-12-20; DS-09, DS-13 and DS-18 with conditions); implementation
+in M6.** Uses the installed `three` 0.170.0 (same as
 legacy) and its bundled addons; no new dependency. Existing Blender and GLB assets are used
 unchanged. The Network view is specified in `NETWORK-VISUALIZATION.md`; both share the renderer,
 engine services, theme and interaction contracts described here.
@@ -9,7 +10,7 @@ engine services, theme and interaction contracts described here.
 
 | Aspect | Legacy (`legacy/scripts/infrastructure-view.js`, `asset-factory.js`) | Keep / change |
 |---|---|---|
-| Camera | Orthographic, azimuth 14°, elevation 40°, distance 40, zoom 0.8–2.6, `maxPolarAngle 0.45π` | Keep orthographic; angle per DS-13 |
+| Camera | Orthographic, azimuth 14°, elevation 40°, distance 40, zoom 0.8–2.6, `maxPolarAngle 0.45π` | Keep orthographic; configurable presets per DS-13 (§3) |
 | Renderer | ACES filmic, exposure 1.0, sRGB, PCF soft shadows, DPR ≤ 2, `RoomEnvironment` PMREM | Keep, plus adaptive DPR |
 | Lights | Hemisphere, ambient, key directional (shadow 2048²), cyan fill, rim point, back directional, accent spot | Simplify (§6) |
 | Assets | 11 library GLBs (`OMC_*` materials, `ANCHOR_*` empties), procedural fallback, procedural server racks | Keep; fallback kept |
@@ -55,9 +56,31 @@ Commands: VisualizationCommands (reset, zoomIn, zoomOut, fullscreen) — UI even
 
 - **Projection:** `OrthographicCamera` (isometric, as legacy and D02). Near 0.1, far 120 (smaller
   depth range than legacy 200 to improve depth precision).
-- **Default view (DS-13):** azimuth 0°, elevation 35°, target = centroid of area positions at
-  y = 0.6. This reproduces D02's symmetric ring with Internet at the top and user services at the
-  bottom (the domain positions already form this ring).
+- **Configurable cinematic isometric camera (DS-13, approved with condition).** All framing
+  values live in one typed, read-only configuration (`scene/config/camera-presets.ts`), not in
+  controller code:
+
+  ```ts
+  interface IsoCameraPreset {
+    readonly azimuthDeg: number;      // rotation around the vertical axis
+    readonly elevationDeg: number;    // angle above the floor
+    readonly targetY: number;         // look-at height
+    readonly targetOffset: readonly [x: number, z: number]; // from the area centroid
+    readonly fitMargin: number;       // fraction of the usable rectangle
+    readonly zoomRange: readonly [min: number, max: number];
+    readonly orbitAzimuthLimitDeg: number;
+    readonly elevationRangeDeg: readonly [min: number, max: number];
+  }
+  ```
+
+  Presets: `design02` (default: azimuth 0°, elevation 35°, target y 0.6, offset [0, 0], margin
+  0.06, zoom 0.8–2.6, orbit ± 35°, elevation 25°–60°) and `legacy` (azimuth 14°, elevation 40°)
+  for comparison. Values are starting points: **the final `design02` framing is tuned in M6 and
+  must be visually validated against Design 02** (side-by-side capture at 1920 × 1080, owner
+  sign-off, VA-3D13). Changing a preset requires no code change elsewhere; no user-facing camera
+  setting is added.
+- **Default view:** `design02` reproduces D02's symmetric ring with Internet at the top and user
+  services at the bottom (the domain positions already form this ring), Data Center centred.
 - **Framing:** fit the bounding box of all area plinths + label heights into the *usable
   rectangle* = stage minus measured overlay rectangles (mode switcher, tool stack, rail, scenario
   selector, open details panel), 6 % margin; recomputed on resize and panel open/close.
@@ -117,13 +140,24 @@ it preserves status colour accuracy better (measured: rendered status hue within
 - **Environment:** PMREM generated at start-up from a procedural studio scene (dark room with three
   soft emissive panels: cool top, cyan side, warm-neutral back) — richer reflections than
   `RoomEnvironment`, no downloaded HDRI. Generated once, disposed with the renderer.
-- **Background (DS-09):** `--omc-bg-canvas` clear colour + full-screen radial gradient
-  (`#0d2b46` centre → `#02070f` edges) + exponential fog `#040d18`, density tuned so the floor
-  fades before the stage edges. No skyline silhouettes.
+- **Subtle cinematic environment (DS-09, approved with condition):** depth, grid detail and
+  ambient lighting; **no distracting decorative elements** (no skyline, buildings, floating
+  particles without data meaning, lens flares or animated backdrops).
+  - *Depth:* `--omc-bg-canvas` clear colour + full-screen radial gradient (`#0d2b46` centre →
+    `#02070f` edges) + exponential fog `#040d18`, density tuned so the floor fades before the
+    stage edges; a faint horizon glow band (`#0b3554`, ≤ 0.25 alpha) where the floor meets the
+    background gives distance without objects.
+  - *Ambient lighting:* the hemisphere and rim lights of §6 plus the procedural PMREM; a soft
+    cool pool of light under the Data Center (part of the accent spot) — static.
+  - *Grid detail:* see Floor; plinth surroundings get a fine 0.125-unit sub-grid within a radius
+    of 1.5 units that fades out (detail where the eye looks, calm elsewhere).
+  - Static by default; the only ambient motion is the optional floor-grid shimmer (≤ 3 % alpha
+    variation, 12 s period), off with reduced motion and in the *Low* tier.
 - **Floor:** 60 × 60 plane, `MeshStandardMaterial` roughness 0.85 / metalness 0.2, colour
   `#06111e`; grid drawn in a shader (0.5 unit minor, 2.5 unit major lines, `rgba(64,150,210)` at
   0.18/0.28 alpha) with radial fade — one draw call, no z-fighting layers (legacy stacked planes at
-  0.002 spacing).
+  0.002 spacing). Soft reflections come from the PMREM (roughness 0.85 keeps them diffuse); no
+  screen-space or planar reflection pass.
 - **Realistic shadows:** key light `PCFSoftShadowMap`, 2048² map, shadow camera fitted to the
   content bounds each rebuild, `bias −0.0002`, `normalBias 0.02`. Because assets are static,
   `shadowMap.autoUpdate = false`; the shadow map is re-rendered only when the scene is rebuilt or
@@ -139,7 +173,10 @@ it preserves status colour accuracy better (measured: rendered status hue within
 - This removes the legacy per-frame scene traversal and second render with swapped black
   materials. Fallback (if any non-emissive highlight blooms in testing): bloom layer with a
   pre-built dark material cache, swapped only when emphasis changes, not every frame.
-- Bloom quality tiers (QualityGovernor): full → half-res (default) → quarter-res → off.
+- Bloom quality follows the shared *High / Balanced / Low* tiers of `QualityGovernor` (automatic
+  by frame time, session-only override in the layers menu; table in `NETWORK-VISUALIZATION.md`
+  §11). In the Infrastructure view, *Low* also disables the shadow map (contact shadows remain)
+  and the floor shimmer.
 
 ## 9. Asset platforms (DS-14)
 
@@ -277,7 +314,12 @@ post-processing targets disposed with the renderer; `webglcontextlost` pauses an
 | L9 | Hand-picked runtime scales (1.04, 1.22) | `asset-factory.js` | Kept as calibration constants |
 | L10 | Stale docs say the root `data_center_v01.glb` is an empty stub | `legacy/DESIGN-SPEC.md`, `DATA_CENTER_ASSET.md` | Documentation only; legacy files are not modified |
 
-## 18. Proposed asset improvements — **separate approval required (DS-18); none in M3.5**
+## 18. Proposed asset improvements — **DS-18: all assets preserved; reassess in M6**
+
+Decision (2026-12-20): all existing Blender and GLB assets are preserved unchanged for now. Their
+visual quality is reassessed during M6 against Design 02 (captures of each asset in the final
+scene). Any necessary improvement — including the candidates below — is presented to the owner
+with evidence and needs explicit approval before any asset file is touched.
 
 | # | Proposal | Benefit | Risk / cost |
 |---|---|---|---|
