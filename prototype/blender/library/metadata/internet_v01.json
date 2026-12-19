@@ -1,0 +1,252 @@
+{
+  "id": "internet",
+  "name": {
+    "en": "Internet",
+    "ar": "\u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a"
+  },
+  "version": "v01",
+  "units": "meters (stylized)",
+  "conventions": {
+    "up": "+Z Blender / +Y glTF",
+    "forward": "-Y Blender / +Z glTF (front faces the dashboard camera)",
+    "origin": "platform center, ground level"
+  },
+  "platform": {
+    "width": 1.5,
+    "depth": 1.5,
+    "height": 0.125
+  },
+  "anchors": {
+    "blender": {
+      "front": [
+        0.0,
+        -0.75,
+        0.125
+      ],
+      "back": [
+        0.0,
+        0.75,
+        0.125
+      ],
+      "left": [
+        -0.75,
+        0.0,
+        0.125
+      ],
+      "right": [
+        0.75,
+        0.0,
+        0.125
+      ],
+      "top": [
+        0.0,
+        0.0,
+        1.725
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.125
+      ]
+    },
+    "gltf": {
+      "front": [
+        0.0,
+        0.125,
+        0.75
+      ],
+      "back": [
+        0.0,
+        0.125,
+        -0.75
+      ],
+      "left": [
+        -0.75,
+        0.125,
+        -0.0
+      ],
+      "right": [
+        0.75,
+        0.125,
+        -0.0
+      ],
+      "top": [
+        0.0,
+        1.725,
+        -0.0
+      ],
+      "center": [
+        0.0,
+        0.125,
+        -0.0
+      ]
+    }
+  },
+  "materials": [
+    {
+      "name": "OMC_BlueEmit",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "emissive": "#087FD8",
+      "emissiveStrengthBlender": 3.2,
+      "emissiveIntensityRealtime": 1.024
+    },
+    {
+      "name": "OMC_CloudCore",
+      "baseColor": "#0A2A44",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 1.2,
+      "emissiveIntensityRealtime": 0.384
+    },
+    {
+      "name": "OMC_CloudGlass",
+      "baseColor": "#2E8FDB",
+      "metallic": 0.0,
+      "roughness": 0.12,
+      "emissive": "#0E6FC0",
+      "emissiveStrengthBlender": 0.3,
+      "emissiveIntensityRealtime": 0.096,
+      "alpha": 0.5
+    },
+    {
+      "name": "OMC_CyanEmit",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 3.2,
+      "emissiveIntensityRealtime": 1.024
+    },
+    {
+      "name": "OMC_Gap",
+      "baseColor": "#03070C",
+      "metallic": 0.0,
+      "roughness": 0.8
+    },
+    {
+      "name": "OMC_MetalBlue",
+      "baseColor": "#1D4466",
+      "metallic": 0.82,
+      "roughness": 0.3
+    },
+    {
+      "name": "OMC_NavyMetal",
+      "baseColor": "#0E2236",
+      "metallic": 0.78,
+      "roughness": 0.34
+    },
+    {
+      "name": "OMC_PlatformBody",
+      "baseColor": "#081727",
+      "metallic": 0.72,
+      "roughness": 0.4
+    },
+    {
+      "name": "OMC_PlatformEdge",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 3.0,
+      "emissiveIntensityRealtime": 0.96
+    },
+    {
+      "name": "OMC_PlatformTop",
+      "baseColor": "#0C1D30",
+      "metallic": 0.7,
+      "roughness": 0.36
+    },
+    {
+      "name": "OMC_Steel",
+      "baseColor": "#9AA9B8",
+      "metallic": 1.0,
+      "roughness": 0.24
+    }
+  ],
+  "validation": {
+    "meshes": 11,
+    "drawCalls": 11,
+    "triangles": 22404,
+    "materials": [
+      "OMC_BlueEmit",
+      "OMC_CloudCore",
+      "OMC_CloudGlass",
+      "OMC_CyanEmit",
+      "OMC_Gap",
+      "OMC_MetalBlue",
+      "OMC_NavyMetal",
+      "OMC_PlatformBody",
+      "OMC_PlatformEdge",
+      "OMC_PlatformTop",
+      "OMC_Steel"
+    ],
+    "bboxMin": [
+      -0.7641,
+      -0.75,
+      0.0
+    ],
+    "bboxMax": [
+      0.7641,
+      0.75,
+      1.6041
+    ],
+    "dimensions": [
+      1.5283,
+      1.5,
+      1.6041
+    ],
+    "anchorsBlender": {
+      "back": [
+        0.0,
+        0.75,
+        0.125
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.125
+      ],
+      "front": [
+        0.0,
+        -0.75,
+        0.125
+      ],
+      "left": [
+        -0.75,
+        0.0,
+        0.125
+      ],
+      "right": [
+        0.75,
+        0.0,
+        0.125
+      ],
+      "top": [
+        0.0,
+        0.0,
+        1.725
+      ]
+    },
+    "checks": {
+      "has_meshes": true,
+      "ground_aligned": true,
+      "centered_x": true,
+      "centered_y": true,
+      "front_is_minus_y": true,
+      "anchors_present": true,
+      "no_studio_objects": true,
+      "no_cameras_or_lights": true
+    },
+    "ok": true,
+    "sizeBytes": 482732
+  },
+  "files": {
+    "blend": "blend/internet_v01.blend",
+    "glb": "glb/internet_v01.glb",
+    "preview": "renders/internet_v01.png",
+    "script": "assets/internet.py"
+  }
+}

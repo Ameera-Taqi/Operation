@@ -1,0 +1,96 @@
+{
+  "preview_served_asset": {
+    "console": [
+      "warning: [.WebGL-0x13c00838400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x13c00838400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x13c00838400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x13c00838400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "network": [
+      "301 http://127.0.0.1:4180/model-preview.html?src=.%2Fassets%2Fmodels%2Fdata_center_v01.glb (? B)",
+      "200 http://127.0.0.1:4180/assets/models/data_center_v01.glb (2677560 B)",
+      "200 http://127.0.0.1:4180/assets/models/data_center_v01.glb?v=1797625607358 (2677560 B)"
+    ],
+    "panel": {
+      "Status": "loaded",
+      "Asset URL": "./assets/models/data_center_v01.glb",
+      "HTTP": "200 OK",
+      "File size": "2614.8 KB (2677560 B)",
+      "Progress": "100%",
+      "Meshes": "1083",
+      "Vertices": "56,784",
+      "Materials": "11",
+      "BBox size": "2.62, 2.17, 1.62",
+      "Model position": "0.00, 0.00, 0.00",
+      "Model scale": "1.00, 1.00, 1.00",
+      "Camera position": "3.79, 3.93, 3.79"
+    },
+    "error": ""
+  },
+  "dashboard": {
+    "console": [
+      "info: [asset] data_center_v01 (source): {label: data_center_v01 (source), meshes: 1083, triangles: 28484, uniqueMaterials: 11}"
+    ],
+    "network": [
+      "200 http://127.0.0.1:4180/assets/models/data_center_v01.glb (2677560 B)"
+    ],
+    "firstSource": "procedural",
+    "dcStatus": {
+      "source": "glb",
+      "glb": {
+        "status": "ready",
+        "stats": {
+          "label": "data_center_v01 (source)",
+          "meshes": 1083,
+          "triangles": 28484,
+          "uniqueMaterials": 11,
+          "drawMeshes": 12
+        },
+        "error": null,
+        "url": "./assets/models/data_center_v01.glb"
+      },
+      "bboxSize": [
+        4.218,
+        2.985,
+        3.618
+      ]
+    },
+    "dcVisible": {
+      "source": "glb",
+      "inScene": true,
+      "visibleMeshes": 13,
+      "inFrustum": true,
+      "cameraPosition": [
+        9.5,
+        10.5,
+        9.5
+      ],
+      "cameraZoom": 1
+    },
+    "dcAfterInteraction": {
+      "source": "glb",
+      "inScene": true,
+      "visibleMeshes": 13,
+      "inFrustum": true,
+      "cameraPosition": [
+        -12.11,
+        6.05,
+        9.99
+      ],
+      "cameraZoom": 1.17
+    },
+    "labelDomCount": 11,
+    "dcAfterModeSwitch": {
+      "source": "glb",
+      "inScene": true,
+      "visibleMeshes": 13,
+      "inFrustum": true,
+      "cameraPosition": [
+        -14.65,
+        5.24,
+        6.31
+      ],
+      "cameraZoom": 1.17
+    }
+  }
+}

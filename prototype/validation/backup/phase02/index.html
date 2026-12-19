@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز مراقبة العمليات</title>
+  <script>
+    // Apply the persisted language before first paint so the page never flashes the other language.
+    (function () {
+      try {
+        var lang = localStorage.getItem('omc.lang');
+        if (lang === 'en' || lang === 'ar') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h1 class="nav-title" data-i18n="app.title">مركز مراقبة العمليات</h1>
+      </div>
+
+      <nav class="nav-tabs" data-i18n-aria="a11y.primaryNav">
+        <button class="nav-tab active" type="button" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5L12 4l8 6.5V20H4V10.5z"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.dashboard">لوحة التحكم</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="infrastructure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="11" y="8" width="4" height="12" rx="1"/><rect x="17" y="6" width="4" height="14" rx="1"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.infrastructure">البنية التحتية</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="cybersecurity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.cybersecurity">الأمن السيبراني</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="network">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M10.5 11L7 7.5M13.5 11L17 7.5M10.5 13L7 16.5M13.5 13L17 16.5"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.network">الشبكة</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a6 6 0 016 6v3l1.5 2.5H4.5L6 13v-3a6 6 0 016-6z"/><path d="M10 19a2 2 0 004 0"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.alerts">التنبيهات</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h9l3 3v13H6V4z"/><path d="M15 4v3h3M8 12h8M8 16h5"/></svg>
+          <span class="nav-tab-label" data-i18n="nav.reports">التقارير</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-datetime" id="nav-datetime"></div>
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.language">
+          <button class="lang-btn active" type="button" data-lang="ar" lang="ar">عربي</button>
+          <button class="lang-btn" type="button" data-lang="en" lang="en">EN</button>
+        </div>
+        <button class="user-profile" type="button" data-i18n-aria="a11y.userProfile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="3.5"/><path d="M5 19c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Physical LEFT: health / stats / distribution -->
+      <aside class="panel-left">
+        <section class="card health-card" id="health-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="health.overall">الصحة العامة</h2>
+            <button class="info-icon" type="button" data-i18n-title="health.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="health-status">
+            <div class="health-icon healthy" id="health-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span class="health-label healthy" id="health-label">سليم</span>
+          </div>
+        </section>
+
+        <section class="card stats-card" id="stats-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="stats.title">إحصائيات الأنظمة</h2>
+            <button class="info-icon" type="button" data-i18n-title="stats.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+              </div>
+              <span class="stat-name" data-i18n="stats.total">إجمالي الأنظمة</span>
+              <div class="stat-value" id="stat-total">142</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M10.5 11L7 7.5M13.5 11L17 7.5M10.5 13L7 16.5M13.5 13L17 16.5"/></svg>
+              </div>
+              <span class="stat-name" data-i18n="stats.network">أجهزة الشبكة</span>
+              <div class="stat-value" id="stat-network">98</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>
+              </div>
+              <span class="stat-name" data-i18n="stats.security">أجهزة الأمن</span>
+              <div class="stat-value" id="stat-security">24</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card distribution-card" id="dist-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="dist.title">توزيع الحالة</h2>
+            <button class="info-icon" type="button" data-i18n-title="dist.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="distribution-body">
+            <div class="donut-wrap">
+              <canvas id="donut-chart" width="118" height="118"></canvas>
+              <div class="donut-center">
+                <span class="donut-pct" id="donut-pct">92%</span>
+                <span class="donut-sub" data-i18n="dist.center">سليم</span>
+              </div>
+            </div>
+            <div class="dist-legend" id="dist-legend"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="viz-center">
+        <div class="viz-container" id="viz-container">
+          <div class="viz-canvas-host" id="viz-canvas-host"></div>
+
+          <div class="viz-overlay viz-mode-switcher">
+            <div class="segmented" role="tablist" data-i18n-aria="a11y.vizMode">
+              <button class="segmented-btn active" type="button" id="mode-infra" role="tab" aria-selected="true" data-i18n="viz.infra">عرض البنية التحتية</button>
+              <button class="segmented-btn" type="button" id="mode-topo" role="tab" aria-selected="false" data-i18n="viz.topology">طوبولوجيا الشبكة الحية</button>
+            </div>
+          </div>
+
+          <button class="viz-overlay viz-help help-btn" type="button" data-i18n-title="viz.help" data-i18n-aria="a11y.help" title="">?</button>
+
+          <div class="viz-overlay viz-legend">
+            <span class="legend-item"><span class="legend-dot healthy"></span><span data-i18n="viz.legend.healthy">سليم</span></span>
+            <span class="legend-item"><span class="legend-dot warning"></span><span data-i18n="viz.legend.warning">تحذير</span></span>
+            <span class="legend-item"><span class="legend-dot critical"></span><span data-i18n="viz.legend.critical">حرج</span></span>
+            <span class="legend-item"><span class="legend-dot unavailable"></span><span data-i18n="viz.legend.unavailable">غير متاح</span></span>
+            <span class="legend-item"><span class="legend-dot traffic"></span><span data-i18n="viz.legend.traffic">حركة بيانات</span></span>
+          </div>
+
+          <div class="viz-overlay viz-scenario">
+            <div class="scenario-bar">
+              <label for="scenario-select" data-i18n="viz.scenario">سيناريو</label>
+              <select id="scenario-select" class="scenario-select"></select>
+            </div>
+          </div>
+
+          <aside class="details-panel" id="details-panel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- Physical RIGHT: alerts / actions -->
+      <aside class="panel-right">
+        <section class="card alerts-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="alerts.title">التنبيهات النشطة</h2>
+            <button class="info-icon" type="button" data-i18n-title="alerts.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="alert-list" id="alert-list"></div>
+        </section>
+
+        <section class="card actions-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="actions.title">الإجراءات الأخيرة</h2>
+            <button class="info-icon" type="button" data-i18n-title="actions.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="action-list" id="action-list"></div>
+        </section>
+      </aside>
+
+      <section class="bottom-analytics">
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="traffic.title">حركة الشبكة</h2>
+            <button class="info-icon" type="button" data-i18n-title="traffic.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="card-body">
+            <div class="traffic-chart-wrap">
+              <canvas id="traffic-chart"></canvas>
+            </div>
+            <div class="traffic-legend">
+              <span><i class="swatch inbound"></i><span data-i18n="traffic.inbound">وارد</span></span>
+              <span><i class="swatch outbound"></i><span data-i18n="traffic.outbound">صادر</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="attacks.title">محاولات الهجوم</h2>
+            <button class="info-icon" type="button" data-i18n-title="attacks.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="card-body attack-body">
+            <div class="attack-stat">
+              <div class="attack-number" id="attack-number">1,248</div>
+              <div class="attack-delta down" id="attack-delta" dir="ltr">▼ -37%</div>
+              <div class="attack-period" data-i18n="attacks.subtitle">آخر 24 ساعة</div>
+            </div>
+            <div class="attack-bars" id="attack-bars" data-i18n-aria="a11y.attackChart"></div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="availability.title">توفر الخدمات الحرجة</h2>
+            <button class="info-icon" type="button" data-i18n-title="availability.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="card-body">
+            <div class="avail-list" id="avail-list"></div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="kpi.title">مؤشرات الأداء الرئيسية</h2>
+            <button class="info-icon" type="button" data-i18n-title="kpi.help" data-i18n-aria="a11y.help" title="">i</button>
+          </div>
+          <div class="card-body">
+            <div class="kpi-grid" id="kpi-grid"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

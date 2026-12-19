@@ -1,0 +1,4 @@
+CC0 1.0 assets from 3dassets.dev:
+ - server-rack.glb (42U mesh doors)
+ - server-rack-open.glb (42U open frame)
+ - desk-workstation.glb (studio desk setup — used as workstation source)

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز مراقبة العمليات</title>
+  <script>
+    // Apply the persisted language before first paint so the page never flashes the other language.
+    (function () {
+      try {
+        var lang = localStorage.getItem('omc.lang');
+        if (lang === 'en' || lang === 'ar') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/uicons/css/regular/rounded.css" />
+  <link rel="stylesheet" href="vendor/uicons/css/solid/rounded.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="nav-logo" aria-hidden="true">
+          <i class="fi fi-sr-shield-check"></i>
+        </div>
+        <h1 class="nav-title" data-i18n="app.title">مركز مراقبة العمليات</h1>
+      </div>
+
+      <nav class="nav-tabs" data-i18n-aria="a11y.primaryNav">
+        <button class="nav-tab active" type="button" data-nav="dashboard">
+          <i class="fi fi-rr-dashboard-panel" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.dashboard">لوحة التحكم</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="infrastructure">
+          <i class="fi fi-rr-cubes" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.infrastructure">البنية التحتية</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="cybersecurity">
+          <i class="fi fi-rr-shield-check" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.cybersecurity">الأمن السيبراني</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="network">
+          <i class="fi fi-rr-chart-network" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.network">الشبكة</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="alerts">
+          <i class="fi fi-rr-bell" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.alerts">التنبيهات</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="reports">
+          <i class="fi fi-rr-file-chart-line" aria-hidden="true"></i>
+          <span class="nav-tab-label" data-i18n="nav.reports">التقارير</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-datetime" id="nav-datetime"></div>
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.language">
+          <button class="lang-btn active" type="button" data-lang="ar" lang="ar">عربي</button>
+          <button class="lang-btn" type="button" data-lang="en" lang="en">EN</button>
+        </div>
+        <button class="user-profile" type="button" data-i18n-aria="a11y.userProfile">
+          <i class="fi fi-rr-circle-user" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Physical LEFT: health / stats / distribution -->
+      <aside class="panel-left">
+        <section class="card health-card" id="health-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-heart-rate card-title-icon" aria-hidden="true"></i><span data-i18n="health.overall">الصحة العامة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="health.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="health-status">
+            <div class="health-icon healthy" id="health-icon">
+              <i class="fi fi-sr-check-circle" aria-hidden="true"></i>
+            </div>
+            <span class="health-label healthy" id="health-label">سليم</span>
+          </div>
+        </section>
+
+        <section class="card stats-card" id="stats-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-stats card-title-icon" aria-hidden="true"></i><span data-i18n="stats.title">إحصائيات الأنظمة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="stats.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-icon">
+                <i class="fi fi-rr-cubes" aria-hidden="true"></i>
+              </div>
+              <span class="stat-name" data-i18n="stats.total">إجمالي الأنظمة</span>
+              <div class="stat-value" id="stat-total">142</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-icon">
+                <i class="fi fi-rr-router" aria-hidden="true"></i>
+              </div>
+              <span class="stat-name" data-i18n="stats.network">أجهزة الشبكة</span>
+              <div class="stat-value" id="stat-network">98</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-icon">
+                <i class="fi fi-rr-shield-check" aria-hidden="true"></i>
+              </div>
+              <span class="stat-name" data-i18n="stats.security">أجهزة الأمن</span>
+              <div class="stat-value" id="stat-security">24</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card distribution-card" id="dist-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-chart-pie card-title-icon" aria-hidden="true"></i><span data-i18n="dist.title">توزيع الحالة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="dist.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="distribution-body">
+            <div class="donut-wrap">
+              <canvas id="donut-chart" width="118" height="118"></canvas>
+              <div class="donut-center">
+                <span class="donut-pct" id="donut-pct">92%</span>
+                <span class="donut-sub" data-i18n="dist.center">سليم</span>
+              </div>
+            </div>
+            <div class="dist-legend" id="dist-legend"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="viz-center">
+        <div class="viz-container" id="viz-container">
+          <div class="viz-canvas-host" id="viz-canvas-host"></div>
+
+          <div class="viz-overlay viz-mode-switcher">
+            <div class="segmented" role="tablist" data-i18n-aria="a11y.vizMode">
+              <button class="segmented-btn active" type="button" id="mode-infra" role="tab" aria-selected="true"><i class="fi fi-rr-cubes" aria-hidden="true"></i><span data-i18n="viz.infra">عرض البنية التحتية</span></button>
+              <button class="segmented-btn" type="button" id="mode-topo" role="tab" aria-selected="false"><i class="fi fi-rr-chart-network" aria-hidden="true"></i><span data-i18n="viz.topology">طوبولوجيا الشبكة الحية</span></button>
+            </div>
+          </div>
+
+          <div class="viz-overlay viz-tools">
+            <span class="sim-badge" id="sim-badge" data-i18n-title="sim.badgeHelp" title=""><i class="fi fi-rr-flask sim-icon" aria-hidden="true"></i><span data-i18n="sim.badge">وضع المحاكاة</span></span>
+            <button class="viz-reset" id="viz-reset" type="button" data-i18n-title="viz.reset" data-i18n-aria="viz.reset" title="">
+              <i class="fi fi-rr-rotate-left" aria-hidden="true"></i>
+              <span data-i18n="viz.reset">إعادة العرض</span>
+            </button>
+            <button class="viz-help help-btn" type="button" data-i18n-title="viz.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-interrogation" aria-hidden="true"></i></button>
+          </div>
+
+          <nav class="viz-overlay viz-asset-rail" id="asset-rail" data-i18n-aria="viz.assetNav"></nav>
+
+          <div class="viz-overlay viz-focus-chip" id="focus-chip" hidden></div>
+
+          <div class="viz-overlay viz-legend">
+            <span class="legend-item"><span class="legend-dot healthy"></span><span data-i18n="viz.legend.healthy">سليم</span></span>
+            <span class="legend-item"><span class="legend-dot warning"></span><span data-i18n="viz.legend.warning">تحذير</span></span>
+            <span class="legend-item"><span class="legend-dot critical"></span><span data-i18n="viz.legend.critical">حرج</span></span>
+            <span class="legend-item"><span class="legend-dot unavailable"></span><span data-i18n="viz.legend.unavailable">غير متاح</span></span>
+            <span class="legend-item"><span class="legend-dot traffic"></span><span data-i18n="viz.legend.traffic">حركة بيانات</span></span>
+            <span class="legend-item"><span class="legend-dot path"></span><span data-i18n="viz.legend.path">مسار الحادث</span></span>
+          </div>
+
+          <div class="viz-overlay viz-scenario">
+            <div class="scenario-bar">
+              <i class="fi fi-rr-settings-sliders scenario-icon" aria-hidden="true"></i>
+              <label for="scenario-select" data-i18n="viz.scenario">سيناريو</label>
+              <select id="scenario-select" class="scenario-select"></select>
+            </div>
+          </div>
+
+          <aside class="details-panel" id="details-panel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- Physical RIGHT: alerts / actions -->
+      <aside class="panel-right">
+        <section class="card alerts-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-bell-ring card-title-icon" aria-hidden="true"></i><span data-i18n="alerts.title">التنبيهات النشطة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="alerts.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="alert-list" id="alert-list"></div>
+        </section>
+
+        <section class="card actions-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-list-check card-title-icon" aria-hidden="true"></i><span data-i18n="actions.title">الإجراءات الأخيرة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="actions.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="action-list" id="action-list"></div>
+        </section>
+      </aside>
+
+      <section class="bottom-analytics">
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-chart-area card-title-icon" aria-hidden="true"></i><span data-i18n="traffic.title">حركة الشبكة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="traffic.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="card-body">
+            <div class="traffic-chart-wrap">
+              <canvas id="traffic-chart"></canvas>
+            </div>
+            <div class="traffic-legend">
+              <span><i class="swatch inbound"></i><span data-i18n="traffic.inbound">وارد</span></span>
+              <span><i class="swatch outbound"></i><span data-i18n="traffic.outbound">صادر</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-shield-exclamation card-title-icon" aria-hidden="true"></i><span data-i18n="attacks.title">محاولات الهجوم</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="attacks.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="card-body attack-body">
+            <div class="attack-stat">
+              <div class="attack-number" id="attack-number">1,248</div>
+              <div class="attack-delta down" id="attack-delta" dir="ltr">▼ -37%</div>
+              <div class="attack-period" id="attack-period">آخر 24 ساعة</div>
+            </div>
+            <div class="attack-bars" id="attack-bars" data-i18n-aria="a11y.attackChart"></div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-signal-alt card-title-icon" aria-hidden="true"></i><span data-i18n="availability.title">توفر الخدمات الحرجة</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="availability.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="card-body">
+            <div class="avail-list" id="avail-list"></div>
+          </div>
+        </article>
+
+        <article class="card analytics-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fi fi-rr-tachometer-fast card-title-icon" aria-hidden="true"></i><span data-i18n="kpi.title">مؤشرات الأداء الرئيسية</span></h2>
+            <button class="info-icon" type="button" data-i18n-title="kpi.help" data-i18n-aria="a11y.help" title=""><i class="fi fi-rr-info" aria-hidden="true"></i></button>
+          </div>
+          <div class="card-body">
+            <div class="kpi-grid" id="kpi-grid"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

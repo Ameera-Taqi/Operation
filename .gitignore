@@ -1,0 +1,25 @@
+# Dependencies (restored from the committed lockfiles)
+node_modules/
+
+# Angular build output and caches
+/.angular/
+/dist/
+/out-tsc/
+/coverage/
+
+# Test runner output
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Backup archives are large binaries kept on disk only;
+# their checksum manifests and verification logs are tracked.
+/backups/*.tar.gz
+/backups/_restore-test*/
+
+# OS / editor / tool artefacts
+.DS_Store
+__pycache__/
+*.pyc
+*.blend1
+*.log.tmp

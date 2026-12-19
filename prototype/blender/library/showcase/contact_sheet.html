@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Cairo:wght@600&display=swap');
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050E1A; color: #F1F6FC; font-family: Inter, system-ui, sans-serif; }
+  header { padding: 48px 56px 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .2px; }
+  .sub { color: #A3B8CC; font-size: 16px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 56px 56px; }
+  .tile { margin: 0; background: #071B2D; border: 1px solid #123B59; border-radius: 14px; overflow: hidden; }
+  .tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  figcaption { padding: 14px 18px 16px; border-top: 1px solid #123B59; }
+  .names { display: flex; justify-content: space-between; align-items: baseline; }
+  .en { font-size: 20px; font-weight: 600; }
+  .ar { font-family: Cairo, sans-serif; font-size: 18px; color: #B7C9DB; direction: rtl; }
+  .stats { margin-top: 6px; font-size: 13px; color: #93A8BD; font-variant-numeric: tabular-nums; }
+  .legend { background: #071B2D; border: 1px solid #123B59; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .legend h2 { margin: 0 0 4px; font-size: 20px; }
+  .legend p { margin: 0; color: #A3B8CC; font-size: 14px; line-height: 1.55; }
+  .sws { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .sw { display: flex; gap: 10px; align-items: center; font-size: 13px; color: #B7C9DB; }
+  .sw i { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #ffffff22; flex: none; }
+  .sw b { color: #F1F6FC; font-weight: 600; }
+</style></head><body>
+<header>
+  <div><h1>Operations Monitoring Center — 3D Infrastructure Asset Library v01</h1>
+  <div class="sub">Blender 5.3 · Cycles · identical studio, lighting and orthographic isometric camera · shared scale (Data Center framed at 0.91× to fit) · GLB-ready PBR</div></div>
+  <div class="sub">Phase 01 · pending approval</div>
+</header>
+<section class="grid">
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/data_center_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Data Center</span><span class="ar">مركز البيانات</span></div>
+        <div class="stats">28,640 tris · 12 draw calls · 1552 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/core_systems_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Core Systems</span><span class="ar">الأنظمة الأساسية</span></div>
+        <div class="stats">17,980 tris · 15 draw calls · 609 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/databases_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Databases</span><span class="ar">قواعد البيانات</span></div>
+        <div class="stats">20,804 tris · 11 draw calls · 480 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/firewall_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Firewall</span><span class="ar">الجدار الناري</span></div>
+        <div class="stats">9,880 tris · 18 draw calls · 313 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/internet_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Internet</span><span class="ar">الإنترنت</span></div>
+        <div class="stats">22,404 tris · 11 draw calls · 471 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/ids_ips_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">IDS/IPS</span><span class="ar">كشف ومنع التسلل</span></div>
+        <div class="stats">10,532 tris · 10 draw calls · 266 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/vpn_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">VPN</span><span class="ar">الشبكة الافتراضية الخاصة</span></div>
+        <div class="stats">10,700 tris · 10 draw calls · 234 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/corporate_network_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Corporate Network</span><span class="ar">الشبكة المؤسسية</span></div>
+        <div class="stats">15,548 tris · 17 draw calls · 589 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/applications_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Applications</span><span class="ar">التطبيقات</span></div>
+        <div class="stats">24,756 tris · 15 draw calls · 857 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/user_services_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">User Services</span><span class="ar">خدمات المستخدمين</span></div>
+        <div class="stats">12,124 tris · 14 draw calls · 334 KB</div>
+      </figcaption>
+    </figure>
+    <figure class="tile">
+      <img src="file:///Users/ameerataqi/Desktop/Operation/prototype/blender/library/renders/branches_v01.png" />
+      <figcaption>
+        <div class="names"><span class="en">Branches</span><span class="ar">الفروع</span></div>
+        <div class="stats">7,748 tris · 12 draw calls · 275 KB</div>
+      </figcaption>
+    </figure>
+  <div class="legend">
+    <h2>Design system</h2>
+    <p>Dark navy metal, beveled edges, thin cyan platform perimeter, controlled emissive accents. Status colors limited to small LEDs.</p>
+    <div class="sws"><div class="sw"><i style="background:#071525"></i><span>Dark navy<br/><b>#071525</b></span></div><div class="sw"><i style="background:#173B59"></i><span>Metallic blue<br/><b>#173B59</b></span></div><div class="sw"><i style="background:#27C5FF"></i><span>Cyan<br/><b>#27C5FF</b></span></div><div class="sw"><i style="background:#087FD8"></i><span>Electric blue<br/><b>#087FD8</b></span></div><div class="sw"><i style="background:#35DB65"></i><span>Healthy<br/><b>#35DB65</b></span></div><div class="sw"><i style="background:#FFAD32"></i><span>Warning<br/><b>#FFAD32</b></span></div><div class="sw"><i style="background:#FF414D"></i><span>Critical<br/><b>#FF414D</b></span></div></div>
+    <p>Platform height 0.125 m on every asset · front faces −Y (glTF +Z) · origin at platform center, ground level · rim anchors in metadata.</p>
+  </div>
+</section></body></html>

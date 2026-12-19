@@ -1,0 +1,14 @@
+{
+  "name": "ops-security-monitoring-center-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 01 interactive dashboard prototype",
+  "scripts": {
+    "start": "npx --yes serve -l 4173",
+    "validate": "node validation/capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0",
+    "serve-handler": "^6.1.5"
+  }
+}

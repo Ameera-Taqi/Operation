@@ -1,0 +1,138 @@
+/**
+ * Design tokens — refined against Reference A (approved dashboard).
+ * Physical panel positions are fixed; language only affects text direction.
+ */
+
+:root {
+  /* —— Surfaces —— */
+  --bg-app: #030d19;
+  --bg-nav: #041527;
+  --bg-surface: #071b2d;
+  --bg-surface-solid: #071b2d;
+  --bg-surface-elevated: #0b2238;
+  --bg-panel-inner: #0a1f35;
+  --bg-hover: rgba(39, 197, 255, 0.08);
+  --bg-active: rgba(8, 127, 216, 0.35);
+  --bg-canvas: #02101c;
+
+  /* —— Borders —— */
+  --border-subtle: #123b59;
+  --border-default: #123b59;
+  --border-strong: #1a5a82;
+  --border-focus: #27c5ff;
+
+  /* —— Brand —— */
+  --color-primary: #087fd8;
+  --color-primary-dim: #065fa3;
+  --color-cyan: #27c5ff;
+  --color-cyan-glow: rgba(39, 197, 255, 0.28);
+  --color-blue-glow: rgba(8, 127, 216, 0.25);
+  --color-info: #27c5ff;
+
+  /* —— Status —— */
+  --status-healthy: #35db65;
+  --status-healthy-dim: rgba(53, 219, 101, 0.18);
+  --status-warning: #ffad32;
+  --status-warning-dim: rgba(255, 173, 50, 0.18);
+  --status-critical: #ff414d;
+  --status-critical-dim: rgba(255, 65, 77, 0.2);
+  --status-unavailable: #6d8096;
+  --status-unavailable-dim: rgba(109, 128, 150, 0.22);
+
+  /* —— Text —— */
+  --text-primary: #f1f6fc;
+  --text-secondary: #b7c9db;
+  --text-muted: #93a8bd;
+  --text-inverse: #030d19;
+  --text-accent: #27c5ff;
+
+  /* —— Typography (1920×1080 targets) —— */
+  --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  /* Cairo backs Inter so Arabic-locale digits and text never fall back to a system font */
+  --font-en: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-ar), var(--font-en);
+  --font-mono: "Inter", ui-monospace, monospace;
+
+  --font-size-xs: 12px;       /* secondary */
+  --font-size-sm: 13px;
+  --font-size-md: 14px;       /* standard content floor */
+  --font-size-base: 15px;     /* standard content */
+  --font-size-lg: 16px;       /* nav / content */
+  --font-size-xl: 18px;       /* card headings */
+  --font-size-2xl: 20px;      /* card headings upper */
+  --font-size-title: 23px;    /* app title 22–24 */
+  --font-size-kpi: 32px;      /* primary KPI 28–36 */
+  --font-size-health: 28px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.4;
+
+  /* —— Spacing —— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(39, 197, 255, 0.05);
+  --shadow-nav: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-glow-cyan: 0 0 14px rgba(39, 197, 255, 0.22);
+  --shadow-glow-green: 0 0 12px rgba(53, 219, 101, 0.22);
+
+  /* —— Layout (viewport-relative; physical positions fixed) —— */
+  --nav-height: 8.5vh;
+  --bottom-section-height: 25vh;
+  --main-area-height: calc(100vh - var(--nav-height));
+  --panel-side-pct: 19%;
+  --nav-side-width: 392px;
+  --nav-actions-width: var(--nav-side-width);
+  --panel-center-pct: 62%;
+  --gap-main: 14px;
+  --pad-page: 14px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 450ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --chart-inbound: #8b6cff;
+  --chart-outbound: #27c5ff;
+  --chart-bar: #27c5ff;
+}
+
+html[lang="en"] {
+  --font-sans: var(--font-en), var(--font-ar);
+}
+
+/* Readable floor at smaller desktops — do not globally shrink UI */
+@media (max-width: 1600px) {
+  :root {
+    --font-size-title: 22px;
+    --font-size-kpi: 30px;
+    --font-size-health: 24px;
+    --nav-side-width: 372px;
+    --nav-actions-width: 262px;
+    --gap-main: 12px;
+    --pad-page: 12px;
+  }
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --font-size-title: 22px;
+    --font-size-xl: 17px;
+    --font-size-2xl: 18px;
+    --font-size-kpi: 28px;
+  }
+}

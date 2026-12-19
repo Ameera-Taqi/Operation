@@ -1,0 +1,261 @@
+{
+  "id": "data_center",
+  "name": {
+    "en": "Data Center",
+    "ar": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a"
+  },
+  "version": "v01",
+  "units": "meters (stylized)",
+  "conventions": {
+    "up": "+Z Blender / +Y glTF",
+    "forward": "-Y Blender / +Z glTF (front faces the dashboard camera)",
+    "origin": "platform center, ground level"
+  },
+  "platform": {
+    "width": 2.62,
+    "depth": 1.62,
+    "height": 0.125
+  },
+  "anchors": {
+    "blender": {
+      "front": [
+        0.0,
+        -0.81,
+        0.125
+      ],
+      "back": [
+        0.0,
+        0.81,
+        0.125
+      ],
+      "left": [
+        -1.31,
+        0.0,
+        0.125
+      ],
+      "right": [
+        1.31,
+        0.0,
+        0.125
+      ],
+      "top": [
+        0.0,
+        0.0,
+        2.17
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.125
+      ]
+    },
+    "gltf": {
+      "front": [
+        0.0,
+        0.125,
+        0.81
+      ],
+      "back": [
+        0.0,
+        0.125,
+        -0.81
+      ],
+      "left": [
+        -1.31,
+        0.125,
+        -0.0
+      ],
+      "right": [
+        1.31,
+        0.125,
+        -0.0
+      ],
+      "top": [
+        0.0,
+        2.17,
+        -0.0
+      ],
+      "center": [
+        0.0,
+        0.125,
+        -0.0
+      ]
+    }
+  },
+  "materials": [
+    {
+      "name": "OMC_AccentSoft",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.35,
+      "emissive": "#1E9FE0",
+      "emissiveStrengthBlender": 0.9,
+      "emissiveIntensityRealtime": 0.288
+    },
+    {
+      "name": "OMC_CyanEmit",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 3.2,
+      "emissiveIntensityRealtime": 1.024
+    },
+    {
+      "name": "OMC_Gap",
+      "baseColor": "#03070C",
+      "metallic": 0.0,
+      "roughness": 0.8
+    },
+    {
+      "name": "OMC_Graphite",
+      "baseColor": "#161F2B",
+      "metallic": 0.55,
+      "roughness": 0.42
+    },
+    {
+      "name": "OMC_LED_Amber",
+      "baseColor": "#120A02",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emissive": "#FFAD32",
+      "emissiveStrengthBlender": 4.0,
+      "emissiveIntensityRealtime": 1.28
+    },
+    {
+      "name": "OMC_LED_Cyan",
+      "baseColor": "#031018",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 4.0,
+      "emissiveIntensityRealtime": 1.28
+    },
+    {
+      "name": "OMC_LED_Green",
+      "baseColor": "#031006",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emissive": "#35DB65",
+      "emissiveStrengthBlender": 4.0,
+      "emissiveIntensityRealtime": 1.28
+    },
+    {
+      "name": "OMC_MetalBlue",
+      "baseColor": "#1D4466",
+      "metallic": 0.82,
+      "roughness": 0.3
+    },
+    {
+      "name": "OMC_NavyMetal",
+      "baseColor": "#0E2236",
+      "metallic": 0.78,
+      "roughness": 0.34
+    },
+    {
+      "name": "OMC_PlatformBody",
+      "baseColor": "#081727",
+      "metallic": 0.72,
+      "roughness": 0.4
+    },
+    {
+      "name": "OMC_PlatformEdge",
+      "baseColor": "#04101C",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "emissive": "#27C5FF",
+      "emissiveStrengthBlender": 3.0,
+      "emissiveIntensityRealtime": 0.96
+    },
+    {
+      "name": "OMC_PlatformTop",
+      "baseColor": "#0C1D30",
+      "metallic": 0.7,
+      "roughness": 0.36
+    }
+  ],
+  "validation": {
+    "meshes": 12,
+    "drawCalls": 12,
+    "triangles": 28640,
+    "materials": [
+      "OMC_AccentSoft",
+      "OMC_CyanEmit",
+      "OMC_Gap",
+      "OMC_Graphite",
+      "OMC_LED_Amber",
+      "OMC_LED_Cyan",
+      "OMC_LED_Green",
+      "OMC_MetalBlue",
+      "OMC_NavyMetal",
+      "OMC_PlatformBody",
+      "OMC_PlatformEdge",
+      "OMC_PlatformTop"
+    ],
+    "bboxMin": [
+      -1.31,
+      -0.81,
+      0.0
+    ],
+    "bboxMax": [
+      1.31,
+      0.81,
+      2.1725
+    ],
+    "dimensions": [
+      2.62,
+      1.62,
+      2.1725
+    ],
+    "anchorsBlender": {
+      "back": [
+        0.0,
+        0.81,
+        0.125
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.125
+      ],
+      "front": [
+        0.0,
+        -0.81,
+        0.125
+      ],
+      "left": [
+        -1.31,
+        0.0,
+        0.125
+      ],
+      "right": [
+        1.31,
+        0.0,
+        0.125
+      ],
+      "top": [
+        0.0,
+        0.0,
+        2.17
+      ]
+    },
+    "checks": {
+      "has_meshes": true,
+      "ground_aligned": true,
+      "centered_x": true,
+      "centered_y": true,
+      "front_is_minus_y": true,
+      "anchors_present": true,
+      "no_studio_objects": true,
+      "no_cameras_or_lights": true
+    },
+    "ok": true,
+    "sizeBytes": 1589300
+  },
+  "files": {
+    "blend": "blend/data_center_v01.blend",
+    "glb": "glb/data_center_v01.glb",
+    "preview": "renders/data_center_v01.png",
+    "script": "assets/data_center.py"
+  }
+}
