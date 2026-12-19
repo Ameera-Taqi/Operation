@@ -1,0 +1,13 @@
+.foundation {
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1,
+p {
+  margin: 0;
+}

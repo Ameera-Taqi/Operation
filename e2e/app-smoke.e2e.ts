@@ -1,0 +1,26 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Angular foundation smoke', () => {
+  test('boots the zoneless app and renders the neutral placeholder', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+
+    const response = await page.goto('/');
+    expect(response?.status()).toBe(200);
+
+    await expect(page).toHaveTitle('Operations Monitoring Center');
+    await expect(page.locator('omc-root h1')).toHaveText('Operations Monitoring Center');
+    await expect(page.getByTestId('foundation-notice')).toContainText(
+      'not the approved dashboard design',
+    );
+    await expect(page.locator('omc-root')).toHaveAttribute('ng-version', /^21\./);
+
+    expect(await page.evaluate(() => typeof (globalThis as { Zone?: unknown }).Zone)).toBe(
+      'undefined',
+    );
+    expect(errors).toEqual([]);
+  });
+});
