@@ -1,0 +1,9 @@
+{
+  "description": "Keys that do not exist in legacy/scripts/translations.js. Temporary M3 integration harness only; remove together with the harness.",
+  "ar": {
+    "harness.notice": "واجهة تكامل مؤقتة (M3) لاختبار مزوّد المراقبة والحالة واللغة. هذه ليست لوحة التحكم المعتمدة."
+  },
+  "en": {
+    "harness.notice": "Temporary M3 integration harness for the monitoring provider, state and language. This is not the approved dashboard design."
+  }
+}

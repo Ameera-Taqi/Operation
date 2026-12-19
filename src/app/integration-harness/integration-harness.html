@@ -1,0 +1,129 @@
+<section data-testid="integration-harness">
+  <div role="group" [attr.aria-label]="t('a11y.language')">
+    <button
+      type="button"
+      lang="ar"
+      data-testid="lang-ar"
+      [attr.aria-pressed]="i18n.language() === 'ar'"
+      (click)="i18n.setLanguage('ar')"
+    >
+      عربي
+    </button>
+    <button
+      type="button"
+      lang="en"
+      data-testid="lang-en"
+      [attr.aria-pressed]="i18n.language() === 'en'"
+      (click)="i18n.setLanguage('en')"
+    >
+      EN
+    </button>
+  </div>
+
+  @if (monitoring.isSimulated()) {
+    <p data-testid="sim-badge" [title]="t('sim.badgeHelp')">{{ t('sim.badge') }}</p>
+  }
+
+  <label for="harness-scenario">{{ t('viz.scenario') }}</label>
+  <select id="harness-scenario" data-testid="scenario-select" (change)="onScenarioChange($event)">
+    @for (scenario of monitoring.scenarios; track scenario.id) {
+      <option [value]="scenario.id" [selected]="scenario.id === monitoring.scenarioId()">
+        {{ t(scenario.labelKey) }}
+      </option>
+    }
+  </select>
+
+  <div role="group" [attr.aria-label]="t('a11y.vizMode')">
+    <button
+      type="button"
+      data-testid="mode-infra"
+      [attr.aria-pressed]="ui.vizMode() === 'infrastructure'"
+      (click)="ui.setVizMode('infrastructure')"
+    >
+      {{ t('viz.infra') }}
+    </button>
+    <button
+      type="button"
+      data-testid="mode-topo"
+      [attr.aria-pressed]="ui.vizMode() === 'topology'"
+      (click)="ui.setVizMode('topology')"
+    >
+      {{ t('viz.topology') }}
+    </button>
+  </div>
+
+  <dl>
+    <dt>{{ t('health.overall') }}</dt>
+    <dd data-testid="overall-health" [attr.data-status]="monitoring.overallHealth()">
+      {{ t('health.' + monitoring.overallHealth()) }}
+    </dd>
+    <dt>{{ t('stats.total') }}</dt>
+    <dd data-testid="total-systems">{{ format.number(monitoring.systemCounts().totalSystems) }}</dd>
+    <dt>{{ t('kpi.availability') }}</dt>
+    <dd data-testid="kpi-availability" [attr.data-status]="monitoring.kpiStatus().availability">
+      {{ format.percent(monitoring.kpis().availability) }}
+    </dd>
+    <dt>{{ t('kpi.response') }}</dt>
+    <dd data-testid="kpi-response" [attr.data-status]="monitoring.kpiStatus().responseMs">
+      {{ format.number(monitoring.kpis().responseMs) }} {{ t('unit.ms') }}
+    </dd>
+    <dt>{{ t('details.title') }}</dt>
+    <dd data-testid="selection" [attr.data-selected]="monitoring.selectedAssetId()">
+      {{ selectedName() }}
+    </dd>
+  </dl>
+
+  <p data-testid="panel" [attr.data-panel]="ui.panel()">
+    @switch (ui.panel()) {
+      @case ('incident') {
+        {{ t('incident.title') }}
+      }
+      @case ('asset') {
+        {{ t('details.title') }}
+      }
+    }
+  </p>
+
+  @if (monitoring.focus(); as focus) {
+    <p data-testid="focus" [attr.data-alert-id]="focus.alert.id">
+      {{ t('incident.focus') }}: {{ t(focus.alert.titleKey) }}
+      <button type="button" data-testid="exit-focus" (click)="ui.exitFocus()">
+        {{ t('incident.exit') }}
+      </button>
+    </p>
+  }
+
+  <h2>{{ t('alerts.title') }}</h2>
+  <ul>
+    @for (alert of monitoring.alerts(); track alert.id) {
+      <li>
+        <button
+          type="button"
+          data-testid="alert"
+          [attr.data-alert-id]="alert.id"
+          [attr.aria-pressed]="alert.id === monitoring.focusAlertId()"
+          (click)="ui.toggleAlertFocus(alert.id)"
+        >
+          {{ t(alert.titleKey) }} · {{ format.minutesAgo(alert.minutesAgo) }}
+        </button>
+      </li>
+    }
+  </ul>
+
+  <h2>{{ t('viz.assetNav') }}</h2>
+  <ul>
+    @for (asset of monitoring.assets(); track asset.id) {
+      <li>
+        <button
+          type="button"
+          data-testid="asset"
+          [attr.data-asset-id]="asset.id"
+          [attr.aria-pressed]="asset.id === monitoring.selectedAssetId()"
+          (click)="ui.openEntity(asset.id)"
+        >
+          {{ t(asset.labelKey) }}
+        </button>
+      </li>
+    }
+  </ul>
+</section>

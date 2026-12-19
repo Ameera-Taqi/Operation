@@ -1,0 +1,9 @@
+M0 manifest: 538/540 files match
+GLB: 28/28 match; .blend: 13/13 match
+differences: ["blender/DATA_CENTER_DELIVERABLES.md","blender/library/showcase/contact_sheet.html"]
+missing: []
+## git status legacy/ blender/ (expect empty)
+## tracked changes vs ba9d558 in legacy/ blender/ (expect 0)
+       0
+## archive checksum (from project root)
+backups/omc-baseline-2026-12-19.tar.gz: OK

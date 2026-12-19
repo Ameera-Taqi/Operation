@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <title>Operations Monitoring Center</title>
+    <title>مركز مراقبة العمليات</title>
+    <script>
+      // Apply the persisted language before first paint so the page never flashes the other
+      // language or direction. Keep in sync with LANGUAGE_STORAGE_KEY (core/i18n/language.ts).
+      (function () {
+        try {
+          var lang = localStorage.getItem('omc.lang');
+          if (lang === 'en' || lang === 'ar') {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />

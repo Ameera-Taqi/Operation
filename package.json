@@ -13,6 +13,7 @@
     "test:watch": "ng test",
     "e2e": "playwright test",
     "parity:golden": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/parity/extract-legacy-golden.mjs",
+    "i18n:extract": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/i18n/extract-legacy-translations.mjs",
     "legacy:start": "cd legacy && npx --yes serve -l 4173 .",
     "legacy:validate": "cd legacy && node validation/validate-phase01.mjs && node validation/capture-i18n.mjs && node validation/validate-phase02.mjs && node validation/validate-phase03.mjs",
     "backup:verify": "tools/backup/verify-backup.sh 2026-12-19"

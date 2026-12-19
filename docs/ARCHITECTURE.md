@@ -74,7 +74,7 @@ No Angular, Node or npm upgrade before an explicit decision (D-M1-01).
 | Package | Version | Kind |
 |---|---|---|
 | `@angular/common`, `compiler`, `core`, `forms`, `platform-browser`, `router` | 21.2.28 | runtime |
-| `@ngx-translate/core`, `@ngx-translate/http-loader` | 18.2.0 | runtime (not used yet) |
+| `@ngx-translate/core`, `@ngx-translate/http-loader` | 18.2.0 | runtime (M3 localization) |
 | `echarts` | 6.1.0 | runtime (not used yet; M5) |
 | `three` | 0.170.0 (same as legacy) | runtime (not used yet; M6) |
 | `rxjs` / `tslib` | 7.8.2 / 2.8.1 | runtime |
@@ -96,15 +96,18 @@ Configuration:
   `strictInjectionParameters`, `strictInputAccessModifiers`. Three projects: `tsconfig.app.json`,
   `tsconfig.spec.json`, `e2e/tsconfig.json`.
 - **Bootstrap:** standalone `bootstrapApplication(App, appConfig)`; providers
-  `provideBrowserGlobalErrorListeners()` and `provideRouter(routes)` (no routes yet). No NgModules.
+  `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)` (no routes yet) and, since M3,
+  `provideHttpClient(withFetch())`, `provideI18n()` (ngx-translate + language app initializer) and
+  `provideMonitoring()` (simulated provider). No NgModules.
 - **Change detection:** zoneless (Angular 21 default; `zone.js` not installed, no polyfills); root
   component uses `OnPush`.
 - **Styles:** SCSS; global entry `src/styles.scss` → `src/styles/_base.scss` (neutral defaults
   only); component prefix `omc`.
 - **Build:** `@angular/build:application`; production budgets 500 kB / 1 MB initial, 4 / 8 kB per
   component style; `public/` copied to the output except `README.md` and `.gitkeep`.
-- **Placeholder:** `App` renders a neutral "Angular foundation (M1)" notice. It is **not** the
-  approved dashboard design.
+- **Placeholder:** `App` renders the translated app title, a notice and, since M3, the temporary
+  integration harness (`src/app/integration-harness/`, D-M3-06). It is **not** the approved
+  dashboard design.
 
 ### Directory structure (M1)
 
@@ -118,6 +121,7 @@ src/
     shared/               components/ directives/ pipes/
     visualization/        engine/ components/ services/
     features/             dashboard/ infrastructure/ network/ cybersecurity/ alerts/ reports/
+    integration-harness/  temporary M3 integration check (removed in M4)
 public/
   favicon.ico
   assets/                 models/ images/ i18n/
@@ -136,8 +140,10 @@ never import each other. `core/models` and `core/domain` stay Angular-free for p
 Mapping of legacy modules: `mock-data.js`, `simulation-engine.js`, `monitoring-state.js`,
 `kpi-thresholds.js` → `core/models` + `core/domain` (**done in M2**: pure functions, randomness and
 time injected, parity-tested against golden snapshots of the legacy modules — D-M2-01…03; the
-engine's listener mechanics move to the M3 provider); planned: `data-provider.js` → `core/providers`,
-state → `core/state`, `translations.js` → `core/i18n` + `public/assets/i18n` (M3);
+engine's listener mechanics move to the M3 provider); `data-provider.js` + `SimulationEngine` →
+`core/providers`, `app.js` state and interaction rules → `core/state`, `translations.js` →
+`core/i18n` + `public/assets/i18n` (**done in M3** — D-M3-01…06; contracts in
+`docs/migration/m3/README.md`); planned:
 `infrastructure-view.js`, `network-topology.js`, `asset-factory.js`, `path-overlay.js` →
 `visualization/engine` (M6); GLBs → `public/assets/models` (M6, copied unchanged).
 
@@ -147,6 +153,7 @@ state → `core/state`, `translations.js` → `core/i18n` + `public/assets/i18n`
 |---|---|---|---|
 | Unit | Vitest 4 via `@angular/build:unit-test` (jsdom) | `src/**/*.spec.ts` | `npm test` |
 | Legacy domain parity | Vitest, golden snapshots extracted from `legacy/scripts/` | `src/app/core/domain/parity/` | `npm test`; re-extract with `npm run parity:golden` |
+| Translation parity | Vitest, files and golden generated from `legacy/scripts/translations.js` | `src/app/core/i18n/` | `npm test`; regenerate with `npm run i18n:extract` |
 | E2E | Playwright 1.66 | `e2e/**/*.e2e.ts` (`testDir` + `testMatch` in `playwright.config.ts`) | `npm run e2e` |
 | Legacy regression | Playwright scripts | `legacy/validation/*.mjs` | see `docs/HANDOVER.md` |
 

@@ -1,7 +1,7 @@
 # `public/assets` — static runtime assets
 
 Copied to the build output at `/assets/…` (`angular.json` excludes `README.md` and `.gitkeep`).
-Empty in M1.
+`i18n/` is generated in M3 by `npm run i18n:extract`; do not edit it by hand.
 
 | Folder    | Content                                  | Source                                                                                                                   | Milestone |
 | --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------- |

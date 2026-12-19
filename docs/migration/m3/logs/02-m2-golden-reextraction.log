@@ -1,0 +1,7 @@
+
+> operations-monitoring-center@0.4.0 parity:golden
+> node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/parity/extract-legacy-golden.mjs /tmp/omc-m3-golden-verify
+
+Golden snapshots written to ../../../../tmp/omc-m3-golden-verify: meta, static, 10 scenarios.
+M2 GOLDEN RE-EXTRACTION IDENTICAL
+exit=0

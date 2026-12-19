@@ -1,0 +1,16 @@
+
+Running 10 tests using 4 workers
+
+  ✓   1 [chromium] › e2e/m3-integration.e2e.ts:80:3 › M3 integration (temporary harness) › applies a stored English preference before first paint without a language flash (613ms)
+  ✓   3 [chromium] › e2e/app-smoke.e2e.ts:4:3 › Angular foundation smoke › boots the zoneless app and renders the neutral placeholder (625ms)
+  ✓   2 [chromium] › e2e/m3-integration.e2e.ts:64:3 › M3 integration (temporary harness) › starts in Arabic, right-to-left, with the simulated provider state (649ms)
+  ✓   4 [chromium] › e2e/m3-integration.e2e.ts:96:3 › M3 integration (temporary harness) › switches language and direction, and keeps the choice after reload (916ms)
+  ✓   5 [chromium] › e2e/m3-integration.e2e.ts:121:3 › M3 integration (temporary harness) › switches scenarios, selects assets and focuses incidents (445ms)
+  ✓   6 [chromium] › e2e/app-smoke.e2e.ts:4:3 › Angular foundation smoke › boots the zoneless app and renders the neutral placeholder (222ms)
+  ✓   7 [chromium] › e2e/m3-integration.e2e.ts:64:3 › M3 integration (temporary harness) › starts in Arabic, right-to-left, with the simulated provider state (255ms)
+  ✓   8 [chromium] › e2e/m3-integration.e2e.ts:80:3 › M3 integration (temporary harness) › applies a stored English preference before first paint without a language flash (188ms)
+  ✓   9 [chromium] › e2e/m3-integration.e2e.ts:121:3 › M3 integration (temporary harness) › switches scenarios, selects assets and focuses incidents (403ms)
+  ✓  10 [chromium] › e2e/m3-integration.e2e.ts:96:3 › M3 integration (temporary harness) › switches language and direction, and keeps the choice after reload (379ms)
+
+  10 passed (2.9s)
+exit=0

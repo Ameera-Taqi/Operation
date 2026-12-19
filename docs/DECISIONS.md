@@ -57,6 +57,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-19 | M1 technical decisions D-M1-01 … D-M1-07 below. | M1 authorization |
 | 2026-12-19 | M1 approved with documented limitations; M2 scope approved (domain and simulation only, golden parity against legacy, no UI/provider/state work). | Owner M2 authorization |
 | 2026-12-19 | M2 technical decisions D-M2-01 … D-M2-04 below. | M2 implementation |
+| 2026-12-19 | M2 approved (`ba9d558`); M3 scope approved: provider architecture, Signals stores, Arabic/English localization with the approved ngx-translate dependencies, minimal integration harness; no dashboard, charts, Three.js or integrations. | Owner M3 authorization |
+| 2026-12-19 | M3 technical decisions D-M3-01 … D-M3-06 below. | M3 implementation |
 
 ## M1 technical decisions
 
@@ -154,10 +156,55 @@ results: `docs/migration/m2/README.md`.
 **D-M2-04 — JSON imports in specs.** `tsconfig.spec.json` sets `resolveJsonModule` so the parity
 spec imports the goldens directly; the application configuration is unchanged.
 
+## M3 technical decisions
+
+M2 approved by the owner on 2026-12-19 (commit `ba9d558`); the deferred full legacy regression,
+real clean `npm ci`, dev-tooling findings and other documented follow-ups remain open.
+
+**D-M3-01 — Provider contract.** `MonitoringProvider` behind the `MONITORING_PROVIDER` token
+(`provideMonitoring(Class)`), with an RxJS `snapshots$` stream of deeply frozen
+`MonitoringSnapshot`s `{ state, reason, revision, simulation }`. The stream replays the current
+snapshot synchronously and emits once per command, including repeated identical commands
+(`revision` makes them observable to Signals); it completes on destroy and later commands are
+ignored. `SimulatedMonitoringProvider` reproduces the legacy `SimulationEngine` on the M2 domain;
+`SIMULATION_OPTIONS` injects clock and randomness. A future API/WebSocket provider implements the
+same interface; `applyScenario` is a no-op and `scenarios` is empty where scenarios do not exist.
+
+**D-M3-02 — Signals stores.** `MonitoringStore` holds monitoring domain state (`toSignal` over the
+provider, unsubscribed with the injector) and exposes M2 selectors as `computed` signals with
+equality functions; it contains no business rules. `UIStore` holds presentation state only (view
+mode, details panel, hover) and the legacy `app.js` interaction rules; the panel reaction to
+provider emissions is the pure function `panelAfterChange`. Language state belongs to
+`LanguageService`.
+
+**D-M3-03 — Translation files generated from the legacy tables.** `npm run i18n:extract` writes
+`public/assets/i18n/{ar,en}.json` and a golden of legacy function outputs. Keys and strings are
+kept verbatim; function-valued entries become templates (legacy parameter names) or the plural
+group `time.minutesAgo.<form>`; every conversion is verified against the legacy function. Files are
+generated output and are not edited by hand; non-legacy keys go to
+`tools/i18n/supplementary-translations.json` (currently only the temporary `harness.notice`).
+
+**D-M3-04 — Language behaviour.** ngx-translate 18 with the HTTP loader (only the active language
+is fetched). Default Arabic (`ar-SA-u-nu-latn`, RTL); English `en-GB`, LTR; `omc.lang` persistence
+with storage failures tolerated; unknown codes → Arabic. Startup: inline pre-paint script in
+`src/index.html` plus an app initializer that loads the language before the first render.
+Switching: the language signal, document `lang`/`dir` and title change together after loading,
+with a synchronous `ApplicationRef.tick()` before `lang`/`dir` change so no frame mixes old text and
+new direction; the last overlapping request wins.
+
+**D-M3-05 — No cross-language fallback.** Legacy `t()` fell back to the other table; the Angular app
+shows the key instead, so the interface can never mix languages. Both files carry every key
+(enforced by the parity tests), so the difference is not observable.
+
+**D-M3-06 — Temporary integration harness.** `src/app/integration-harness/` exercises provider,
+stores and localization in the browser for unit and E2E tests. Unstyled, not a design, outside the
+`core/shared/visualization/features` areas, and to be removed with `harness.notice` when the M4
+dashboard shell exists.
+
 ## Decisions not available
 
 - The original migration plan text and the owner's requested changes to it (superseded for
   planning by the approved roadmap).
 - The original Design 02 / Design 03 image files (to be provided before M3.5).
-- State-management details, i18n library confirmation (the scaffold pins `@ngx-translate`, but no
-  recorded decision selects it — to confirm in M3), and the Design System structure (M3.5).
+- The Design System structure (M3.5). State management and the i18n library were settled in M3
+  (the owner's M3 authorization names the approved ngx-translate dependencies; D-M3-02, D-M3-04).

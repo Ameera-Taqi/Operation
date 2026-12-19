@@ -1,0 +1,13 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-DG7LMQL7.js    | main          | 286.30 kB |                76.58 kB
+styles-TWG7LV7K.css | styles        | 127 bytes |               127 bytes
+
+                    | Initial total | 286.43 kB |                76.70 kB
+
+Application bundle generation complete. [1.454 seconds] - 2026-12-19T20:50:37.408Z
+
+Output location: /tmp/omc-m3-dist-prod
+
+exit=0

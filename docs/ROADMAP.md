@@ -24,8 +24,8 @@ is the functional reference, not the final visual design.
 | **M0 — Safety baseline and backup** | Git baseline, tag, archive, checksum manifest, legacy reorganisation | **Completed and approved** (2026-12-19) |
 | **Workspace relocation** | `~/Desktop/Operation` → `~/Developer/Operation` with verification | **Completed** (`docs/migration/relocation/RELOCATION-REPORT.md`) |
 | **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Completed and approved** (2026-12-19, with documented limitations) |
-| **M2 — Domain and Simulation Migration** | See [M2 acceptance criteria](#m2--domain-and-simulation-migration-acceptance-criteria) | **Complete — awaiting owner approval** |
-| **M3 — Providers, State and Localization** | Replaceable monitoring provider interface; RxJS provider; Angular Signals stores; Arabic RTL and English LTR; single selected language; translation parity | Not started |
+| **M2 — Domain and Simulation Migration** | See [M2 acceptance criteria](#m2--domain-and-simulation-migration-acceptance-criteria) | **Completed and approved** (2026-12-19, `ba9d558`) |
+| **M3 — Providers, State and Localization** | See [M3 acceptance criteria](#m3--providers-state-and-localization-acceptance-criteria) | **Complete — awaiting owner approval** |
 | **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | Not started; owner to provide the original images before this milestone |
 | **M4 — New Dashboard Shell and Widgets** | — | Not started |
 | **M5 — ECharts Integration** | In-house directive over tree-shaken `echarts/core` | Not started |
@@ -75,11 +75,33 @@ implementation. No providers, state, localization, widgets, charts, Three.js or 
 
 Evidence: `docs/migration/m2/`.
 
+### M3 — Providers, State and Localization: acceptance criteria
+
+Scope: replaceable monitoring provider (interface, token, simulated RxJS provider), Signals stores
+(`MonitoringStore`, `UIStore`), Arabic/English localization (ngx-translate, `ar.json`/`en.json`,
+`LanguageService`, `FormatService`), minimal integration validation. No dashboard design, widgets,
+ECharts, Three.js, topology/cybersecurity UI, backend or real integrations.
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | Provider architecture | Met | `core/providers` (D-M3-01); 19 provider tests incl. legacy goldens for all 10 scenarios |
+| 2 | Provider replaceable through DI | Met | Fake live provider test; UI depends only on `MONITORING_PROVIDER` |
+| 3 | Signals stores, separation of domain and presentation state | Met | `core/state` (D-M3-02); 40 store tests |
+| 4 | Localization (files, services, persistence, RTL/LTR, formatting, plurals, no startup flash) | Met | `core/i18n`, `src/index.html` (D-M3-03, D-M3-04); 38 i18n tests; E2E startup/flash, switching and persistence |
+| 5 | Translation key parity | Met | 328/328 legacy keys in both languages; legacy outputs reproduced exactly |
+| 6 | Integration validation | Met | Temporary harness (D-M3-06); 4 unit + 4 E2E tests |
+| 7 | Existing tests and golden parity preserved | Met | 473/473 existing (442 golden comparisons) within 574/574; E2E smoke kept |
+| 8 | Strict TypeScript, dev and prod builds | Met | 0 errors; both builds green |
+| 9 | Legacy, Blender and GLB integrity | Met | M0 manifest 538/540 (expected relocation fixes), GLB 28/28, `.blend` 13/13 |
+| 10 | Documentation and dedicated local commit | Met | This file, `DECISIONS.md`, `ARCHITECTURE.md`, `HANDOVER.md`, `PROJECT-CONTEXT.md`, READMEs; see `HANDOVER.md` → Git |
+
+Deferred: production-bundle E2E, full legacy regression (from M2). Evidence: `docs/migration/m3/`.
+
 ## Known risks
 
 | Risk | Detail | Mitigation |
 |---|---|---|
-| Disk space | ≈ 9.85 GiB free at the end of M2 (10.96 GiB after the approved cleanup; system caches grow over time). | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
+| Disk space | ≈ 8.56 GiB free at the end of M3 (10.96 GiB after the approved cleanup; mostly system cache growth). | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
 | Playwright browsers | No browser in the standard Playwright cache. E2E currently uses an existing compatible Chromium via `PLAYWRIGHT_BROWSERS_PATH` (a temporary cache path) or the installed Google Chrome via `OMC_E2E_CHANNEL=chrome`. | Owner to approve `npx playwright install chromium` into the standard cache when disk allows. |
 | npm peer-resolver workaround | `legacy-peer-deps=true` disables automatic peer installation. | Removal criteria in `docs/DECISIONS.md` D-M1-02. |
 | Dev-tooling vulnerabilities | 16 (15 moderate, 1 high) in Angular CLI/build tooling; production 0. | Accepted with monitoring, D-M1-03. |

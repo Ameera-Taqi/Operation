@@ -1,11 +1,22 @@
+import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+
+import ar from '../../public/assets/i18n/ar.json';
+import en from '../../public/assets/i18n/en.json';
 import { App } from './app';
+import { LANGUAGE_STORAGE_KEY } from './core/i18n';
+import { MemoryLanguageStorage, provideI18nTesting } from './core/i18n/testing';
+import { provideMonitoring } from './core/providers';
 
 describe('App', () => {
   beforeEach(async () => {
+    const storage = new MemoryLanguageStorage();
+    storage.setItem(LANGUAGE_STORAGE_KEY, 'en');
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideI18nTesting({ ar, en }, storage), provideMonitoring()],
     }).compileComponents();
+    await TestBed.inject(ApplicationInitStatus).donePromise;
   });
 
   it('should create the app', () => {

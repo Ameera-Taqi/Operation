@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Angular foundation smoke', () => {
   test('boots the zoneless app and renders the neutral placeholder', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('omc.lang', 'en'));
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {

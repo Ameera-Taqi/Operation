@@ -1,0 +1,15 @@
+## before
+abb7175bc33508da2a2c1c7f7b7f4f14965f051755ce336a5ffa308ea6dd3d2d  public/assets/i18n/ar.json
+f28f07ff9371b98967b65fad6b267771cdf474e564ea4dd884b9a803b726fa53  public/assets/i18n/en.json
+0cbb1e8ca67ad548a4aa1a7ba61d871fb7b8e40c56912a362c8253fbe678bfda  src/app/core/i18n/parity/legacy-i18n-golden.json
+
+> operations-monitoring-center@0.4.0 i18n:extract
+> node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/i18n/extract-legacy-translations.mjs
+
+Translations written to public/assets/i18n (ar: 328 legacy keys → 333 JSON keys; en: 328 legacy keys → 331 JSON keys).
+Golden written to src/app/core/i18n/parity/legacy-i18n-golden.json.
+## after
+abb7175bc33508da2a2c1c7f7b7f4f14965f051755ce336a5ffa308ea6dd3d2d  public/assets/i18n/ar.json
+f28f07ff9371b98967b65fad6b267771cdf474e564ea4dd884b9a803b726fa53  public/assets/i18n/en.json
+0cbb1e8ca67ad548a4aa1a7ba61d871fb7b8e40c56912a362c8253fbe678bfda  src/app/core/i18n/parity/legacy-i18n-golden.json
+RE-EXTRACTION IDENTICAL

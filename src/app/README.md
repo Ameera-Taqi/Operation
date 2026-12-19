@@ -1,8 +1,8 @@
 # `src/app` — application source
 
-Established in M1 as an empty, documented structure. No domain logic, providers, state, charts,
-Three.js code or dashboard features exist yet; each area is filled by the milestone named in its
-README (see `docs/ROADMAP.md`).
+Established in M1 as a documented structure. `core/` holds the domain (M2) and the providers,
+state and localization (M3); no charts, Three.js code or dashboard features exist yet. Each area
+is filled by the milestone named in its README (see `docs/ROADMAP.md`).
 
 | Area             | Responsibility                                                                     | Filled in |
 | ---------------- | ---------------------------------------------------------------------------------- | --------- |
@@ -27,3 +27,5 @@ Additional rules:
   against `legacy/scripts/` in plain Vitest.
 - All components are standalone; the application is zoneless (no `zone.js`).
 - Simulated data must remain identifiable as simulated (`isSimulated`), as in the legacy app.
+- `integration-harness/` (M3) is a temporary, unstyled integration check of providers, stores and
+  localization. It is not a feature or a design and is removed when the M4 dashboard shell exists.

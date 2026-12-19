@@ -1,0 +1,5959 @@
+{
+ "description": "Legacy translation tables and function outputs, reference for the M3 i18n parity tests.",
+ "generator": "tools/i18n/extract-legacy-translations.mjs",
+ "legacySource": {
+  "legacy/scripts/translations.js": "fdbf9241235b879f399caded2cd18bb57d4eec61fd39cab56e144ec04499f7b3"
+ },
+ "languages": [
+  "ar",
+  "en"
+ ],
+ "supplementaryKeys": [
+  "harness.notice"
+ ],
+ "keyMap": {
+  "app.title": {
+   "kind": "string"
+  },
+  "nav.dashboard": {
+   "kind": "string"
+  },
+  "nav.infrastructure": {
+   "kind": "string"
+  },
+  "nav.cybersecurity": {
+   "kind": "string"
+  },
+  "nav.network": {
+   "kind": "string"
+  },
+  "nav.alerts": {
+   "kind": "string"
+  },
+  "nav.reports": {
+   "kind": "string"
+  },
+  "a11y.primaryNav": {
+   "kind": "string"
+  },
+  "a11y.language": {
+   "kind": "string"
+  },
+  "a11y.userProfile": {
+   "kind": "string"
+  },
+  "a11y.vizMode": {
+   "kind": "string"
+  },
+  "a11y.help": {
+   "kind": "string"
+  },
+  "a11y.attackChart": {
+   "kind": "string"
+  },
+  "health.overall": {
+   "kind": "string"
+  },
+  "health.healthy": {
+   "kind": "string"
+  },
+  "health.warning": {
+   "kind": "string"
+  },
+  "health.critical": {
+   "kind": "string"
+  },
+  "health.unavailable": {
+   "kind": "string"
+  },
+  "health.help": {
+   "kind": "string"
+  },
+  "stats.title": {
+   "kind": "string"
+  },
+  "stats.total": {
+   "kind": "string"
+  },
+  "stats.network": {
+   "kind": "string"
+  },
+  "stats.security": {
+   "kind": "string"
+  },
+  "stats.help": {
+   "kind": "string"
+  },
+  "dist.title": {
+   "kind": "string"
+  },
+  "dist.center": {
+   "kind": "string"
+  },
+  "dist.help": {
+   "kind": "string"
+  },
+  "alerts.title": {
+   "kind": "string"
+  },
+  "alerts.help": {
+   "kind": "string"
+  },
+  "alerts.confirmed": {
+   "kind": "string"
+  },
+  "alerts.suspected": {
+   "kind": "string"
+  },
+  "category.security": {
+   "kind": "string"
+  },
+  "category.network": {
+   "kind": "string"
+  },
+  "category.server": {
+   "kind": "string"
+  },
+  "category.service": {
+   "kind": "string"
+  },
+  "category.application": {
+   "kind": "string"
+  },
+  "category.database": {
+   "kind": "string"
+  },
+  "category.recovery": {
+   "kind": "string"
+  },
+  "time.minutesAgo": {
+   "kind": "plural",
+   "params": [
+    "n"
+   ],
+   "forms": {
+    "ar": [
+     "zero",
+     "one",
+     "two",
+     "few",
+     "many"
+    ],
+    "en": [
+     "zero",
+     "one",
+     "other"
+    ]
+   }
+  },
+  "actions.title": {
+   "kind": "string"
+  },
+  "actions.help": {
+   "kind": "string"
+  },
+  "traffic.title": {
+   "kind": "string"
+  },
+  "traffic.inbound": {
+   "kind": "string"
+  },
+  "traffic.outbound": {
+   "kind": "string"
+  },
+  "traffic.help": {
+   "kind": "string"
+  },
+  "attacks.title": {
+   "kind": "string"
+  },
+  "attacks.subtitle": {
+   "kind": "string"
+  },
+  "attacks.help": {
+   "kind": "string"
+  },
+  "availability.title": {
+   "kind": "string"
+  },
+  "availability.help": {
+   "kind": "string"
+  },
+  "kpi.title": {
+   "kind": "string"
+  },
+  "kpi.availability": {
+   "kind": "string"
+  },
+  "kpi.tip.availability": {
+   "kind": "template",
+   "params": [
+    "g",
+    "w"
+   ]
+  },
+  "kpi.tip.responseMs": {
+   "kind": "template",
+   "params": [
+    "g",
+    "w"
+   ]
+  },
+  "kpi.tip.utilization": {
+   "kind": "template",
+   "params": [
+    "g",
+    "w"
+   ]
+  },
+  "kpi.state.healthy": {
+   "kind": "string"
+  },
+  "kpi.state.warning": {
+   "kind": "string"
+  },
+  "kpi.state.critical": {
+   "kind": "string"
+  },
+  "kpi.state.unavailable": {
+   "kind": "string"
+  },
+  "nav.soon": {
+   "kind": "string"
+  },
+  "kpi.response": {
+   "kind": "string"
+  },
+  "kpi.utilization": {
+   "kind": "string"
+  },
+  "kpi.help": {
+   "kind": "string"
+  },
+  "unit.ms": {
+   "kind": "string"
+  },
+  "viz.infra": {
+   "kind": "string"
+  },
+  "viz.topology": {
+   "kind": "string"
+  },
+  "viz.legend.healthy": {
+   "kind": "string"
+  },
+  "viz.legend.warning": {
+   "kind": "string"
+  },
+  "viz.legend.critical": {
+   "kind": "string"
+  },
+  "viz.legend.unavailable": {
+   "kind": "string"
+  },
+  "viz.legend.traffic": {
+   "kind": "string"
+  },
+  "viz.assetNav": {
+   "kind": "string"
+  },
+  "viz.railSummary": {
+   "kind": "template",
+   "params": [
+    "h",
+    "n"
+   ]
+  },
+  "viz.help": {
+   "kind": "string"
+  },
+  "viz.scenario": {
+   "kind": "string"
+  },
+  "scenario.normal": {
+   "kind": "string"
+  },
+  "scenario.dbOutage": {
+   "kind": "string"
+  },
+  "scenario.serverFailure": {
+   "kind": "string"
+  },
+  "scenario.networkDisconnect": {
+   "kind": "string"
+  },
+  "scenario.appOutage": {
+   "kind": "string"
+  },
+  "scenario.cyberThreat": {
+   "kind": "string"
+  },
+  "scenario.threatBlocked": {
+   "kind": "string"
+  },
+  "scenario.recovery": {
+   "kind": "string"
+  },
+  "alert.blockedAttack": {
+   "kind": "string"
+  },
+  "alert.blockedAttackDesc": {
+   "kind": "string"
+  },
+  "alert.latencySpike": {
+   "kind": "string"
+  },
+  "alert.latencySpikeDesc": {
+   "kind": "string"
+  },
+  "alert.lowServerPerf": {
+   "kind": "string"
+  },
+  "alert.lowServerPerfDesc": {
+   "kind": "string"
+  },
+  "alert.tempOutage": {
+   "kind": "string"
+  },
+  "alert.tempOutageDesc": {
+   "kind": "string"
+  },
+  "alert.dbDown": {
+   "kind": "string"
+  },
+  "alert.dbDownDesc": {
+   "kind": "string"
+  },
+  "alert.serverFail": {
+   "kind": "string"
+  },
+  "alert.serverFailDesc": {
+   "kind": "string"
+  },
+  "alert.netDown": {
+   "kind": "string"
+  },
+  "alert.netDownDesc": {
+   "kind": "string"
+  },
+  "alert.appDown": {
+   "kind": "string"
+  },
+  "alert.appDownDesc": {
+   "kind": "string"
+  },
+  "alert.cyberThreat": {
+   "kind": "string"
+  },
+  "alert.cyberThreatDesc": {
+   "kind": "string"
+  },
+  "alert.threatBlocked": {
+   "kind": "string"
+  },
+  "alert.threatBlockedDesc": {
+   "kind": "string"
+  },
+  "alert.recovered": {
+   "kind": "string"
+  },
+  "alert.recoveredDesc": {
+   "kind": "string"
+  },
+  "action.portBlocked": {
+   "kind": "string"
+  },
+  "action.ruleApplied": {
+   "kind": "string"
+  },
+  "action.serviceRestored": {
+   "kind": "string"
+  },
+  "action.dbFailover": {
+   "kind": "string"
+  },
+  "action.serverIsolated": {
+   "kind": "string"
+  },
+  "action.linkReroute": {
+   "kind": "string"
+  },
+  "action.appRestart": {
+   "kind": "string"
+  },
+  "action.idsAlert": {
+   "kind": "string"
+  },
+  "action.fwBlock": {
+   "kind": "string"
+  },
+  "action.healthCheck": {
+   "kind": "string"
+  },
+  "service.erp": {
+   "kind": "string"
+  },
+  "service.docs": {
+   "kind": "string"
+  },
+  "service.email": {
+   "kind": "string"
+  },
+  "service.portal": {
+   "kind": "string"
+  },
+  "asset.datacenter": {
+   "kind": "string"
+  },
+  "asset.rack1": {
+   "kind": "string"
+  },
+  "asset.rack2": {
+   "kind": "string"
+  },
+  "asset.rack3": {
+   "kind": "string"
+  },
+  "asset.internet": {
+   "kind": "string"
+  },
+  "asset.firewall": {
+   "kind": "string"
+  },
+  "asset.ids": {
+   "kind": "string"
+  },
+  "asset.vpn": {
+   "kind": "string"
+  },
+  "asset.coreSystems": {
+   "kind": "string"
+  },
+  "asset.databases": {
+   "kind": "string"
+  },
+  "asset.applications": {
+   "kind": "string"
+  },
+  "asset.userServices": {
+   "kind": "string"
+  },
+  "asset.corporateNetwork": {
+   "kind": "string"
+  },
+  "asset.branches": {
+   "kind": "string"
+  },
+  "details.title": {
+   "kind": "string"
+  },
+  "details.status": {
+   "kind": "string"
+  },
+  "details.type": {
+   "kind": "string"
+  },
+  "details.id": {
+   "kind": "string"
+  },
+  "details.dependents": {
+   "kind": "string"
+  },
+  "details.rootCause": {
+   "kind": "string"
+  },
+  "details.confirmed": {
+   "kind": "string"
+  },
+  "details.suspected": {
+   "kind": "string"
+  },
+  "details.adminLink": {
+   "kind": "string"
+  },
+  "details.readonly": {
+   "kind": "string"
+  },
+  "details.none": {
+   "kind": "string"
+  },
+  "details.incident": {
+   "kind": "string"
+  },
+  "details.close": {
+   "kind": "string"
+  },
+  "list.separator": {
+   "kind": "string"
+  },
+  "type.datacenter": {
+   "kind": "string"
+  },
+  "type.server": {
+   "kind": "string"
+  },
+  "type.cloud": {
+   "kind": "string"
+  },
+  "type.firewall": {
+   "kind": "string"
+  },
+  "type.security": {
+   "kind": "string"
+  },
+  "type.vpn": {
+   "kind": "string"
+  },
+  "type.system": {
+   "kind": "string"
+  },
+  "type.database": {
+   "kind": "string"
+  },
+  "type.application": {
+   "kind": "string"
+  },
+  "type.service": {
+   "kind": "string"
+  },
+  "type.network": {
+   "kind": "string"
+  },
+  "type.branch": {
+   "kind": "string"
+  },
+  "type.node": {
+   "kind": "string"
+  },
+  "scenario.highLatency": {
+   "kind": "string"
+  },
+  "scenario.serviceDegradation": {
+   "kind": "string"
+  },
+  "sim.badge": {
+   "kind": "string"
+  },
+  "sim.badgeHelp": {
+   "kind": "string"
+  },
+  "group.edge": {
+   "kind": "string"
+  },
+  "group.security": {
+   "kind": "string"
+  },
+  "group.datacenter": {
+   "kind": "string"
+  },
+  "group.apps": {
+   "kind": "string"
+  },
+  "group.campus": {
+   "kind": "string"
+  },
+  "group.wan": {
+   "kind": "string"
+  },
+  "alert.highLatency": {
+   "kind": "string"
+  },
+  "alert.highLatencyDesc": {
+   "kind": "string"
+  },
+  "alert.svcDegraded": {
+   "kind": "string"
+  },
+  "alert.svcDegradedDesc": {
+   "kind": "string"
+  },
+  "action.qosReview": {
+   "kind": "string"
+  },
+  "action.capacityReview": {
+   "kind": "string"
+  },
+  "severity.critical": {
+   "kind": "string"
+  },
+  "severity.warning": {
+   "kind": "string"
+  },
+  "severity.healthy": {
+   "kind": "string"
+  },
+  "alertStatus.active": {
+   "kind": "string"
+  },
+  "alertStatus.investigating": {
+   "kind": "string"
+  },
+  "alertStatus.monitoring": {
+   "kind": "string"
+  },
+  "alertStatus.contained": {
+   "kind": "string"
+  },
+  "alertStatus.resolved": {
+   "kind": "string"
+  },
+  "confidence.confirmed": {
+   "kind": "string"
+  },
+  "confidence.high": {
+   "kind": "string"
+  },
+  "confidence.medium": {
+   "kind": "string"
+  },
+  "confidence.low": {
+   "kind": "string"
+  },
+  "source.firewall": {
+   "kind": "string"
+  },
+  "source.nms": {
+   "kind": "string"
+  },
+  "source.servers": {
+   "kind": "string"
+  },
+  "source.apm": {
+   "kind": "string"
+  },
+  "source.dbmon": {
+   "kind": "string"
+  },
+  "source.ids": {
+   "kind": "string"
+  },
+  "source.synthetic": {
+   "kind": "string"
+  },
+  "impact.none": {
+   "kind": "string"
+  },
+  "impact.latency": {
+   "kind": "string"
+  },
+  "impact.perf": {
+   "kind": "string"
+  },
+  "impact.restored": {
+   "kind": "string"
+  },
+  "impact.db": {
+   "kind": "string"
+  },
+  "impact.server": {
+   "kind": "string"
+  },
+  "impact.net": {
+   "kind": "string"
+  },
+  "impact.app": {
+   "kind": "string"
+  },
+  "impact.security": {
+   "kind": "string"
+  },
+  "impact.slow": {
+   "kind": "string"
+  },
+  "evidence.blockedSessions": {
+   "kind": "string"
+  },
+  "evidence.sourceIps": {
+   "kind": "string"
+  },
+  "evidence.rule": {
+   "kind": "string"
+  },
+  "evidence.latency": {
+   "kind": "string"
+  },
+  "evidence.baseline": {
+   "kind": "string"
+  },
+  "evidence.packetLoss": {
+   "kind": "string"
+  },
+  "evidence.cpu": {
+   "kind": "string"
+  },
+  "evidence.duration": {
+   "kind": "string"
+  },
+  "evidence.downtime": {
+   "kind": "string"
+  },
+  "evidence.failedChecks": {
+   "kind": "string"
+  },
+  "evidence.connFailures": {
+   "kind": "string"
+  },
+  "evidence.lastHeartbeat": {
+   "kind": "string"
+  },
+  "evidence.replication": {
+   "kind": "string"
+  },
+  "evidence.powerState": {
+   "kind": "string"
+  },
+  "evidence.hostsDown": {
+   "kind": "string"
+  },
+  "evidence.linkState": {
+   "kind": "string"
+  },
+  "evidence.unreachable": {
+   "kind": "string"
+  },
+  "evidence.http5xx": {
+   "kind": "string"
+  },
+  "evidence.signature": {
+   "kind": "string"
+  },
+  "evidence.sessions": {
+   "kind": "string"
+  },
+  "evidence.responseP95": {
+   "kind": "string"
+  },
+  "evidence.errorRate": {
+   "kind": "string"
+  },
+  "value.stopped": {
+   "kind": "string"
+  },
+  "value.off": {
+   "kind": "string"
+  },
+  "value.down": {
+   "kind": "string"
+  },
+  "step.reviewFwLog": {
+   "kind": "string"
+  },
+  "step.checkRepeat": {
+   "kind": "string"
+  },
+  "step.confirmNoBypass": {
+   "kind": "string"
+  },
+  "step.checkUplinks": {
+   "kind": "string"
+  },
+  "step.compareBaseline": {
+   "kind": "string"
+  },
+  "step.checkChanges": {
+   "kind": "string"
+  },
+  "step.topProcesses": {
+   "kind": "string"
+  },
+  "step.checkWorkload": {
+   "kind": "string"
+  },
+  "step.checkCapacity": {
+   "kind": "string"
+  },
+  "step.verifyStable": {
+   "kind": "string"
+  },
+  "step.reviewRootCause": {
+   "kind": "string"
+  },
+  "step.checkDbCluster": {
+   "kind": "string"
+  },
+  "step.checkStorage": {
+   "kind": "string"
+  },
+  "step.checkDbNetwork": {
+   "kind": "string"
+  },
+  "step.notifyOwners": {
+   "kind": "string"
+  },
+  "step.checkPower": {
+   "kind": "string"
+  },
+  "step.checkHw": {
+   "kind": "string"
+  },
+  "step.checkFailover": {
+   "kind": "string"
+  },
+  "step.checkCarrier": {
+   "kind": "string"
+  },
+  "step.checkWanQos": {
+   "kind": "string"
+  },
+  "step.checkAppLogs": {
+   "kind": "string"
+  },
+  "step.checkDeploy": {
+   "kind": "string"
+  },
+  "step.checkDeps": {
+   "kind": "string"
+  },
+  "step.reviewIdsEvent": {
+   "kind": "string"
+  },
+  "step.correlateSiem": {
+   "kind": "string"
+  },
+  "step.checkTargets": {
+   "kind": "string"
+  },
+  "step.escalateSoc": {
+   "kind": "string"
+  },
+  "incident.title": {
+   "kind": "string"
+  },
+  "incident.severity": {
+   "kind": "string"
+  },
+  "incident.status": {
+   "kind": "string"
+  },
+  "incident.confidence": {
+   "kind": "string"
+  },
+  "incident.source": {
+   "kind": "string"
+  },
+  "incident.assets": {
+   "kind": "string"
+  },
+  "incident.detected": {
+   "kind": "string"
+  },
+  "incident.description": {
+   "kind": "string"
+  },
+  "incident.impact": {
+   "kind": "string"
+  },
+  "incident.evidence": {
+   "kind": "string"
+  },
+  "incident.steps": {
+   "kind": "string"
+  },
+  "incident.external": {
+   "kind": "string"
+  },
+  "incident.notConfigured": {
+   "kind": "string"
+  },
+  "incident.open": {
+   "kind": "string"
+  },
+  "incident.path": {
+   "kind": "string"
+  },
+  "incident.pathObserved": {
+   "kind": "string"
+  },
+  "incident.pathFailed": {
+   "kind": "string"
+  },
+  "incident.pathDegraded": {
+   "kind": "string"
+  },
+  "incident.noPath": {
+   "kind": "string"
+  },
+  "incident.focus": {
+   "kind": "string"
+  },
+  "incident.exit": {
+   "kind": "string"
+  },
+  "incident.healthNote": {
+   "kind": "string"
+  },
+  "incident.show": {
+   "kind": "string"
+  },
+  "details.category": {
+   "kind": "string"
+  },
+  "details.health": {
+   "kind": "string"
+  },
+  "details.area": {
+   "kind": "string"
+  },
+  "details.connected": {
+   "kind": "string"
+  },
+  "details.related": {
+   "kind": "string"
+  },
+  "details.lastCheck": {
+   "kind": "string"
+  },
+  "details.freshness": {
+   "kind": "string"
+  },
+  "details.members": {
+   "kind": "string"
+  },
+  "details.metrics": {
+   "kind": "string"
+  },
+  "details.more": {
+   "kind": "template",
+   "params": [
+    "n"
+   ]
+  },
+  "details.membersOf": {
+   "kind": "template",
+   "params": [
+    "a",
+    "b"
+   ]
+  },
+  "freshness.live": {
+   "kind": "string"
+  },
+  "freshness.stale": {
+   "kind": "string"
+  },
+  "freshness.unavailable": {
+   "kind": "string"
+  },
+  "data.missing": {
+   "kind": "string"
+  },
+  "data.unavailable": {
+   "kind": "string"
+  },
+  "data.simulated": {
+   "kind": "string"
+  },
+  "metric.availability": {
+   "kind": "string"
+  },
+  "metric.responseMs": {
+   "kind": "string"
+  },
+  "metric.cpu": {
+   "kind": "string"
+  },
+  "metric.mem": {
+   "kind": "string"
+  },
+  "metric.trafficMbps": {
+   "kind": "string"
+  },
+  "time.secondsAgo": {
+   "kind": "seconds",
+   "params": [
+    "n"
+   ],
+   "limit": 60,
+   "above": "time.minutesAgo"
+  },
+  "unit.mbps": {
+   "kind": "string"
+  },
+  "unit.minutes": {
+   "kind": "template",
+   "params": [
+    "n"
+   ]
+  },
+  "unit.seconds": {
+   "kind": "template",
+   "params": [
+    "n"
+   ]
+  },
+  "device.edgeRouter": {
+   "kind": "string"
+  },
+  "device.coreSwitch": {
+   "kind": "string"
+  },
+  "device.torSwitch": {
+   "kind": "string"
+  },
+  "device.distSwitch": {
+   "kind": "string"
+  },
+  "device.accessSwitch": {
+   "kind": "string"
+  },
+  "device.accessPoint": {
+   "kind": "string"
+  },
+  "device.branchRouter": {
+   "kind": "string"
+  },
+  "device.branchSwitch": {
+   "kind": "string"
+  },
+  "device.firewallNode": {
+   "kind": "string"
+  },
+  "device.idsSensor": {
+   "kind": "string"
+  },
+  "device.vpnGateway": {
+   "kind": "string"
+  },
+  "device.branchFirewall": {
+   "kind": "string"
+  },
+  "device.rack": {
+   "kind": "string"
+  },
+  "device.dbServer": {
+   "kind": "string"
+  },
+  "device.appServer": {
+   "kind": "string"
+  },
+  "device.systemServer": {
+   "kind": "string"
+  },
+  "device.serviceNode": {
+   "kind": "string"
+  },
+  "viz.reset": {
+   "kind": "string"
+  },
+  "viz.legend.path": {
+   "kind": "string"
+  },
+  "traffic.axis": {
+   "kind": "string"
+  },
+  "attacks.compare": {
+   "kind": "string"
+  },
+  "dist.total": {
+   "kind": "string"
+  }
+ },
+ "strings": {
+  "ar": {
+   "app.title": "مركز مراقبة العمليات",
+   "nav.dashboard": "لوحة التحكم",
+   "nav.infrastructure": "البنية التحتية",
+   "nav.cybersecurity": "الأمن السيبراني",
+   "nav.network": "الشبكة",
+   "nav.alerts": "التنبيهات",
+   "nav.reports": "التقارير",
+   "a11y.primaryNav": "التنقل الرئيسي",
+   "a11y.language": "اللغة",
+   "a11y.userProfile": "الملف الشخصي",
+   "a11y.vizMode": "وضع العرض",
+   "a11y.help": "مساعدة",
+   "a11y.attackChart": "مخطط محاولات الهجوم",
+   "health.overall": "الصحة العامة",
+   "health.healthy": "سليم",
+   "health.warning": "تحذير",
+   "health.critical": "حرج",
+   "health.unavailable": "غير متاح",
+   "health.help": "ملخص الحالة التشغيلية للمؤسسة بناءً على الأنظمة والأجهزة والخدمات المراقبة.",
+   "stats.title": "إحصائيات الأنظمة",
+   "stats.total": "إجمالي الأنظمة",
+   "stats.network": "أجهزة الشبكة",
+   "stats.security": "أجهزة الأمن",
+   "stats.help": "عدد الأصول المسجّلة في طبقة المراقبة المركزية (بيانات محاكاة).",
+   "dist.title": "توزيع الحالة",
+   "dist.center": "سليم",
+   "dist.help": "توزيع الأنظمة المراقَبة حسب الحالة؛ النسب محسوبة من الأعداد ومجموعها يساوي إجمالي الأنظمة.",
+   "alerts.title": "التنبيهات النشطة",
+   "alerts.help": "حوادث وتحذيرات مؤكدة أو مشتبه بها. المنصة للقراءة فقط — استخدم أدوات الإدارة المتخصصة للمعالجة.",
+   "alerts.confirmed": "مؤكد",
+   "alerts.suspected": "مشتبه",
+   "category.security": "أمن",
+   "category.network": "شبكة",
+   "category.server": "خوادم",
+   "category.service": "خدمات",
+   "category.application": "تطبيقات",
+   "category.database": "قواعد بيانات",
+   "category.recovery": "استعادة",
+   "actions.title": "الإجراءات الأخيرة",
+   "actions.help": "سجل إجراءات تشغيلية مسجّلة من أدوات الإدارة المتخصصة (محاكاة).",
+   "traffic.title": "حركة الشبكة",
+   "traffic.inbound": "وارد",
+   "traffic.outbound": "صادر",
+   "traffic.help": "حركة البيانات الواردة والصادرة على المحيط بالميغابت في الثانية خلال آخر 45 دقيقة (محاكاة).",
+   "attacks.title": "محاولات الهجوم",
+   "attacks.subtitle": "آخر 24 ساعة",
+   "attacks.help": "محاولات الهجوم المكتشفة خلال آخر 24 ساعة، ونسبة التغير مقارنة بالـ 24 ساعة التي سبقتها.",
+   "availability.title": "توفر الخدمات الحرجة",
+   "availability.help": "نسبة التوفر للخدمات الحرجة خلال نافذة المراقبة الحالية.",
+   "kpi.title": "مؤشرات الأداء الرئيسية",
+   "kpi.availability": "توفر الخدمات الحرجة",
+   "kpi.state.healthy": "ضمن الحد",
+   "kpi.state.warning": "منخفض الأداء",
+   "kpi.state.critical": "تجاوز الحد",
+   "kpi.state.unavailable": "لا توجد بيانات",
+   "nav.soon": "متاحة في مرحلة لاحقة",
+   "kpi.response": "متوسط الاستجابة",
+   "kpi.utilization": "استخدام الموارد",
+   "kpi.help": "توفر الخدمات الحرجة = متوسط توفر الخدمات الأربع. متوسط الاستجابة من مراقبة أداء التطبيقات. استخدام الموارد = متوسط استخدام المعالج للخوادم المُبلِّغة. الألوان وفق حدود عرض توضيحية قابلة للتهيئة.",
+   "unit.ms": "ms",
+   "viz.infra": "عرض البنية التحتية",
+   "viz.topology": "طوبولوجيا الشبكة الحية",
+   "viz.legend.healthy": "سليم",
+   "viz.legend.warning": "تحذير",
+   "viz.legend.critical": "حرج",
+   "viz.legend.unavailable": "غير متاح",
+   "viz.legend.traffic": "حركة بيانات",
+   "viz.assetNav": "مناطق البنية التحتية",
+   "viz.help": "اسحب للتدوير أو التحريك، مرّر للتكبير، انقر لتحديد أصل أو عقدة. اختر تنبيهًا لعرض الحادث. التبديل بين الوضعين يحافظ على التحديد والحادث. الأيقونات: Uicons من Flaticon.",
+   "viz.scenario": "سيناريو",
+   "scenario.normal": "تشغيل عادي",
+   "scenario.dbOutage": "تعطل قاعدة البيانات",
+   "scenario.serverFailure": "فشل خادم",
+   "scenario.networkDisconnect": "انقطاع الشبكة",
+   "scenario.appOutage": "تعطل تطبيق",
+   "scenario.cyberThreat": "تهديد سيبراني مكتشف",
+   "scenario.threatBlocked": "تهديد محظور بالجدار الناري",
+   "scenario.recovery": "استعادة خدمة",
+   "alert.blockedAttack": "هجوم محظور",
+   "alert.blockedAttackDesc": "تم حظر محاولة اقتحام عند الجدار الناري",
+   "alert.latencySpike": "ارتفاع زمن الاستجابة",
+   "alert.latencySpikeDesc": "زيادة ملحوظة في زمن استجابة الشبكة المؤسسية",
+   "alert.lowServerPerf": "أداء خادم منخفض",
+   "alert.lowServerPerfDesc": "استخدام مرتفع لوحدة المعالجة على رف الخوادم 2",
+   "alert.tempOutage": "انقطاع مؤقت",
+   "alert.tempOutageDesc": "انقطاع مؤقت في خدمات المستخدمين",
+   "alert.dbDown": "قاعدة البيانات غير متاحة",
+   "alert.dbDownDesc": "فشل الاتصال بمجموعة قواعد البيانات — تطبيقات معتمدة متأثرة",
+   "alert.serverFail": "فشل خادم",
+   "alert.serverFailDesc": "رف الخوادم 2 خارج الخدمة — إعادة التشغيل مطلوبة عبر أداة الإدارة",
+   "alert.netDown": "انقطاع رابط الشبكة",
+   "alert.netDownDesc": "انقطاع الاتصال بين الشبكة المؤسسية ومركز البيانات",
+   "alert.appDown": "تعطل التطبيق",
+   "alert.appDownDesc": "طبقة التطبيقات غير مستجيبة — خدمات المستخدمين متأثرة",
+   "alert.cyberThreat": "تهديد سيبراني مكتشف",
+   "alert.cyberThreatDesc": "كشف IDS/IPS عن نشاط مشبوه وارد من الإنترنت",
+   "alert.threatBlocked": "تهديد محظور",
+   "alert.threatBlockedDesc": "الجدار الناري حظر التهديد بنجاح — لا تأثير تشغيلي",
+   "alert.recovered": "استعادة الخدمة",
+   "alert.recoveredDesc": "تمت استعادة الخدمة المتأثرة وعادت المؤشرات إلى الطبيعي",
+   "action.portBlocked": "تم حظر المنفذ 12",
+   "action.ruleApplied": "تطبيق قاعدة أمنية جديدة",
+   "action.serviceRestored": "استعادة خدمة المستخدمين",
+   "action.dbFailover": "تفعيل تجاوز فشل قاعدة البيانات",
+   "action.serverIsolated": "عزل رف الخوادم المتأثر",
+   "action.linkReroute": "إعادة توجيه حركة الشبكة",
+   "action.appRestart": "طلب إعادة تشغيل التطبيق (أداة خارجية)",
+   "action.idsAlert": "تسجيل تنبيه IDS/IPS",
+   "action.fwBlock": "قاعدة حظر جديدة على الجدار الناري",
+   "action.healthCheck": "فحص صحة بعد الاستعادة",
+   "service.erp": "نظام ERP",
+   "service.docs": "نظام الوثائق",
+   "service.email": "البريد الإلكتروني",
+   "service.portal": "بوابة الموظفين",
+   "asset.datacenter": "مركز البيانات",
+   "asset.rack1": "رف خوادم 1",
+   "asset.rack2": "رف خوادم 2",
+   "asset.rack3": "رف خوادم 3",
+   "asset.internet": "الإنترنت",
+   "asset.firewall": "الجدار الناري",
+   "asset.ids": "IDS/IPS",
+   "asset.vpn": "VPN",
+   "asset.coreSystems": "الأنظمة الأساسية",
+   "asset.databases": "قواعد البيانات",
+   "asset.applications": "التطبيقات",
+   "asset.userServices": "خدمات المستخدمين",
+   "asset.corporateNetwork": "الشبكة المؤسسية",
+   "asset.branches": "الفروع",
+   "details.title": "تفاصيل الأصل",
+   "details.status": "الحالة",
+   "details.type": "النوع",
+   "details.id": "المعرّف",
+   "details.dependents": "الأصول المعتمدة",
+   "details.rootCause": "سبب محتمل",
+   "details.confirmed": "حادث مؤكد",
+   "details.suspected": "سبب مشتبه",
+   "details.adminLink": "فتح أداة الإدارة ←",
+   "details.readonly": "هذه المنصة للقراءة فقط ولا تنفّذ إجراءات تصحيحية.",
+   "details.none": "—",
+   "details.incident": "سياق الحادث",
+   "details.close": "إغلاق",
+   "list.separator": "، ",
+   "type.datacenter": "مركز بيانات",
+   "type.server": "خادم",
+   "type.cloud": "سحابة / إنترنت",
+   "type.firewall": "جدار ناري",
+   "type.security": "أمن",
+   "type.vpn": "VPN",
+   "type.system": "نظام",
+   "type.database": "قاعدة بيانات",
+   "type.application": "تطبيق",
+   "type.service": "خدمة",
+   "type.network": "شبكة",
+   "type.branch": "فرع",
+   "type.node": "عقدة شبكة",
+   "scenario.highLatency": "ارتفاع زمن استجابة الشبكة",
+   "scenario.serviceDegradation": "تراجع أداء الخدمة",
+   "sim.badge": "وضع المحاكاة · بيانات تجريبية",
+   "sim.badgeHelp": "جميع البيانات المعروضة محاكاة لأغراض العرض وليست بيانات تشغيل حية.",
+   "group.edge": "الحافة",
+   "group.security": "الأمن",
+   "group.datacenter": "مركز البيانات",
+   "group.apps": "التطبيقات والخدمات",
+   "group.campus": "الشبكة المؤسسية",
+   "group.wan": "الفروع",
+   "alert.highLatency": "زمن استجابة مرتفع",
+   "alert.highLatencyDesc": "زمن استجابة مرتفع على روابط الشبكة المؤسسية والفروع",
+   "alert.svcDegraded": "تراجع أداء الخدمة",
+   "alert.svcDegradedDesc": "بطء في استجابة بوابة الموظفين وارتفاع معدل الأخطاء",
+   "action.qosReview": "طلب مراجعة جودة الخدمة للروابط (أداة خارجية)",
+   "action.capacityReview": "طلب مراجعة السعة (أداة خارجية)",
+   "severity.critical": "حرج",
+   "severity.warning": "تحذير",
+   "severity.healthy": "معلومات",
+   "alertStatus.active": "نشط",
+   "alertStatus.investigating": "قيد التحقيق",
+   "alertStatus.monitoring": "تحت المراقبة",
+   "alertStatus.contained": "تم احتواؤه",
+   "alertStatus.resolved": "تم حلّه",
+   "confidence.confirmed": "مؤكد",
+   "confidence.high": "ثقة عالية",
+   "confidence.medium": "مشتبه · ثقة متوسطة",
+   "confidence.low": "مشتبه · ثقة منخفضة",
+   "source.firewall": "سجلات الجدار الناري",
+   "source.nms": "نظام مراقبة الشبكة",
+   "source.servers": "مراقبة الخوادم",
+   "source.apm": "مراقبة أداء التطبيقات",
+   "source.dbmon": "مراقبة قواعد البيانات",
+   "source.ids": "مستشعرات IDS/IPS",
+   "source.synthetic": "الفحوصات الاصطناعية",
+   "impact.none": "لا تأثير تشغيلي — تم حظر الحركة قبل الوصول إلى الأنظمة الداخلية.",
+   "impact.latency": "بطء محتمل في الوصول إلى التطبيقات للمستخدمين في الشبكة المؤسسية والفروع.",
+   "impact.perf": "قد يتباطأ أداء التطبيقات المستضافة على هذا الرف.",
+   "impact.restored": "تمت استعادة الخدمة؛ يُراقَب الاستقرار.",
+   "impact.db": "نظام ERP ونظام الوثائق وبوابة الموظفين غير قادرة على قراءة البيانات أو كتابتها.",
+   "impact.server": "خوادم التطبيقات المستضافة على الرف 2 خارج الخدمة؛ السعة منخفضة.",
+   "impact.net": "المستخدمون في الشبكة المؤسسية والفروع لا يصلون إلى أنظمة مركز البيانات.",
+   "impact.app": "التطبيقات وخدمات المستخدمين غير متاحة للمستخدمين.",
+   "impact.security": "لم يُرصد تأثير تشغيلي حتى الآن. خطر محتمل على الأنظمة المكشوفة للإنترنت.",
+   "impact.slow": "استجابة بطيئة وأخطاء متقطعة لبعض المستخدمين.",
+   "evidence.blockedSessions": "جلسات محظورة",
+   "evidence.sourceIps": "عناوين المصدر",
+   "evidence.rule": "القاعدة",
+   "evidence.latency": "زمن الاستجابة الحالي",
+   "evidence.baseline": "خط الأساس",
+   "evidence.packetLoss": "فقد الحزم",
+   "evidence.cpu": "استخدام المعالج",
+   "evidence.duration": "المدة",
+   "evidence.downtime": "مدة الانقطاع",
+   "evidence.failedChecks": "فحوصات فاشلة",
+   "evidence.connFailures": "اتصالات فاشلة",
+   "evidence.lastHeartbeat": "آخر نبضة",
+   "evidence.replication": "النسخ المتماثل",
+   "evidence.powerState": "حالة الطاقة",
+   "evidence.hostsDown": "مضيفات متوقفة",
+   "evidence.linkState": "حالة الرابط",
+   "evidence.unreachable": "مواقع غير قابلة للوصول",
+   "evidence.http5xx": "استجابات 5xx",
+   "evidence.signature": "التوقيع",
+   "evidence.sessions": "جلسات مشبوهة",
+   "evidence.responseP95": "زمن الاستجابة P95",
+   "evidence.errorRate": "معدل الأخطاء",
+   "value.stopped": "متوقف",
+   "value.off": "مطفأ",
+   "value.down": "منقطع",
+   "step.reviewFwLog": "راجع سجل الجدار الناري للقاعدة المطابقة وعناوين المصدر.",
+   "step.checkRepeat": "تحقق من تكرار المحاولات من المصادر نفسها خلال 24 ساعة.",
+   "step.confirmNoBypass": "تأكد من عدم وجود حركة مماثلة سُمح بها عبر مسارات أخرى.",
+   "step.checkUplinks": "افحص حالة واستخدام روابط التوزيع والروابط الصاعدة.",
+   "step.compareBaseline": "قارن زمن الاستجابة الحالي بخط الأساس لنفس الفترة.",
+   "step.checkChanges": "راجع تغييرات الشبكة الأخيرة في نظام إدارة التغيير.",
+   "step.topProcesses": "حدد العمليات الأعلى استهلاكًا على المضيفات المتأثرة.",
+   "step.checkWorkload": "تحقق من مهام مجدولة أو أحمال غير معتادة.",
+   "step.checkCapacity": "راجع السعة المتاحة وحدود الموارد.",
+   "step.verifyStable": "تحقق من استقرار المؤشرات خلال الساعة القادمة.",
+   "step.reviewRootCause": "وثّق السبب الجذري في سجل الحوادث.",
+   "step.checkDbCluster": "افحص حالة عُقد مجموعة قواعد البيانات وسجلاتها.",
+   "step.checkStorage": "تحقق من مساحة التخزين ووصول الأقراص.",
+   "step.checkDbNetwork": "تحقق من الاتصال الشبكي بين التطبيقات وقواعد البيانات.",
+   "step.notifyOwners": "أبلغ مالكي التطبيقات المعتمدة.",
+   "step.checkPower": "تحقق من الطاقة ووحدات توزيع الطاقة للرف.",
+   "step.checkHw": "راجع تنبيهات العتاد من وحدة الإدارة.",
+   "step.checkFailover": "تأكد من انتقال الأحمال إلى المضيفات البديلة.",
+   "step.checkCarrier": "تواصل مع مزود الخدمة للتحقق من حالة الدائرة.",
+   "step.checkWanQos": "راجع سياسات جودة الخدمة وازدحام روابط الفروع.",
+   "step.checkAppLogs": "راجع سجلات التطبيق وأخطاء الاستجابة.",
+   "step.checkDeploy": "تحقق من عمليات النشر أو التغييرات الأخيرة.",
+   "step.checkDeps": "تحقق من حالة الخدمات المعتمَد عليها (قواعد البيانات، الهوية).",
+   "step.reviewIdsEvent": "راجع حدث IDS/IPS وتفاصيل التوقيع.",
+   "step.correlateSiem": "اربط الحدث بسجلات SIEM للأنظمة المستهدفة.",
+   "step.checkTargets": "حدد الأنظمة الداخلية التي استقبلت الحركة.",
+   "step.escalateSoc": "صعّد إلى فريق مركز العمليات الأمنية إذا تأكد النشاط.",
+   "incident.title": "تفاصيل الحادث",
+   "incident.severity": "الخطورة",
+   "incident.status": "الحالة",
+   "incident.confidence": "ثقة الكشف",
+   "incident.source": "مصدر الكشف",
+   "incident.assets": "الأصول المتأثرة",
+   "incident.detected": "وقت الكشف",
+   "incident.description": "الوصف",
+   "incident.impact": "التأثير التشغيلي المحتمل",
+   "incident.evidence": "الأدلة المتاحة",
+   "incident.steps": "خطوات التحقيق المقترحة",
+   "incident.external": "نظام الإدارة الخارجي",
+   "incident.notConfigured": "غير مُعدّ",
+   "incident.open": "فتح في أداة الإدارة ←",
+   "incident.path": "المسار المتأثر",
+   "incident.pathObserved": "حركة رصدها المصدر على هذه الروابط — ليس مسار هجوم مؤكدًا.",
+   "incident.pathFailed": "روابط أبلغ المصدر عن فشلها.",
+   "incident.pathDegraded": "روابط أبلغ المصدر عن تراجع أدائها.",
+   "incident.noPath": "لا يتوفر مسار متأثر في بيانات المصدر.",
+   "incident.focus": "وضع تركيز الحادث",
+   "incident.exit": "إنهاء التركيز",
+   "incident.healthNote": "خطورة التنبيه منفصلة عن صحة الأصل.",
+   "incident.show": "عرض الحادث على الخريطة",
+   "details.category": "الفئة",
+   "details.health": "الصحة الحالية",
+   "details.area": "منطقة البنية التحتية",
+   "details.connected": "الأصول المتصلة",
+   "details.related": "الحوادث النشطة المرتبطة",
+   "details.lastCheck": "آخر فحص صحة ناجح",
+   "details.freshness": "حداثة البيانات",
+   "details.members": "الأنظمة المُبلِّغة",
+   "details.metrics": "المؤشرات التشغيلية",
+   "freshness.live": "محدّثة",
+   "freshness.stale": "قديمة",
+   "freshness.unavailable": "لا توجد قياسات",
+   "data.missing": "غير مُبلَّغ",
+   "data.unavailable": "غير متاح",
+   "data.simulated": "بيانات محاكاة",
+   "metric.availability": "التوفر",
+   "metric.responseMs": "زمن الاستجابة",
+   "metric.cpu": "استخدام المعالج",
+   "metric.mem": "استخدام الذاكرة",
+   "metric.trafficMbps": "حركة الشبكة",
+   "unit.mbps": "Mbps",
+   "device.edgeRouter": "موجّه الحافة",
+   "device.coreSwitch": "مبدّل النواة",
+   "device.torSwitch": "مبدّل أعلى الرف",
+   "device.distSwitch": "مبدّل التوزيع",
+   "device.accessSwitch": "مبدّل الوصول",
+   "device.accessPoint": "نقطة وصول لاسلكية",
+   "device.branchRouter": "موجّه فرع",
+   "device.branchSwitch": "مبدّل فرع",
+   "device.firewallNode": "عقدة جدار ناري",
+   "device.idsSensor": "مستشعر IDS/IPS",
+   "device.vpnGateway": "بوابة VPN",
+   "device.branchFirewall": "جدار ناري للفرع",
+   "device.rack": "رف خوادم",
+   "device.dbServer": "خادم قاعدة بيانات",
+   "device.appServer": "خادم تطبيقات",
+   "device.systemServer": "خادم الأنظمة الأساسية",
+   "device.serviceNode": "عقدة خدمة",
+   "viz.reset": "إعادة ضبط العرض",
+   "viz.legend.path": "مسار الحادث",
+   "traffic.axis": "Mbps",
+   "attacks.compare": "مقارنة بالـ 24 ساعة السابقة",
+   "dist.total": "الإجمالي"
+  },
+  "en": {
+   "app.title": "Operations Monitoring Center",
+   "nav.dashboard": "Dashboard",
+   "nav.infrastructure": "Infrastructure",
+   "nav.cybersecurity": "Cybersecurity",
+   "nav.network": "Network",
+   "nav.alerts": "Alerts",
+   "nav.reports": "Reports",
+   "a11y.primaryNav": "Primary navigation",
+   "a11y.language": "Language",
+   "a11y.userProfile": "User profile",
+   "a11y.vizMode": "Visualization mode",
+   "a11y.help": "Help",
+   "a11y.attackChart": "Attack attempts chart",
+   "health.overall": "Overall Health",
+   "health.healthy": "Healthy",
+   "health.warning": "Warning",
+   "health.critical": "Critical",
+   "health.unavailable": "Unavailable",
+   "health.help": "Organizational operational health summary based on monitored systems, devices, and services.",
+   "stats.title": "System Stats",
+   "stats.total": "Total Systems",
+   "stats.network": "Network Devices",
+   "stats.security": "Security Devices",
+   "stats.help": "Count of assets registered in the central monitoring layer (simulated data).",
+   "dist.title": "Health Distribution",
+   "dist.center": "Healthy",
+   "dist.help": "Monitored systems by status; percentages are computed from the counts, which add up to Total Systems.",
+   "alerts.title": "Active Alerts",
+   "alerts.help": "Confirmed or suspected incidents. Read-only platform — use specialized admin tools for remediation.",
+   "alerts.confirmed": "Confirmed",
+   "alerts.suspected": "Suspected",
+   "category.security": "Security",
+   "category.network": "Network",
+   "category.server": "Server",
+   "category.service": "Service",
+   "category.application": "Application",
+   "category.database": "Database",
+   "category.recovery": "Recovery",
+   "actions.title": "Recent Actions",
+   "actions.help": "Operational actions recorded from specialized administration tools (simulated).",
+   "traffic.title": "Network Traffic",
+   "traffic.inbound": "Inbound",
+   "traffic.outbound": "Outbound",
+   "traffic.help": "Perimeter inbound and outbound traffic in megabits per second over the last 45 minutes (simulated).",
+   "attacks.title": "Attack Attempts",
+   "attacks.subtitle": "Last 24 hours",
+   "attacks.help": "Attack attempts detected in the last 24 hours, and the change compared with the preceding 24 hours.",
+   "availability.title": "Critical Service Availability",
+   "availability.help": "Availability percentage for critical services in the current monitoring window.",
+   "kpi.title": "Key Performance Indicators",
+   "kpi.availability": "Critical Services Availability",
+   "kpi.state.healthy": "Within target",
+   "kpi.state.warning": "Degraded",
+   "kpi.state.critical": "Out of target",
+   "kpi.state.unavailable": "No data",
+   "nav.soon": "Available in a later phase",
+   "kpi.response": "Avg Response Time",
+   "kpi.utilization": "Resource Utilization",
+   "kpi.help": "Critical services availability = mean availability of the four critical services. Average response from APM. Resource utilization = mean CPU of reporting servers. Colours use configurable demonstration thresholds.",
+   "unit.ms": "ms",
+   "viz.infra": "Infrastructure View",
+   "viz.topology": "Live Network Topology",
+   "viz.legend.healthy": "Healthy",
+   "viz.legend.warning": "Warning",
+   "viz.legend.critical": "Critical",
+   "viz.legend.unavailable": "Unavailable",
+   "viz.legend.traffic": "Traffic",
+   "viz.assetNav": "Infrastructure areas",
+   "viz.help": "Drag to rotate or pan, scroll to zoom, click an asset or node to select it. Select an alert to show the incident. Switching modes keeps the selection and incident. Icons: Uicons by Flaticon.",
+   "viz.scenario": "Scenario",
+   "scenario.normal": "Normal operations",
+   "scenario.dbOutage": "Database outage",
+   "scenario.serverFailure": "Server failure",
+   "scenario.networkDisconnect": "Network interruption",
+   "scenario.appOutage": "Application outage",
+   "scenario.cyberThreat": "Cybersecurity threat detected",
+   "scenario.threatBlocked": "Threat blocked by firewall",
+   "scenario.recovery": "Service recovery",
+   "alert.blockedAttack": "Blocked Attack",
+   "alert.blockedAttackDesc": "Intrusion attempt blocked at the firewall",
+   "alert.latencySpike": "Network Latency Spike",
+   "alert.latencySpikeDesc": "Notable increase in corporate network latency",
+   "alert.lowServerPerf": "Low Server Performance",
+   "alert.lowServerPerfDesc": "Elevated CPU on server rack 2",
+   "alert.tempOutage": "Temporary System Outage",
+   "alert.tempOutageDesc": "Temporary disruption in user services",
+   "alert.dbDown": "Database Unavailable",
+   "alert.dbDownDesc": "Database cluster connectivity failure — dependent applications impacted",
+   "alert.serverFail": "Server Failure",
+   "alert.serverFailDesc": "Server rack 2 offline — remediation via admin tool required",
+   "alert.netDown": "Network Link Down",
+   "alert.netDownDesc": "Connectivity loss between corporate network and data center",
+   "alert.appDown": "Application Outage",
+   "alert.appDownDesc": "Application tier unresponsive — user services impacted",
+   "alert.cyberThreat": "Cyber Threat Detected",
+   "alert.cyberThreatDesc": "IDS/IPS detected suspicious inbound activity from the internet",
+   "alert.threatBlocked": "Threat Blocked",
+   "alert.threatBlockedDesc": "Firewall successfully blocked the threat — no operational impact",
+   "alert.recovered": "Service Recovered",
+   "alert.recoveredDesc": "Affected service restored; indicators returned to normal",
+   "action.portBlocked": "Port 12 blocked",
+   "action.ruleApplied": "New security rule applied",
+   "action.serviceRestored": "User service restored",
+   "action.dbFailover": "Database failover activated",
+   "action.serverIsolated": "Affected server rack isolated",
+   "action.linkReroute": "Network traffic rerouted",
+   "action.appRestart": "Application restart requested (external tool)",
+   "action.idsAlert": "IDS/IPS alert logged",
+   "action.fwBlock": "New firewall block rule",
+   "action.healthCheck": "Post-recovery health check",
+   "service.erp": "ERP System",
+   "service.docs": "Document System",
+   "service.email": "Email",
+   "service.portal": "Employee Portal",
+   "asset.datacenter": "Data Center",
+   "asset.rack1": "Server Rack 1",
+   "asset.rack2": "Server Rack 2",
+   "asset.rack3": "Server Rack 3",
+   "asset.internet": "Internet",
+   "asset.firewall": "Firewall",
+   "asset.ids": "IDS/IPS",
+   "asset.vpn": "VPN",
+   "asset.coreSystems": "Core Systems",
+   "asset.databases": "Databases",
+   "asset.applications": "Applications",
+   "asset.userServices": "User Services",
+   "asset.corporateNetwork": "Corporate Network",
+   "asset.branches": "Branches",
+   "details.title": "Asset Details",
+   "details.status": "Status",
+   "details.type": "Type",
+   "details.id": "ID",
+   "details.dependents": "Dependent assets",
+   "details.rootCause": "Potential root cause",
+   "details.confirmed": "Confirmed incident",
+   "details.suspected": "Suspected cause",
+   "details.adminLink": "Open admin tool →",
+   "details.readonly": "This platform is read-only and does not execute remediation.",
+   "details.none": "—",
+   "details.incident": "Incident context",
+   "details.close": "Close",
+   "list.separator": ", ",
+   "type.datacenter": "Data Center",
+   "type.server": "Server",
+   "type.cloud": "Cloud / Internet",
+   "type.firewall": "Firewall",
+   "type.security": "Security",
+   "type.vpn": "VPN",
+   "type.system": "System",
+   "type.database": "Database",
+   "type.application": "Application",
+   "type.service": "Service",
+   "type.network": "Network",
+   "type.branch": "Branch",
+   "type.node": "Network Node",
+   "scenario.highLatency": "High network latency",
+   "scenario.serviceDegradation": "Service degradation",
+   "sim.badge": "Simulation mode · demo data",
+   "sim.badgeHelp": "All data shown is simulated for demonstration and is not live production data.",
+   "group.edge": "Edge",
+   "group.security": "Security",
+   "group.datacenter": "Data Center",
+   "group.apps": "Applications & Services",
+   "group.campus": "Corporate Network",
+   "group.wan": "Branches",
+   "alert.highLatency": "High Network Latency",
+   "alert.highLatencyDesc": "Elevated latency on corporate network and branch links",
+   "alert.svcDegraded": "Service Degradation",
+   "alert.svcDegradedDesc": "Employee portal responding slowly with elevated error rate",
+   "action.qosReview": "Link QoS review requested (external tool)",
+   "action.capacityReview": "Capacity review requested (external tool)",
+   "severity.critical": "Critical",
+   "severity.warning": "Warning",
+   "severity.healthy": "Info",
+   "alertStatus.active": "Active",
+   "alertStatus.investigating": "Investigating",
+   "alertStatus.monitoring": "Monitoring",
+   "alertStatus.contained": "Contained",
+   "alertStatus.resolved": "Resolved",
+   "confidence.confirmed": "Confirmed",
+   "confidence.high": "High confidence",
+   "confidence.medium": "Suspected · medium",
+   "confidence.low": "Suspected · low",
+   "source.firewall": "Firewall logs",
+   "source.nms": "Network monitoring (NMS)",
+   "source.servers": "Server monitoring",
+   "source.apm": "Application performance monitoring",
+   "source.dbmon": "Database monitoring",
+   "source.ids": "IDS/IPS sensors",
+   "source.synthetic": "Synthetic checks",
+   "impact.none": "No operational impact — traffic was blocked before reaching internal systems.",
+   "impact.latency": "Possible slow access to applications for corporate and branch users.",
+   "impact.perf": "Applications hosted on this rack may respond slowly.",
+   "impact.restored": "Service restored; stability is being monitored.",
+   "impact.db": "ERP, Document System and Employee Portal cannot read or write data.",
+   "impact.server": "Application servers hosted on rack 2 are offline; capacity is reduced.",
+   "impact.net": "Corporate and branch users cannot reach data center systems.",
+   "impact.app": "Applications and user services are unavailable to users.",
+   "impact.security": "No operational impact observed yet. Potential risk to internet-facing systems.",
+   "impact.slow": "Slow responses and intermittent errors for some users.",
+   "evidence.blockedSessions": "Blocked sessions",
+   "evidence.sourceIps": "Source addresses",
+   "evidence.rule": "Rule",
+   "evidence.latency": "Current latency",
+   "evidence.baseline": "Baseline",
+   "evidence.packetLoss": "Packet loss",
+   "evidence.cpu": "CPU utilization",
+   "evidence.duration": "Duration",
+   "evidence.downtime": "Downtime",
+   "evidence.failedChecks": "Failed checks",
+   "evidence.connFailures": "Failed connections",
+   "evidence.lastHeartbeat": "Last heartbeat",
+   "evidence.replication": "Replication",
+   "evidence.powerState": "Power state",
+   "evidence.hostsDown": "Hosts down",
+   "evidence.linkState": "Link state",
+   "evidence.unreachable": "Unreachable sites",
+   "evidence.http5xx": "5xx responses",
+   "evidence.signature": "Signature",
+   "evidence.sessions": "Suspicious sessions",
+   "evidence.responseP95": "P95 response time",
+   "evidence.errorRate": "Error rate",
+   "value.stopped": "Stopped",
+   "value.off": "Off",
+   "value.down": "Down",
+   "step.reviewFwLog": "Review the firewall log for the matching rule and source addresses.",
+   "step.checkRepeat": "Check for repeated attempts from the same sources in the last 24 h.",
+   "step.confirmNoBypass": "Confirm no similar traffic was allowed through other paths.",
+   "step.checkUplinks": "Check status and utilization of distribution and uplink ports.",
+   "step.compareBaseline": "Compare current latency with the baseline for the same period.",
+   "step.checkChanges": "Review recent network changes in the change-management system.",
+   "step.topProcesses": "Identify the top resource-consuming processes on affected hosts.",
+   "step.checkWorkload": "Check for scheduled jobs or unusual workload.",
+   "step.checkCapacity": "Review available capacity and resource limits.",
+   "step.verifyStable": "Verify indicators stay stable over the next hour.",
+   "step.reviewRootCause": "Record the root cause in the incident log.",
+   "step.checkDbCluster": "Inspect database cluster node status and logs.",
+   "step.checkStorage": "Check storage capacity and disk access.",
+   "step.checkDbNetwork": "Verify network connectivity between applications and databases.",
+   "step.notifyOwners": "Notify owners of dependent applications.",
+   "step.checkPower": "Check rack power and PDUs.",
+   "step.checkHw": "Review hardware alerts from the management controller.",
+   "step.checkFailover": "Confirm workloads failed over to standby hosts.",
+   "step.checkCarrier": "Contact the carrier to verify circuit status.",
+   "step.checkWanQos": "Review QoS policies and branch link congestion.",
+   "step.checkAppLogs": "Review application logs and error responses.",
+   "step.checkDeploy": "Check recent deployments or configuration changes.",
+   "step.checkDeps": "Check dependent services (databases, identity).",
+   "step.reviewIdsEvent": "Review the IDS/IPS event and signature details.",
+   "step.correlateSiem": "Correlate with SIEM logs for the targeted systems.",
+   "step.checkTargets": "Identify internal systems that received the traffic.",
+   "step.escalateSoc": "Escalate to the SOC team if the activity is confirmed.",
+   "incident.title": "Incident Details",
+   "incident.severity": "Severity",
+   "incident.status": "Status",
+   "incident.confidence": "Detection confidence",
+   "incident.source": "Detection source",
+   "incident.assets": "Affected assets",
+   "incident.detected": "Detected",
+   "incident.description": "Description",
+   "incident.impact": "Potential operational impact",
+   "incident.evidence": "Available evidence",
+   "incident.steps": "Recommended investigation steps",
+   "incident.external": "External management system",
+   "incident.notConfigured": "Not configured",
+   "incident.open": "Open in management tool →",
+   "incident.path": "Affected path",
+   "incident.pathObserved": "Traffic observed by the source on these links — not a confirmed attack route.",
+   "incident.pathFailed": "Links reported as failed by the source.",
+   "incident.pathDegraded": "Links reported as degraded by the source.",
+   "incident.noPath": "No affected path is available in the source data.",
+   "incident.focus": "Incident focus",
+   "incident.exit": "Exit focus",
+   "incident.healthNote": "Alert severity is independent of asset health.",
+   "incident.show": "Show incident on map",
+   "details.category": "Category",
+   "details.health": "Current health",
+   "details.area": "Infrastructure area",
+   "details.connected": "Connected assets",
+   "details.related": "Related active incidents",
+   "details.lastCheck": "Last successful health check",
+   "details.freshness": "Data freshness",
+   "details.members": "Reporting systems",
+   "details.metrics": "Operational metrics",
+   "freshness.live": "Current",
+   "freshness.stale": "Stale",
+   "freshness.unavailable": "No telemetry",
+   "data.missing": "Not reported",
+   "data.unavailable": "Unavailable",
+   "data.simulated": "Simulated data",
+   "metric.availability": "Availability",
+   "metric.responseMs": "Response time",
+   "metric.cpu": "CPU utilization",
+   "metric.mem": "Memory utilization",
+   "metric.trafficMbps": "Network traffic",
+   "unit.mbps": "Mbps",
+   "device.edgeRouter": "Edge router",
+   "device.coreSwitch": "Core switch",
+   "device.torSwitch": "Top-of-rack switch",
+   "device.distSwitch": "Distribution switch",
+   "device.accessSwitch": "Access switch",
+   "device.accessPoint": "Wireless access point",
+   "device.branchRouter": "Branch router",
+   "device.branchSwitch": "Branch switch",
+   "device.firewallNode": "Firewall node",
+   "device.idsSensor": "IDS/IPS sensor",
+   "device.vpnGateway": "VPN gateway",
+   "device.branchFirewall": "Branch firewall",
+   "device.rack": "Server rack",
+   "device.dbServer": "Database server",
+   "device.appServer": "Application server",
+   "device.systemServer": "Core systems server",
+   "device.serviceNode": "Service node",
+   "viz.reset": "Reset view",
+   "viz.legend.path": "Incident path",
+   "traffic.axis": "Mbps",
+   "attacks.compare": "vs previous 24 h",
+   "dist.total": "Total"
+  }
+ },
+ "samples": {
+  "ar": {
+   "time.minutesAgo": [
+    [
+     [
+      -2
+     ],
+     "الآن"
+    ],
+    [
+     [
+      -1
+     ],
+     "الآن"
+    ],
+    [
+     [
+      0
+     ],
+     "الآن"
+    ],
+    [
+     [
+      1
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      2
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      3
+     ],
+     "منذ 3 دقائق"
+    ],
+    [
+     [
+      4
+     ],
+     "منذ 4 دقائق"
+    ],
+    [
+     [
+      5
+     ],
+     "منذ 5 دقائق"
+    ],
+    [
+     [
+      6
+     ],
+     "منذ 6 دقائق"
+    ],
+    [
+     [
+      7
+     ],
+     "منذ 7 دقائق"
+    ],
+    [
+     [
+      8
+     ],
+     "منذ 8 دقائق"
+    ],
+    [
+     [
+      9
+     ],
+     "منذ 9 دقائق"
+    ],
+    [
+     [
+      10
+     ],
+     "منذ 10 دقائق"
+    ],
+    [
+     [
+      11
+     ],
+     "منذ 11 دقيقة"
+    ],
+    [
+     [
+      12
+     ],
+     "منذ 12 دقيقة"
+    ],
+    [
+     [
+      13
+     ],
+     "منذ 13 دقيقة"
+    ],
+    [
+     [
+      14
+     ],
+     "منذ 14 دقيقة"
+    ],
+    [
+     [
+      15
+     ],
+     "منذ 15 دقيقة"
+    ],
+    [
+     [
+      16
+     ],
+     "منذ 16 دقيقة"
+    ],
+    [
+     [
+      17
+     ],
+     "منذ 17 دقيقة"
+    ],
+    [
+     [
+      18
+     ],
+     "منذ 18 دقيقة"
+    ],
+    [
+     [
+      19
+     ],
+     "منذ 19 دقيقة"
+    ],
+    [
+     [
+      20
+     ],
+     "منذ 20 دقيقة"
+    ],
+    [
+     [
+      21
+     ],
+     "منذ 21 دقيقة"
+    ],
+    [
+     [
+      22
+     ],
+     "منذ 22 دقيقة"
+    ],
+    [
+     [
+      23
+     ],
+     "منذ 23 دقيقة"
+    ],
+    [
+     [
+      24
+     ],
+     "منذ 24 دقيقة"
+    ],
+    [
+     [
+      25
+     ],
+     "منذ 25 دقيقة"
+    ],
+    [
+     [
+      26
+     ],
+     "منذ 26 دقيقة"
+    ],
+    [
+     [
+      27
+     ],
+     "منذ 27 دقيقة"
+    ],
+    [
+     [
+      28
+     ],
+     "منذ 28 دقيقة"
+    ],
+    [
+     [
+      29
+     ],
+     "منذ 29 دقيقة"
+    ],
+    [
+     [
+      30
+     ],
+     "منذ 30 دقيقة"
+    ],
+    [
+     [
+      31
+     ],
+     "منذ 31 دقيقة"
+    ],
+    [
+     [
+      32
+     ],
+     "منذ 32 دقيقة"
+    ],
+    [
+     [
+      33
+     ],
+     "منذ 33 دقيقة"
+    ],
+    [
+     [
+      34
+     ],
+     "منذ 34 دقيقة"
+    ],
+    [
+     [
+      35
+     ],
+     "منذ 35 دقيقة"
+    ],
+    [
+     [
+      36
+     ],
+     "منذ 36 دقيقة"
+    ],
+    [
+     [
+      37
+     ],
+     "منذ 37 دقيقة"
+    ],
+    [
+     [
+      38
+     ],
+     "منذ 38 دقيقة"
+    ],
+    [
+     [
+      39
+     ],
+     "منذ 39 دقيقة"
+    ],
+    [
+     [
+      40
+     ],
+     "منذ 40 دقيقة"
+    ],
+    [
+     [
+      41
+     ],
+     "منذ 41 دقيقة"
+    ],
+    [
+     [
+      42
+     ],
+     "منذ 42 دقيقة"
+    ],
+    [
+     [
+      43
+     ],
+     "منذ 43 دقيقة"
+    ],
+    [
+     [
+      44
+     ],
+     "منذ 44 دقيقة"
+    ],
+    [
+     [
+      45
+     ],
+     "منذ 45 دقيقة"
+    ],
+    [
+     [
+      46
+     ],
+     "منذ 46 دقيقة"
+    ],
+    [
+     [
+      47
+     ],
+     "منذ 47 دقيقة"
+    ],
+    [
+     [
+      48
+     ],
+     "منذ 48 دقيقة"
+    ],
+    [
+     [
+      49
+     ],
+     "منذ 49 دقيقة"
+    ],
+    [
+     [
+      50
+     ],
+     "منذ 50 دقيقة"
+    ],
+    [
+     [
+      51
+     ],
+     "منذ 51 دقيقة"
+    ],
+    [
+     [
+      52
+     ],
+     "منذ 52 دقيقة"
+    ],
+    [
+     [
+      53
+     ],
+     "منذ 53 دقيقة"
+    ],
+    [
+     [
+      54
+     ],
+     "منذ 54 دقيقة"
+    ],
+    [
+     [
+      55
+     ],
+     "منذ 55 دقيقة"
+    ],
+    [
+     [
+      56
+     ],
+     "منذ 56 دقيقة"
+    ],
+    [
+     [
+      57
+     ],
+     "منذ 57 دقيقة"
+    ],
+    [
+     [
+      58
+     ],
+     "منذ 58 دقيقة"
+    ],
+    [
+     [
+      59
+     ],
+     "منذ 59 دقيقة"
+    ],
+    [
+     [
+      60
+     ],
+     "منذ 60 دقيقة"
+    ],
+    [
+     [
+      61
+     ],
+     "منذ 61 دقيقة"
+    ],
+    [
+     [
+      62
+     ],
+     "منذ 62 دقيقة"
+    ],
+    [
+     [
+      63
+     ],
+     "منذ 63 دقيقة"
+    ],
+    [
+     [
+      64
+     ],
+     "منذ 64 دقيقة"
+    ],
+    [
+     [
+      65
+     ],
+     "منذ 65 دقيقة"
+    ],
+    [
+     [
+      66
+     ],
+     "منذ 66 دقيقة"
+    ],
+    [
+     [
+      67
+     ],
+     "منذ 67 دقيقة"
+    ],
+    [
+     [
+      68
+     ],
+     "منذ 68 دقيقة"
+    ],
+    [
+     [
+      69
+     ],
+     "منذ 69 دقيقة"
+    ],
+    [
+     [
+      70
+     ],
+     "منذ 70 دقيقة"
+    ],
+    [
+     [
+      71
+     ],
+     "منذ 71 دقيقة"
+    ],
+    [
+     [
+      72
+     ],
+     "منذ 72 دقيقة"
+    ],
+    [
+     [
+      73
+     ],
+     "منذ 73 دقيقة"
+    ],
+    [
+     [
+      74
+     ],
+     "منذ 74 دقيقة"
+    ],
+    [
+     [
+      75
+     ],
+     "منذ 75 دقيقة"
+    ],
+    [
+     [
+      76
+     ],
+     "منذ 76 دقيقة"
+    ],
+    [
+     [
+      77
+     ],
+     "منذ 77 دقيقة"
+    ],
+    [
+     [
+      78
+     ],
+     "منذ 78 دقيقة"
+    ],
+    [
+     [
+      79
+     ],
+     "منذ 79 دقيقة"
+    ],
+    [
+     [
+      80
+     ],
+     "منذ 80 دقيقة"
+    ],
+    [
+     [
+      81
+     ],
+     "منذ 81 دقيقة"
+    ],
+    [
+     [
+      82
+     ],
+     "منذ 82 دقيقة"
+    ],
+    [
+     [
+      83
+     ],
+     "منذ 83 دقيقة"
+    ],
+    [
+     [
+      84
+     ],
+     "منذ 84 دقيقة"
+    ],
+    [
+     [
+      85
+     ],
+     "منذ 85 دقيقة"
+    ],
+    [
+     [
+      86
+     ],
+     "منذ 86 دقيقة"
+    ],
+    [
+     [
+      87
+     ],
+     "منذ 87 دقيقة"
+    ],
+    [
+     [
+      88
+     ],
+     "منذ 88 دقيقة"
+    ],
+    [
+     [
+      89
+     ],
+     "منذ 89 دقيقة"
+    ],
+    [
+     [
+      90
+     ],
+     "منذ 90 دقيقة"
+    ],
+    [
+     [
+      91
+     ],
+     "منذ 91 دقيقة"
+    ],
+    [
+     [
+      92
+     ],
+     "منذ 92 دقيقة"
+    ],
+    [
+     [
+      93
+     ],
+     "منذ 93 دقيقة"
+    ],
+    [
+     [
+      94
+     ],
+     "منذ 94 دقيقة"
+    ],
+    [
+     [
+      95
+     ],
+     "منذ 95 دقيقة"
+    ],
+    [
+     [
+      96
+     ],
+     "منذ 96 دقيقة"
+    ],
+    [
+     [
+      97
+     ],
+     "منذ 97 دقيقة"
+    ],
+    [
+     [
+      98
+     ],
+     "منذ 98 دقيقة"
+    ],
+    [
+     [
+      99
+     ],
+     "منذ 99 دقيقة"
+    ],
+    [
+     [
+      100
+     ],
+     "منذ 100 دقيقة"
+    ],
+    [
+     [
+      101
+     ],
+     "منذ 101 دقيقة"
+    ],
+    [
+     [
+      102
+     ],
+     "منذ 102 دقيقة"
+    ],
+    [
+     [
+      103
+     ],
+     "منذ 103 دقيقة"
+    ],
+    [
+     [
+      104
+     ],
+     "منذ 104 دقيقة"
+    ],
+    [
+     [
+      105
+     ],
+     "منذ 105 دقيقة"
+    ],
+    [
+     [
+      106
+     ],
+     "منذ 106 دقيقة"
+    ],
+    [
+     [
+      107
+     ],
+     "منذ 107 دقيقة"
+    ],
+    [
+     [
+      108
+     ],
+     "منذ 108 دقيقة"
+    ],
+    [
+     [
+      109
+     ],
+     "منذ 109 دقيقة"
+    ],
+    [
+     [
+      110
+     ],
+     "منذ 110 دقيقة"
+    ],
+    [
+     [
+      111
+     ],
+     "منذ 111 دقيقة"
+    ],
+    [
+     [
+      112
+     ],
+     "منذ 112 دقيقة"
+    ],
+    [
+     [
+      113
+     ],
+     "منذ 113 دقيقة"
+    ],
+    [
+     [
+      114
+     ],
+     "منذ 114 دقيقة"
+    ],
+    [
+     [
+      115
+     ],
+     "منذ 115 دقيقة"
+    ],
+    [
+     [
+      116
+     ],
+     "منذ 116 دقيقة"
+    ],
+    [
+     [
+      117
+     ],
+     "منذ 117 دقيقة"
+    ],
+    [
+     [
+      118
+     ],
+     "منذ 118 دقيقة"
+    ],
+    [
+     [
+      119
+     ],
+     "منذ 119 دقيقة"
+    ],
+    [
+     [
+      120
+     ],
+     "منذ 120 دقيقة"
+    ],
+    [
+     [
+      121
+     ],
+     "منذ 121 دقيقة"
+    ],
+    [
+     [
+      122
+     ],
+     "منذ 122 دقيقة"
+    ],
+    [
+     [
+      123
+     ],
+     "منذ 123 دقيقة"
+    ],
+    [
+     [
+      124
+     ],
+     "منذ 124 دقيقة"
+    ],
+    [
+     [
+      125
+     ],
+     "منذ 125 دقيقة"
+    ],
+    [
+     [
+      126
+     ],
+     "منذ 126 دقيقة"
+    ],
+    [
+     [
+      127
+     ],
+     "منذ 127 دقيقة"
+    ],
+    [
+     [
+      128
+     ],
+     "منذ 128 دقيقة"
+    ],
+    [
+     [
+      129
+     ],
+     "منذ 129 دقيقة"
+    ],
+    [
+     [
+      130
+     ],
+     "منذ 130 دقيقة"
+    ],
+    [
+     [
+      1.5
+     ],
+     "منذ 1.5 دقائق"
+    ],
+    [
+     [
+      2.5
+     ],
+     "منذ 2.5 دقائق"
+    ],
+    [
+     [
+      10.5
+     ],
+     "منذ 10.5 دقيقة"
+    ],
+    [
+     [
+      11.5
+     ],
+     "منذ 11.5 دقيقة"
+    ],
+    [
+     [
+      600
+     ],
+     "منذ 600 دقيقة"
+    ],
+    [
+     [
+      1440
+     ],
+     "منذ 1440 دقيقة"
+    ],
+    [
+     [
+      10000
+     ],
+     "منذ 10000 دقيقة"
+    ]
+   ],
+   "kpi.tip.availability": [
+    [
+     [
+      0,
+      0
+     ],
+     "أخضر ≥ 0% · كهرماني 0–0% · أحمر < 0% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "أخضر ≥ 1% · كهرماني 2–1% · أحمر < 2% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "أخضر ≥ 7% · كهرماني 11–7% · أحمر < 11% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "أخضر ≥ 99% · كهرماني 95–99% · أحمر < 95% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "أخضر ≥ 150% · كهرماني 300–150% · أحمر < 300% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "أخضر ≥ 70% · كهرماني 85–70% · أحمر < 85% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "أخضر ≥ 12.5% · كهرماني 100–12.5% · أحمر < 100% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "أخضر ≥ 3% · كهرماني 14–3% · أحمر < 14% (حدود عرض توضيحية)"
+    ]
+   ],
+   "kpi.tip.responseMs": [
+    [
+     [
+      0,
+      0
+     ],
+     "أخضر ≤ 0 ms · كهرماني 0–0 ms · أحمر > 0 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "أخضر ≤ 1 ms · كهرماني 1–2 ms · أحمر > 2 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "أخضر ≤ 7 ms · كهرماني 7–11 ms · أحمر > 11 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "أخضر ≤ 99 ms · كهرماني 99–95 ms · أحمر > 95 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "أخضر ≤ 150 ms · كهرماني 150–300 ms · أحمر > 300 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "أخضر ≤ 70 ms · كهرماني 70–85 ms · أحمر > 85 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "أخضر ≤ 12.5 ms · كهرماني 12.5–100 ms · أحمر > 100 ms (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "أخضر ≤ 3 ms · كهرماني 3–14 ms · أحمر > 14 ms (حدود عرض توضيحية)"
+    ]
+   ],
+   "kpi.tip.utilization": [
+    [
+     [
+      0,
+      0
+     ],
+     "أخضر < 0% · كهرماني 0–0% · أحمر ≥ 0% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "أخضر < 1% · كهرماني 1–2% · أحمر ≥ 2% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "أخضر < 7% · كهرماني 7–11% · أحمر ≥ 11% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "أخضر < 99% · كهرماني 99–95% · أحمر ≥ 95% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "أخضر < 150% · كهرماني 150–300% · أحمر ≥ 300% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "أخضر < 70% · كهرماني 70–85% · أحمر ≥ 85% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "أخضر < 12.5% · كهرماني 12.5–100% · أحمر ≥ 100% (حدود عرض توضيحية)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "أخضر < 3% · كهرماني 3–14% · أحمر ≥ 14% (حدود عرض توضيحية)"
+    ]
+   ],
+   "viz.railSummary": [
+    [
+     [
+      0,
+      0
+     ],
+     "0 من 0 مناطق سليمة"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "1 من 2 مناطق سليمة"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "7 من 11 مناطق سليمة"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "99 من 95 مناطق سليمة"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "150 من 300 مناطق سليمة"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "70 من 85 مناطق سليمة"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "12.5 من 100 مناطق سليمة"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "3 من 14 مناطق سليمة"
+    ]
+   ],
+   "details.more": [
+    [
+     [
+      0
+     ],
+     "و0 أخرى"
+    ],
+    [
+     [
+      1
+     ],
+     "و1 أخرى"
+    ],
+    [
+     [
+      7
+     ],
+     "و7 أخرى"
+    ],
+    [
+     [
+      99
+     ],
+     "و99 أخرى"
+    ],
+    [
+     [
+      150
+     ],
+     "و150 أخرى"
+    ],
+    [
+     [
+      70
+     ],
+     "و70 أخرى"
+    ],
+    [
+     [
+      12.5
+     ],
+     "و12.5 أخرى"
+    ],
+    [
+     [
+      "3"
+     ],
+     "و3 أخرى"
+    ]
+   ],
+   "details.membersOf": [
+    [
+     [
+      0,
+      0
+     ],
+     "0 من 0"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "1 من 2"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "7 من 11"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "99 من 95"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "150 من 300"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "70 من 85"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "12.5 من 100"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "3 من 14"
+    ]
+   ],
+   "time.secondsAgo": [
+    [
+     [
+      0
+     ],
+     "منذ 0 ث"
+    ],
+    [
+     [
+      1
+     ],
+     "منذ 1 ث"
+    ],
+    [
+     [
+      2
+     ],
+     "منذ 2 ث"
+    ],
+    [
+     [
+      3
+     ],
+     "منذ 3 ث"
+    ],
+    [
+     [
+      4
+     ],
+     "منذ 4 ث"
+    ],
+    [
+     [
+      5
+     ],
+     "منذ 5 ث"
+    ],
+    [
+     [
+      6
+     ],
+     "منذ 6 ث"
+    ],
+    [
+     [
+      7
+     ],
+     "منذ 7 ث"
+    ],
+    [
+     [
+      8
+     ],
+     "منذ 8 ث"
+    ],
+    [
+     [
+      9
+     ],
+     "منذ 9 ث"
+    ],
+    [
+     [
+      10
+     ],
+     "منذ 10 ث"
+    ],
+    [
+     [
+      11
+     ],
+     "منذ 11 ث"
+    ],
+    [
+     [
+      12
+     ],
+     "منذ 12 ث"
+    ],
+    [
+     [
+      13
+     ],
+     "منذ 13 ث"
+    ],
+    [
+     [
+      14
+     ],
+     "منذ 14 ث"
+    ],
+    [
+     [
+      15
+     ],
+     "منذ 15 ث"
+    ],
+    [
+     [
+      16
+     ],
+     "منذ 16 ث"
+    ],
+    [
+     [
+      17
+     ],
+     "منذ 17 ث"
+    ],
+    [
+     [
+      18
+     ],
+     "منذ 18 ث"
+    ],
+    [
+     [
+      19
+     ],
+     "منذ 19 ث"
+    ],
+    [
+     [
+      20
+     ],
+     "منذ 20 ث"
+    ],
+    [
+     [
+      21
+     ],
+     "منذ 21 ث"
+    ],
+    [
+     [
+      22
+     ],
+     "منذ 22 ث"
+    ],
+    [
+     [
+      23
+     ],
+     "منذ 23 ث"
+    ],
+    [
+     [
+      24
+     ],
+     "منذ 24 ث"
+    ],
+    [
+     [
+      25
+     ],
+     "منذ 25 ث"
+    ],
+    [
+     [
+      26
+     ],
+     "منذ 26 ث"
+    ],
+    [
+     [
+      27
+     ],
+     "منذ 27 ث"
+    ],
+    [
+     [
+      28
+     ],
+     "منذ 28 ث"
+    ],
+    [
+     [
+      29
+     ],
+     "منذ 29 ث"
+    ],
+    [
+     [
+      30
+     ],
+     "منذ 30 ث"
+    ],
+    [
+     [
+      31
+     ],
+     "منذ 31 ث"
+    ],
+    [
+     [
+      32
+     ],
+     "منذ 32 ث"
+    ],
+    [
+     [
+      33
+     ],
+     "منذ 33 ث"
+    ],
+    [
+     [
+      34
+     ],
+     "منذ 34 ث"
+    ],
+    [
+     [
+      35
+     ],
+     "منذ 35 ث"
+    ],
+    [
+     [
+      36
+     ],
+     "منذ 36 ث"
+    ],
+    [
+     [
+      37
+     ],
+     "منذ 37 ث"
+    ],
+    [
+     [
+      38
+     ],
+     "منذ 38 ث"
+    ],
+    [
+     [
+      39
+     ],
+     "منذ 39 ث"
+    ],
+    [
+     [
+      40
+     ],
+     "منذ 40 ث"
+    ],
+    [
+     [
+      41
+     ],
+     "منذ 41 ث"
+    ],
+    [
+     [
+      42
+     ],
+     "منذ 42 ث"
+    ],
+    [
+     [
+      43
+     ],
+     "منذ 43 ث"
+    ],
+    [
+     [
+      44
+     ],
+     "منذ 44 ث"
+    ],
+    [
+     [
+      45
+     ],
+     "منذ 45 ث"
+    ],
+    [
+     [
+      46
+     ],
+     "منذ 46 ث"
+    ],
+    [
+     [
+      47
+     ],
+     "منذ 47 ث"
+    ],
+    [
+     [
+      48
+     ],
+     "منذ 48 ث"
+    ],
+    [
+     [
+      49
+     ],
+     "منذ 49 ث"
+    ],
+    [
+     [
+      50
+     ],
+     "منذ 50 ث"
+    ],
+    [
+     [
+      51
+     ],
+     "منذ 51 ث"
+    ],
+    [
+     [
+      52
+     ],
+     "منذ 52 ث"
+    ],
+    [
+     [
+      53
+     ],
+     "منذ 53 ث"
+    ],
+    [
+     [
+      54
+     ],
+     "منذ 54 ث"
+    ],
+    [
+     [
+      55
+     ],
+     "منذ 55 ث"
+    ],
+    [
+     [
+      56
+     ],
+     "منذ 56 ث"
+    ],
+    [
+     [
+      57
+     ],
+     "منذ 57 ث"
+    ],
+    [
+     [
+      58
+     ],
+     "منذ 58 ث"
+    ],
+    [
+     [
+      59
+     ],
+     "منذ 59 ث"
+    ],
+    [
+     [
+      60
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      61
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      62
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      63
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      64
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      65
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      66
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      67
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      68
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      69
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      70
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      71
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      72
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      73
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      74
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      75
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      76
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      77
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      78
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      79
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      80
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      81
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      82
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      83
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      84
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      85
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      86
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      87
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      88
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      89
+     ],
+     "منذ دقيقة"
+    ],
+    [
+     [
+      90
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      91
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      92
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      93
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      94
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      95
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      96
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      97
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      98
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      99
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      100
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      101
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      102
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      103
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      104
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      105
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      106
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      107
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      108
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      109
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      110
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      111
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      112
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      113
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      114
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      115
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      116
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      117
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      118
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      119
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      120
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      121
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      122
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      123
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      124
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      125
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      126
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      127
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      128
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      129
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      130
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      149
+     ],
+     "منذ دقيقتين"
+    ],
+    [
+     [
+      150
+     ],
+     "منذ 3 دقائق"
+    ],
+    [
+     [
+      151
+     ],
+     "منذ 3 دقائق"
+    ],
+    [
+     [
+      599
+     ],
+     "منذ 10 دقائق"
+    ],
+    [
+     [
+      600
+     ],
+     "منذ 10 دقائق"
+    ],
+    [
+     [
+      3599
+     ],
+     "منذ 60 دقيقة"
+    ],
+    [
+     [
+      3600
+     ],
+     "منذ 60 دقيقة"
+    ],
+    [
+     [
+      7199
+     ],
+     "منذ 120 دقيقة"
+    ],
+    [
+     [
+      7200
+     ],
+     "منذ 120 دقيقة"
+    ],
+    [
+     [
+      86400
+     ],
+     "منذ 1440 دقيقة"
+    ]
+   ],
+   "unit.minutes": [
+    [
+     [
+      0
+     ],
+     "0 د"
+    ],
+    [
+     [
+      1
+     ],
+     "1 د"
+    ],
+    [
+     [
+      7
+     ],
+     "7 د"
+    ],
+    [
+     [
+      99
+     ],
+     "99 د"
+    ],
+    [
+     [
+      150
+     ],
+     "150 د"
+    ],
+    [
+     [
+      70
+     ],
+     "70 د"
+    ],
+    [
+     [
+      12.5
+     ],
+     "12.5 د"
+    ],
+    [
+     [
+      "3"
+     ],
+     "3 د"
+    ]
+   ],
+   "unit.seconds": [
+    [
+     [
+      0
+     ],
+     "0 ث"
+    ],
+    [
+     [
+      1
+     ],
+     "1 ث"
+    ],
+    [
+     [
+      7
+     ],
+     "7 ث"
+    ],
+    [
+     [
+      99
+     ],
+     "99 ث"
+    ],
+    [
+     [
+      150
+     ],
+     "150 ث"
+    ],
+    [
+     [
+      70
+     ],
+     "70 ث"
+    ],
+    [
+     [
+      12.5
+     ],
+     "12.5 ث"
+    ],
+    [
+     [
+      "3"
+     ],
+     "3 ث"
+    ]
+   ]
+  },
+  "en": {
+   "time.minutesAgo": [
+    [
+     [
+      -2
+     ],
+     "just now"
+    ],
+    [
+     [
+      -1
+     ],
+     "just now"
+    ],
+    [
+     [
+      0
+     ],
+     "just now"
+    ],
+    [
+     [
+      1
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      2
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      3
+     ],
+     "3 min ago"
+    ],
+    [
+     [
+      4
+     ],
+     "4 min ago"
+    ],
+    [
+     [
+      5
+     ],
+     "5 min ago"
+    ],
+    [
+     [
+      6
+     ],
+     "6 min ago"
+    ],
+    [
+     [
+      7
+     ],
+     "7 min ago"
+    ],
+    [
+     [
+      8
+     ],
+     "8 min ago"
+    ],
+    [
+     [
+      9
+     ],
+     "9 min ago"
+    ],
+    [
+     [
+      10
+     ],
+     "10 min ago"
+    ],
+    [
+     [
+      11
+     ],
+     "11 min ago"
+    ],
+    [
+     [
+      12
+     ],
+     "12 min ago"
+    ],
+    [
+     [
+      13
+     ],
+     "13 min ago"
+    ],
+    [
+     [
+      14
+     ],
+     "14 min ago"
+    ],
+    [
+     [
+      15
+     ],
+     "15 min ago"
+    ],
+    [
+     [
+      16
+     ],
+     "16 min ago"
+    ],
+    [
+     [
+      17
+     ],
+     "17 min ago"
+    ],
+    [
+     [
+      18
+     ],
+     "18 min ago"
+    ],
+    [
+     [
+      19
+     ],
+     "19 min ago"
+    ],
+    [
+     [
+      20
+     ],
+     "20 min ago"
+    ],
+    [
+     [
+      21
+     ],
+     "21 min ago"
+    ],
+    [
+     [
+      22
+     ],
+     "22 min ago"
+    ],
+    [
+     [
+      23
+     ],
+     "23 min ago"
+    ],
+    [
+     [
+      24
+     ],
+     "24 min ago"
+    ],
+    [
+     [
+      25
+     ],
+     "25 min ago"
+    ],
+    [
+     [
+      26
+     ],
+     "26 min ago"
+    ],
+    [
+     [
+      27
+     ],
+     "27 min ago"
+    ],
+    [
+     [
+      28
+     ],
+     "28 min ago"
+    ],
+    [
+     [
+      29
+     ],
+     "29 min ago"
+    ],
+    [
+     [
+      30
+     ],
+     "30 min ago"
+    ],
+    [
+     [
+      31
+     ],
+     "31 min ago"
+    ],
+    [
+     [
+      32
+     ],
+     "32 min ago"
+    ],
+    [
+     [
+      33
+     ],
+     "33 min ago"
+    ],
+    [
+     [
+      34
+     ],
+     "34 min ago"
+    ],
+    [
+     [
+      35
+     ],
+     "35 min ago"
+    ],
+    [
+     [
+      36
+     ],
+     "36 min ago"
+    ],
+    [
+     [
+      37
+     ],
+     "37 min ago"
+    ],
+    [
+     [
+      38
+     ],
+     "38 min ago"
+    ],
+    [
+     [
+      39
+     ],
+     "39 min ago"
+    ],
+    [
+     [
+      40
+     ],
+     "40 min ago"
+    ],
+    [
+     [
+      41
+     ],
+     "41 min ago"
+    ],
+    [
+     [
+      42
+     ],
+     "42 min ago"
+    ],
+    [
+     [
+      43
+     ],
+     "43 min ago"
+    ],
+    [
+     [
+      44
+     ],
+     "44 min ago"
+    ],
+    [
+     [
+      45
+     ],
+     "45 min ago"
+    ],
+    [
+     [
+      46
+     ],
+     "46 min ago"
+    ],
+    [
+     [
+      47
+     ],
+     "47 min ago"
+    ],
+    [
+     [
+      48
+     ],
+     "48 min ago"
+    ],
+    [
+     [
+      49
+     ],
+     "49 min ago"
+    ],
+    [
+     [
+      50
+     ],
+     "50 min ago"
+    ],
+    [
+     [
+      51
+     ],
+     "51 min ago"
+    ],
+    [
+     [
+      52
+     ],
+     "52 min ago"
+    ],
+    [
+     [
+      53
+     ],
+     "53 min ago"
+    ],
+    [
+     [
+      54
+     ],
+     "54 min ago"
+    ],
+    [
+     [
+      55
+     ],
+     "55 min ago"
+    ],
+    [
+     [
+      56
+     ],
+     "56 min ago"
+    ],
+    [
+     [
+      57
+     ],
+     "57 min ago"
+    ],
+    [
+     [
+      58
+     ],
+     "58 min ago"
+    ],
+    [
+     [
+      59
+     ],
+     "59 min ago"
+    ],
+    [
+     [
+      60
+     ],
+     "60 min ago"
+    ],
+    [
+     [
+      61
+     ],
+     "61 min ago"
+    ],
+    [
+     [
+      62
+     ],
+     "62 min ago"
+    ],
+    [
+     [
+      63
+     ],
+     "63 min ago"
+    ],
+    [
+     [
+      64
+     ],
+     "64 min ago"
+    ],
+    [
+     [
+      65
+     ],
+     "65 min ago"
+    ],
+    [
+     [
+      66
+     ],
+     "66 min ago"
+    ],
+    [
+     [
+      67
+     ],
+     "67 min ago"
+    ],
+    [
+     [
+      68
+     ],
+     "68 min ago"
+    ],
+    [
+     [
+      69
+     ],
+     "69 min ago"
+    ],
+    [
+     [
+      70
+     ],
+     "70 min ago"
+    ],
+    [
+     [
+      71
+     ],
+     "71 min ago"
+    ],
+    [
+     [
+      72
+     ],
+     "72 min ago"
+    ],
+    [
+     [
+      73
+     ],
+     "73 min ago"
+    ],
+    [
+     [
+      74
+     ],
+     "74 min ago"
+    ],
+    [
+     [
+      75
+     ],
+     "75 min ago"
+    ],
+    [
+     [
+      76
+     ],
+     "76 min ago"
+    ],
+    [
+     [
+      77
+     ],
+     "77 min ago"
+    ],
+    [
+     [
+      78
+     ],
+     "78 min ago"
+    ],
+    [
+     [
+      79
+     ],
+     "79 min ago"
+    ],
+    [
+     [
+      80
+     ],
+     "80 min ago"
+    ],
+    [
+     [
+      81
+     ],
+     "81 min ago"
+    ],
+    [
+     [
+      82
+     ],
+     "82 min ago"
+    ],
+    [
+     [
+      83
+     ],
+     "83 min ago"
+    ],
+    [
+     [
+      84
+     ],
+     "84 min ago"
+    ],
+    [
+     [
+      85
+     ],
+     "85 min ago"
+    ],
+    [
+     [
+      86
+     ],
+     "86 min ago"
+    ],
+    [
+     [
+      87
+     ],
+     "87 min ago"
+    ],
+    [
+     [
+      88
+     ],
+     "88 min ago"
+    ],
+    [
+     [
+      89
+     ],
+     "89 min ago"
+    ],
+    [
+     [
+      90
+     ],
+     "90 min ago"
+    ],
+    [
+     [
+      91
+     ],
+     "91 min ago"
+    ],
+    [
+     [
+      92
+     ],
+     "92 min ago"
+    ],
+    [
+     [
+      93
+     ],
+     "93 min ago"
+    ],
+    [
+     [
+      94
+     ],
+     "94 min ago"
+    ],
+    [
+     [
+      95
+     ],
+     "95 min ago"
+    ],
+    [
+     [
+      96
+     ],
+     "96 min ago"
+    ],
+    [
+     [
+      97
+     ],
+     "97 min ago"
+    ],
+    [
+     [
+      98
+     ],
+     "98 min ago"
+    ],
+    [
+     [
+      99
+     ],
+     "99 min ago"
+    ],
+    [
+     [
+      100
+     ],
+     "100 min ago"
+    ],
+    [
+     [
+      101
+     ],
+     "101 min ago"
+    ],
+    [
+     [
+      102
+     ],
+     "102 min ago"
+    ],
+    [
+     [
+      103
+     ],
+     "103 min ago"
+    ],
+    [
+     [
+      104
+     ],
+     "104 min ago"
+    ],
+    [
+     [
+      105
+     ],
+     "105 min ago"
+    ],
+    [
+     [
+      106
+     ],
+     "106 min ago"
+    ],
+    [
+     [
+      107
+     ],
+     "107 min ago"
+    ],
+    [
+     [
+      108
+     ],
+     "108 min ago"
+    ],
+    [
+     [
+      109
+     ],
+     "109 min ago"
+    ],
+    [
+     [
+      110
+     ],
+     "110 min ago"
+    ],
+    [
+     [
+      111
+     ],
+     "111 min ago"
+    ],
+    [
+     [
+      112
+     ],
+     "112 min ago"
+    ],
+    [
+     [
+      113
+     ],
+     "113 min ago"
+    ],
+    [
+     [
+      114
+     ],
+     "114 min ago"
+    ],
+    [
+     [
+      115
+     ],
+     "115 min ago"
+    ],
+    [
+     [
+      116
+     ],
+     "116 min ago"
+    ],
+    [
+     [
+      117
+     ],
+     "117 min ago"
+    ],
+    [
+     [
+      118
+     ],
+     "118 min ago"
+    ],
+    [
+     [
+      119
+     ],
+     "119 min ago"
+    ],
+    [
+     [
+      120
+     ],
+     "120 min ago"
+    ],
+    [
+     [
+      121
+     ],
+     "121 min ago"
+    ],
+    [
+     [
+      122
+     ],
+     "122 min ago"
+    ],
+    [
+     [
+      123
+     ],
+     "123 min ago"
+    ],
+    [
+     [
+      124
+     ],
+     "124 min ago"
+    ],
+    [
+     [
+      125
+     ],
+     "125 min ago"
+    ],
+    [
+     [
+      126
+     ],
+     "126 min ago"
+    ],
+    [
+     [
+      127
+     ],
+     "127 min ago"
+    ],
+    [
+     [
+      128
+     ],
+     "128 min ago"
+    ],
+    [
+     [
+      129
+     ],
+     "129 min ago"
+    ],
+    [
+     [
+      130
+     ],
+     "130 min ago"
+    ],
+    [
+     [
+      1.5
+     ],
+     "1.5 min ago"
+    ],
+    [
+     [
+      2.5
+     ],
+     "2.5 min ago"
+    ],
+    [
+     [
+      10.5
+     ],
+     "10.5 min ago"
+    ],
+    [
+     [
+      11.5
+     ],
+     "11.5 min ago"
+    ],
+    [
+     [
+      600
+     ],
+     "600 min ago"
+    ],
+    [
+     [
+      1440
+     ],
+     "1440 min ago"
+    ],
+    [
+     [
+      10000
+     ],
+     "10000 min ago"
+    ]
+   ],
+   "kpi.tip.availability": [
+    [
+     [
+      0,
+      0
+     ],
+     "Green ≥ 0% · Amber 0–0% · Red < 0% (demonstration thresholds)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "Green ≥ 1% · Amber 2–1% · Red < 2% (demonstration thresholds)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "Green ≥ 7% · Amber 11–7% · Red < 11% (demonstration thresholds)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "Green ≥ 99% · Amber 95–99% · Red < 95% (demonstration thresholds)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "Green ≥ 150% · Amber 300–150% · Red < 300% (demonstration thresholds)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "Green ≥ 70% · Amber 85–70% · Red < 85% (demonstration thresholds)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "Green ≥ 12.5% · Amber 100–12.5% · Red < 100% (demonstration thresholds)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "Green ≥ 3% · Amber 14–3% · Red < 14% (demonstration thresholds)"
+    ]
+   ],
+   "kpi.tip.responseMs": [
+    [
+     [
+      0,
+      0
+     ],
+     "Green ≤ 0 ms · Amber 0–0 ms · Red > 0 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "Green ≤ 1 ms · Amber 1–2 ms · Red > 2 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "Green ≤ 7 ms · Amber 7–11 ms · Red > 11 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "Green ≤ 99 ms · Amber 99–95 ms · Red > 95 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "Green ≤ 150 ms · Amber 150–300 ms · Red > 300 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "Green ≤ 70 ms · Amber 70–85 ms · Red > 85 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "Green ≤ 12.5 ms · Amber 12.5–100 ms · Red > 100 ms (demonstration thresholds)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "Green ≤ 3 ms · Amber 3–14 ms · Red > 14 ms (demonstration thresholds)"
+    ]
+   ],
+   "kpi.tip.utilization": [
+    [
+     [
+      0,
+      0
+     ],
+     "Green < 0% · Amber 0–0% · Red ≥ 0% (demonstration thresholds)"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "Green < 1% · Amber 1–2% · Red ≥ 2% (demonstration thresholds)"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "Green < 7% · Amber 7–11% · Red ≥ 11% (demonstration thresholds)"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "Green < 99% · Amber 99–95% · Red ≥ 95% (demonstration thresholds)"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "Green < 150% · Amber 150–300% · Red ≥ 300% (demonstration thresholds)"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "Green < 70% · Amber 70–85% · Red ≥ 85% (demonstration thresholds)"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "Green < 12.5% · Amber 12.5–100% · Red ≥ 100% (demonstration thresholds)"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "Green < 3% · Amber 3–14% · Red ≥ 14% (demonstration thresholds)"
+    ]
+   ],
+   "viz.railSummary": [
+    [
+     [
+      0,
+      0
+     ],
+     "0 of 0 areas healthy"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "1 of 2 areas healthy"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "7 of 11 areas healthy"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "99 of 95 areas healthy"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "150 of 300 areas healthy"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "70 of 85 areas healthy"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "12.5 of 100 areas healthy"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "3 of 14 areas healthy"
+    ]
+   ],
+   "details.more": [
+    [
+     [
+      0
+     ],
+     "+0 more"
+    ],
+    [
+     [
+      1
+     ],
+     "+1 more"
+    ],
+    [
+     [
+      7
+     ],
+     "+7 more"
+    ],
+    [
+     [
+      99
+     ],
+     "+99 more"
+    ],
+    [
+     [
+      150
+     ],
+     "+150 more"
+    ],
+    [
+     [
+      70
+     ],
+     "+70 more"
+    ],
+    [
+     [
+      12.5
+     ],
+     "+12.5 more"
+    ],
+    [
+     [
+      "3"
+     ],
+     "+3 more"
+    ]
+   ],
+   "details.membersOf": [
+    [
+     [
+      0,
+      0
+     ],
+     "0 of 0"
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     "1 of 2"
+    ],
+    [
+     [
+      7,
+      11
+     ],
+     "7 of 11"
+    ],
+    [
+     [
+      99,
+      95
+     ],
+     "99 of 95"
+    ],
+    [
+     [
+      150,
+      300
+     ],
+     "150 of 300"
+    ],
+    [
+     [
+      70,
+      85
+     ],
+     "70 of 85"
+    ],
+    [
+     [
+      12.5,
+      100
+     ],
+     "12.5 of 100"
+    ],
+    [
+     [
+      "3",
+      "14"
+     ],
+     "3 of 14"
+    ]
+   ],
+   "time.secondsAgo": [
+    [
+     [
+      0
+     ],
+     "0 s ago"
+    ],
+    [
+     [
+      1
+     ],
+     "1 s ago"
+    ],
+    [
+     [
+      2
+     ],
+     "2 s ago"
+    ],
+    [
+     [
+      3
+     ],
+     "3 s ago"
+    ],
+    [
+     [
+      4
+     ],
+     "4 s ago"
+    ],
+    [
+     [
+      5
+     ],
+     "5 s ago"
+    ],
+    [
+     [
+      6
+     ],
+     "6 s ago"
+    ],
+    [
+     [
+      7
+     ],
+     "7 s ago"
+    ],
+    [
+     [
+      8
+     ],
+     "8 s ago"
+    ],
+    [
+     [
+      9
+     ],
+     "9 s ago"
+    ],
+    [
+     [
+      10
+     ],
+     "10 s ago"
+    ],
+    [
+     [
+      11
+     ],
+     "11 s ago"
+    ],
+    [
+     [
+      12
+     ],
+     "12 s ago"
+    ],
+    [
+     [
+      13
+     ],
+     "13 s ago"
+    ],
+    [
+     [
+      14
+     ],
+     "14 s ago"
+    ],
+    [
+     [
+      15
+     ],
+     "15 s ago"
+    ],
+    [
+     [
+      16
+     ],
+     "16 s ago"
+    ],
+    [
+     [
+      17
+     ],
+     "17 s ago"
+    ],
+    [
+     [
+      18
+     ],
+     "18 s ago"
+    ],
+    [
+     [
+      19
+     ],
+     "19 s ago"
+    ],
+    [
+     [
+      20
+     ],
+     "20 s ago"
+    ],
+    [
+     [
+      21
+     ],
+     "21 s ago"
+    ],
+    [
+     [
+      22
+     ],
+     "22 s ago"
+    ],
+    [
+     [
+      23
+     ],
+     "23 s ago"
+    ],
+    [
+     [
+      24
+     ],
+     "24 s ago"
+    ],
+    [
+     [
+      25
+     ],
+     "25 s ago"
+    ],
+    [
+     [
+      26
+     ],
+     "26 s ago"
+    ],
+    [
+     [
+      27
+     ],
+     "27 s ago"
+    ],
+    [
+     [
+      28
+     ],
+     "28 s ago"
+    ],
+    [
+     [
+      29
+     ],
+     "29 s ago"
+    ],
+    [
+     [
+      30
+     ],
+     "30 s ago"
+    ],
+    [
+     [
+      31
+     ],
+     "31 s ago"
+    ],
+    [
+     [
+      32
+     ],
+     "32 s ago"
+    ],
+    [
+     [
+      33
+     ],
+     "33 s ago"
+    ],
+    [
+     [
+      34
+     ],
+     "34 s ago"
+    ],
+    [
+     [
+      35
+     ],
+     "35 s ago"
+    ],
+    [
+     [
+      36
+     ],
+     "36 s ago"
+    ],
+    [
+     [
+      37
+     ],
+     "37 s ago"
+    ],
+    [
+     [
+      38
+     ],
+     "38 s ago"
+    ],
+    [
+     [
+      39
+     ],
+     "39 s ago"
+    ],
+    [
+     [
+      40
+     ],
+     "40 s ago"
+    ],
+    [
+     [
+      41
+     ],
+     "41 s ago"
+    ],
+    [
+     [
+      42
+     ],
+     "42 s ago"
+    ],
+    [
+     [
+      43
+     ],
+     "43 s ago"
+    ],
+    [
+     [
+      44
+     ],
+     "44 s ago"
+    ],
+    [
+     [
+      45
+     ],
+     "45 s ago"
+    ],
+    [
+     [
+      46
+     ],
+     "46 s ago"
+    ],
+    [
+     [
+      47
+     ],
+     "47 s ago"
+    ],
+    [
+     [
+      48
+     ],
+     "48 s ago"
+    ],
+    [
+     [
+      49
+     ],
+     "49 s ago"
+    ],
+    [
+     [
+      50
+     ],
+     "50 s ago"
+    ],
+    [
+     [
+      51
+     ],
+     "51 s ago"
+    ],
+    [
+     [
+      52
+     ],
+     "52 s ago"
+    ],
+    [
+     [
+      53
+     ],
+     "53 s ago"
+    ],
+    [
+     [
+      54
+     ],
+     "54 s ago"
+    ],
+    [
+     [
+      55
+     ],
+     "55 s ago"
+    ],
+    [
+     [
+      56
+     ],
+     "56 s ago"
+    ],
+    [
+     [
+      57
+     ],
+     "57 s ago"
+    ],
+    [
+     [
+      58
+     ],
+     "58 s ago"
+    ],
+    [
+     [
+      59
+     ],
+     "59 s ago"
+    ],
+    [
+     [
+      60
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      61
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      62
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      63
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      64
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      65
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      66
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      67
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      68
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      69
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      70
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      71
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      72
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      73
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      74
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      75
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      76
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      77
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      78
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      79
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      80
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      81
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      82
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      83
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      84
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      85
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      86
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      87
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      88
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      89
+     ],
+     "1 min ago"
+    ],
+    [
+     [
+      90
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      91
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      92
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      93
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      94
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      95
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      96
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      97
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      98
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      99
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      100
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      101
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      102
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      103
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      104
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      105
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      106
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      107
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      108
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      109
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      110
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      111
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      112
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      113
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      114
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      115
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      116
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      117
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      118
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      119
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      120
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      121
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      122
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      123
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      124
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      125
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      126
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      127
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      128
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      129
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      130
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      149
+     ],
+     "2 min ago"
+    ],
+    [
+     [
+      150
+     ],
+     "3 min ago"
+    ],
+    [
+     [
+      151
+     ],
+     "3 min ago"
+    ],
+    [
+     [
+      599
+     ],
+     "10 min ago"
+    ],
+    [
+     [
+      600
+     ],
+     "10 min ago"
+    ],
+    [
+     [
+      3599
+     ],
+     "60 min ago"
+    ],
+    [
+     [
+      3600
+     ],
+     "60 min ago"
+    ],
+    [
+     [
+      7199
+     ],
+     "120 min ago"
+    ],
+    [
+     [
+      7200
+     ],
+     "120 min ago"
+    ],
+    [
+     [
+      86400
+     ],
+     "1440 min ago"
+    ]
+   ],
+   "unit.minutes": [
+    [
+     [
+      0
+     ],
+     "0 min"
+    ],
+    [
+     [
+      1
+     ],
+     "1 min"
+    ],
+    [
+     [
+      7
+     ],
+     "7 min"
+    ],
+    [
+     [
+      99
+     ],
+     "99 min"
+    ],
+    [
+     [
+      150
+     ],
+     "150 min"
+    ],
+    [
+     [
+      70
+     ],
+     "70 min"
+    ],
+    [
+     [
+      12.5
+     ],
+     "12.5 min"
+    ],
+    [
+     [
+      "3"
+     ],
+     "3 min"
+    ]
+   ],
+   "unit.seconds": [
+    [
+     [
+      0
+     ],
+     "0 s"
+    ],
+    [
+     [
+      1
+     ],
+     "1 s"
+    ],
+    [
+     [
+      7
+     ],
+     "7 s"
+    ],
+    [
+     [
+      99
+     ],
+     "99 s"
+    ],
+    [
+     [
+      150
+     ],
+     "150 s"
+    ],
+    [
+     [
+      70
+     ],
+     "70 s"
+    ],
+    [
+     [
+      12.5
+     ],
+     "12.5 s"
+    ],
+    [
+     [
+      "3"
+     ],
+     "3 s"
+    ]
+   ]
+  }
+ }
+}

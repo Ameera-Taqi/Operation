@@ -1,0 +1,46 @@
+❯ Building...
+✔ Building...
+Initial chunk files                                      | Names                                                 |  Raw size
+chunk-CP6OV3FM.js                                        | -                                                     |   1.93 MB | 
+spec-app-core-domain-parity-legacy-parity.js             | spec-app-core-domain-parity-legacy-parity             | 230.63 kB | 
+spec-app-core-i18n-i18n-parity.js                        | spec-app-core-i18n-i18n-parity                        | 164.19 kB | 
+chunk-GRBFVMNH.js                                        | -                                                     |  67.73 kB | 
+chunk-67JR43VX.js                                        | -                                                     |  39.23 kB | 
+chunk-X2OMJTAP.js                                        | -                                                     |  19.47 kB | 
+spec-app-core-providers-simulated-monitoring-provider.js | spec-app-core-providers-simulated-monitoring-provider |   8.44 kB | 
+spec-app-core-state-monitoring.store.js                  | spec-app-core-state-monitoring.store                  |   7.60 kB | 
+chunk-25CYH4P6.js                                        | -                                                     |   7.50 kB | 
+spec-app-core-i18n-language.service.js                   | spec-app-core-i18n-language.service                   |   6.61 kB | 
+spec-app-core-state-ui.store.js                          | spec-app-core-state-ui.store                          |   5.40 kB | 
+chunk-RSTWSNOR.js                                        | -                                                     |   4.75 kB | 
+spec-app-core-i18n-format.service.js                     | spec-app-core-i18n-format.service                     |   4.48 kB | 
+chunk-TCJYHDWU.js                                        | -                                                     |   4.30 kB | 
+spec-app-app.js                                          | spec-app-app                                          |   4.29 kB | 
+chunk-IBEFQD6X.js                                        | -                                                     |   4.11 kB | 
+spec-app-core-domain-mock-data.js                        | spec-app-core-domain-mock-data                        |   4.06 kB | 
+spec-app-integration-harness-integration-harness.js      | spec-app-integration-harness-integration-harness      |   3.73 kB | 
+chunk-4AJ66O34.js                                        | -                                                     |   3.28 kB | 
+spec-app-core-domain-simulation.js                       | spec-app-core-domain-simulation                       |   3.26 kB | 
+spec-app-core-domain-monitoring-state.js                 | spec-app-core-domain-monitoring-state                 |   2.78 kB | 
+chunk-PMNSBJBN.js                                        | -                                                     |   2.46 kB | 
+spec-app-core-domain-kpi-thresholds.js                   | spec-app-core-domain-kpi-thresholds                   |   1.59 kB | 
+chunk-XNQXWA64.js                                        | -                                                     |   1.50 kB | 
+init-testbed.js                                          | init-testbed                                          |   1.21 kB | 
+vitest-mock-patch.js                                     | vitest-mock-patch                                     | 974 bytes | 
+chunk-J3IFXJ6S.js                                        | -                                                     | 691 bytes | 
+styles.css                                               | styles                                                | 222 bytes | 
+
+                                                         | Initial total                                         |   2.53 MB
+
+Application bundle generation complete. [1.675 seconds] - 2026-12-19T20:50:30.627Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  13 passed (13)
+      Tests  574 passed (574)
+   Start at  20:50:30
+   Duration  1.92s (transform 4.14s, setup 1.74s, import 5.25s, tests 1.43s, environment 6.96s)
+
+exit=0
