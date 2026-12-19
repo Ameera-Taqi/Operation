@@ -1,0 +1,20 @@
+{
+  "arabic": {
+    "lang": "ar",
+    "dir": "rtl",
+    "title": "مركز مراقبة العمليات",
+    "texts": 118,
+    "mixed": []
+  },
+  "english": {
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Operations Monitoring Center",
+    "texts": 118,
+    "mixed": []
+  },
+  "persistedAfterReload": true,
+  "panelPositionsIdentical": true,
+  "layoutDiff": null,
+  "pageErrors": []
+}

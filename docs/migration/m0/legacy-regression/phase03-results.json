@@ -1,0 +1,666 @@
+{
+  "checks": [
+    {
+      "name": "infrastructure labels stable and non-overlapping (1440x900-en)",
+      "pass": true,
+      "detail": "{\"moving\":[],\"overlaps\":0}"
+    },
+    {
+      "name": "single language + direction (1440x900-en infrastructure)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"ltr\"}"
+    },
+    {
+      "name": "single language + direction (1440x900-en topology)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"ltr\"}"
+    },
+    {
+      "name": "navigation: only Dashboard active (1440x900-en)",
+      "pass": true,
+      "detail": "{\"active\":[\"dashboard\"],\"current\":[\"dashboard\"]}"
+    },
+    {
+      "name": "scenario normal (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario dbOutage (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":64.5,\"responseMs\":890,\"utilization\":47} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serverFailure (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":94.6,\"responseMs\":340,\"utilization\":43} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario networkDisconnect (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":96.1,\"responseMs\":520,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario highLatency (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":640,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario appOutage (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":55,\"responseMs\":1200,\"utilization\":55} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario cyberThreat (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":155,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serviceDegradation (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":97.3,\"responseMs\":480,\"utilization\":42} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario threatBlocked (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario recovery (1440x900-en)",
+      "pass": true,
+      "detail": "alerts 2/2 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "infra asset panel does not obscure selection (1440x900-en)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":273,\"overflow\":\"auto\",\"hidden\":[]}"
+    },
+    {
+      "name": "details panel responsive + independently scrollable (1440x900-en)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":273,\"overflow\":\"auto\"}"
+    },
+    {
+      "name": "infra framing restored on panel close (1440x900-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology asset panel does not obscure selection (1440x900-en)",
+      "pass": true,
+      "detail": "hidden none"
+    },
+    {
+      "name": "topology framing restored on panel close (1440x900-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology framing does not drift across quick re-selections (1440x900-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "incident focus scn-db in topology (1440x900-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-db in infrastructure (1440x900-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in topology (1440x900-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in infrastructure (1440x900-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "topology node positions stable across scenarios (1440x900-en)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "topology draws only data relationships (1440x900-en)",
+      "pass": true,
+      "detail": "{\"drawn\":191,\"data\":191,\"foreign\":0}"
+    },
+    {
+      "name": "incident affected-asset status matches data (1440x900-en)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "group member counts shown consistently (1440x900-en)",
+      "pass": true,
+      "detail": "{\"total\":64,\"reporting\":0}"
+    },
+    {
+      "name": "incident severity independent of asset health (1440x900-en)",
+      "pass": true,
+      "detail": "{\"severity\":\"critical\",\"firewall\":\"healthy\"}"
+    },
+    {
+      "name": "infrastructure labels stable and non-overlapping (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"moving\":[],\"overlaps\":0}"
+    },
+    {
+      "name": "single language + direction (1440x900-ar infrastructure)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "single language + direction (1440x900-ar topology)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "navigation: only Dashboard active (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"active\":[\"dashboard\"],\"current\":[\"dashboard\"]}"
+    },
+    {
+      "name": "scenario normal (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario dbOutage (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":64.5,\"responseMs\":890,\"utilization\":47} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serverFailure (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":94.6,\"responseMs\":340,\"utilization\":43} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario networkDisconnect (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":96.1,\"responseMs\":520,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario highLatency (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":640,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario appOutage (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":55,\"responseMs\":1200,\"utilization\":55} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario cyberThreat (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":155,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serviceDegradation (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":97.3,\"responseMs\":480,\"utilization\":42} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario threatBlocked (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario recovery (1440x900-ar)",
+      "pass": true,
+      "detail": "alerts 2/2 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "infra asset panel does not obscure selection (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":273,\"overflow\":\"auto\",\"hidden\":[]}"
+    },
+    {
+      "name": "details panel responsive + independently scrollable (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":273,\"overflow\":\"auto\"}"
+    },
+    {
+      "name": "infra framing restored on panel close (1440x900-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology asset panel does not obscure selection (1440x900-ar)",
+      "pass": true,
+      "detail": "hidden none"
+    },
+    {
+      "name": "topology framing restored on panel close (1440x900-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology framing does not drift across quick re-selections (1440x900-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "incident focus scn-db in topology (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-db in infrastructure (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in topology (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in infrastructure (1440x900-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "single language + direction (1440x900-ar incident panel)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "infrastructure labels stable and non-overlapping (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"moving\":[],\"overlaps\":0}"
+    },
+    {
+      "name": "single language + direction (1920x1080-en infrastructure)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"ltr\"}"
+    },
+    {
+      "name": "single language + direction (1920x1080-en topology)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"ltr\"}"
+    },
+    {
+      "name": "navigation: only Dashboard active (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"active\":[\"dashboard\"],\"current\":[\"dashboard\"]}"
+    },
+    {
+      "name": "scenario normal (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario dbOutage (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":64.5,\"responseMs\":890,\"utilization\":47} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serverFailure (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":94.6,\"responseMs\":340,\"utilization\":43} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario networkDisconnect (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":96.1,\"responseMs\":520,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario highLatency (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":640,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario appOutage (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":55,\"responseMs\":1200,\"utilization\":55} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario cyberThreat (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":155,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serviceDegradation (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":97.3,\"responseMs\":480,\"utilization\":42} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario threatBlocked (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario recovery (1920x1080-en)",
+      "pass": true,
+      "detail": "alerts 2/2 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "infra asset panel does not obscure selection (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":340,\"overflow\":\"auto\",\"hidden\":[]}"
+    },
+    {
+      "name": "details panel responsive + independently scrollable (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":340,\"overflow\":\"auto\"}"
+    },
+    {
+      "name": "infra framing restored on panel close (1920x1080-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology asset panel does not obscure selection (1920x1080-en)",
+      "pass": true,
+      "detail": "hidden none"
+    },
+    {
+      "name": "topology framing restored on panel close (1920x1080-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology framing does not drift across quick re-selections (1920x1080-en)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "incident focus scn-db in topology (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-db in infrastructure (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in topology (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in infrastructure (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "topology node positions stable across scenarios (1920x1080-en)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "topology draws only data relationships (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"drawn\":191,\"data\":191,\"foreign\":0}"
+    },
+    {
+      "name": "incident affected-asset status matches data (1920x1080-en)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "group member counts shown consistently (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"total\":64,\"reporting\":0}"
+    },
+    {
+      "name": "incident severity independent of asset health (1920x1080-en)",
+      "pass": true,
+      "detail": "{\"severity\":\"critical\",\"firewall\":\"healthy\"}"
+    },
+    {
+      "name": "infrastructure labels stable and non-overlapping (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"moving\":[],\"overlaps\":0}"
+    },
+    {
+      "name": "single language + direction (1920x1080-ar infrastructure)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "single language + direction (1920x1080-ar topology)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "navigation: only Dashboard active (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"active\":[\"dashboard\"],\"current\":[\"dashboard\"]}"
+    },
+    {
+      "name": "scenario normal (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario dbOutage (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":64.5,\"responseMs\":890,\"utilization\":47} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serverFailure (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":94.6,\"responseMs\":340,\"utilization\":43} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario networkDisconnect (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":96.1,\"responseMs\":520,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario highLatency (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":640,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario appOutage (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":55,\"responseMs\":1200,\"utilization\":55} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario cyberThreat (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":155,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario serviceDegradation (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":97.3,\"responseMs\":480,\"utilization\":42} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario threatBlocked (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 4/4 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "scenario recovery (1920x1080-ar)",
+      "pass": true,
+      "detail": "alerts 2/2 complete, clipped 0, KPI {\"availability\":98.9,\"responseMs\":132,\"utilization\":39} mismatches none, labels ok, groups ok"
+    },
+    {
+      "name": "infra asset panel does not obscure selection (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":340,\"overflow\":\"auto\",\"hidden\":[]}"
+    },
+    {
+      "name": "details panel responsive + independently scrollable (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"open\":true,\"mode\":\"asset\",\"width\":340,\"overflow\":\"auto\"}"
+    },
+    {
+      "name": "infra framing restored on panel close (1920x1080-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology asset panel does not obscure selection (1920x1080-ar)",
+      "pass": true,
+      "detail": "hidden none"
+    },
+    {
+      "name": "topology framing restored on panel close (1920x1080-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "topology framing does not drift across quick re-selections (1920x1080-ar)",
+      "pass": true,
+      "detail": "Δ 0.000"
+    },
+    {
+      "name": "incident focus scn-db in topology (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-db in infrastructure (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in topology (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "incident focus scn-cyber in infrastructure (1920x1080-ar)",
+      "pass": true,
+      "detail": "{\"covered\":[],\"outside\":[],\"overlay\":1,\"expectOverlay\":true,\"zoomOk\":true,\"dupHeadings\":false,\"redundant\":false,\"stickyOk\":true,\"scrolls\":true}"
+    },
+    {
+      "name": "single language + direction (1920x1080-ar incident panel)",
+      "pass": true,
+      "detail": "{\"mixed\":[],\"titles\":[],\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "performance": {
+    "1440x900-en": [
+      {
+        "label": "infrastructure",
+        "fps": 60,
+        "renderCpuMs": 1.8
+      },
+      {
+        "label": "topology",
+        "fps": 60,
+        "renderCpuMs": 0.7
+      }
+    ],
+    "1920x1080-en": [
+      {
+        "label": "infrastructure",
+        "fps": 60,
+        "renderCpuMs": 3
+      },
+      {
+        "label": "topology",
+        "fps": 60,
+        "renderCpuMs": 0.9
+      }
+    ]
+  },
+  "alertsVisible": {
+    "1440x900-en": {
+      "normal": "4/4",
+      "dbOutage": "4/4",
+      "serverFailure": "4/4",
+      "networkDisconnect": "4/4",
+      "highLatency": "4/4",
+      "appOutage": "4/4",
+      "cyberThreat": "4/4",
+      "serviceDegradation": "4/4",
+      "threatBlocked": "4/4",
+      "recovery": "2/2"
+    },
+    "1440x900-ar": {
+      "normal": "4/4",
+      "dbOutage": "4/4",
+      "serverFailure": "4/4",
+      "networkDisconnect": "4/4",
+      "highLatency": "4/4",
+      "appOutage": "4/4",
+      "cyberThreat": "4/4",
+      "serviceDegradation": "4/4",
+      "threatBlocked": "4/4",
+      "recovery": "2/2"
+    },
+    "1920x1080-en": {
+      "normal": "4/4",
+      "dbOutage": "4/4",
+      "serverFailure": "4/4",
+      "networkDisconnect": "4/4",
+      "highLatency": "4/4",
+      "appOutage": "4/4",
+      "cyberThreat": "4/4",
+      "serviceDegradation": "4/4",
+      "threatBlocked": "4/4",
+      "recovery": "2/2"
+    },
+    "1920x1080-ar": {
+      "normal": "4/4",
+      "dbOutage": "4/4",
+      "serverFailure": "4/4",
+      "networkDisconnect": "4/4",
+      "highLatency": "4/4",
+      "appOutage": "4/4",
+      "cyberThreat": "4/4",
+      "serviceDegradation": "4/4",
+      "threatBlocked": "4/4",
+      "recovery": "2/2"
+    }
+  },
+  "screenshots": [
+    "validation/screenshots/phase03/1440x900-en-01-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-en-02-topology.png",
+    "validation/screenshots/phase03/1440x900-en-03-kpi-application-outage.png",
+    "validation/screenshots/phase03/1440x900-en-asset-panel-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-en-asset-panel-topology.png",
+    "validation/screenshots/phase03/1440x900-en-incident-scn-db-topology.png",
+    "validation/screenshots/phase03/1440x900-en-incident-scn-db-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-en-incident-scn-cyber-topology.png",
+    "validation/screenshots/phase03/1440x900-en-incident-scn-cyber-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-ar-01-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-ar-02-topology.png",
+    "validation/screenshots/phase03/1440x900-ar-03-kpi-application-outage.png",
+    "validation/screenshots/phase03/1440x900-ar-asset-panel-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-ar-asset-panel-topology.png",
+    "validation/screenshots/phase03/1440x900-ar-incident-scn-db-topology.png",
+    "validation/screenshots/phase03/1440x900-ar-incident-scn-db-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-ar-incident-scn-cyber-topology.png",
+    "validation/screenshots/phase03/1440x900-ar-incident-scn-cyber-infrastructure.png",
+    "validation/screenshots/phase03/1440x900-ar-04-incident-panel.png",
+    "validation/screenshots/phase03/1920x1080-en-01-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-en-02-topology.png",
+    "validation/screenshots/phase03/1920x1080-en-03-kpi-application-outage.png",
+    "validation/screenshots/phase03/1920x1080-en-asset-panel-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-en-asset-panel-topology.png",
+    "validation/screenshots/phase03/1920x1080-en-incident-scn-db-topology.png",
+    "validation/screenshots/phase03/1920x1080-en-incident-scn-db-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-en-incident-scn-cyber-topology.png",
+    "validation/screenshots/phase03/1920x1080-en-incident-scn-cyber-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-ar-01-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-ar-02-topology.png",
+    "validation/screenshots/phase03/1920x1080-ar-03-kpi-application-outage.png",
+    "validation/screenshots/phase03/1920x1080-ar-asset-panel-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-ar-asset-panel-topology.png",
+    "validation/screenshots/phase03/1920x1080-ar-incident-scn-db-topology.png",
+    "validation/screenshots/phase03/1920x1080-ar-incident-scn-db-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-ar-incident-scn-cyber-topology.png",
+    "validation/screenshots/phase03/1920x1080-ar-incident-scn-cyber-infrastructure.png",
+    "validation/screenshots/phase03/1920x1080-ar-04-incident-panel.png"
+  ]
+}

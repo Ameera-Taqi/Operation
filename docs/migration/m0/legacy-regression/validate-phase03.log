@@ -1,0 +1,114 @@
+PASS  infrastructure labels stable and non-overlapping (1440x900-en) — {"moving":[],"overlaps":0}
+PASS  single language + direction (1440x900-en infrastructure) — {"mixed":[],"titles":[],"dir":"ltr"}
+PASS  single language + direction (1440x900-en topology) — {"mixed":[],"titles":[],"dir":"ltr"}
+PASS  navigation: only Dashboard active (1440x900-en) — {"active":["dashboard"],"current":["dashboard"]}
+PASS  scenario normal (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario dbOutage (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":64.5,"responseMs":890,"utilization":47} mismatches none, labels ok, groups ok
+PASS  scenario serverFailure (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":94.6,"responseMs":340,"utilization":43} mismatches none, labels ok, groups ok
+PASS  scenario networkDisconnect (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":96.1,"responseMs":520,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario highLatency (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":640,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario appOutage (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":55,"responseMs":1200,"utilization":55} mismatches none, labels ok, groups ok
+PASS  scenario cyberThreat (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":155,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario serviceDegradation (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":97.3,"responseMs":480,"utilization":42} mismatches none, labels ok, groups ok
+PASS  scenario threatBlocked (1440x900-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario recovery (1440x900-en) — alerts 2/2 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  infra asset panel does not obscure selection (1440x900-en) — {"open":true,"mode":"asset","width":273,"overflow":"auto","hidden":[]}
+PASS  details panel responsive + independently scrollable (1440x900-en) — {"open":true,"mode":"asset","width":273,"overflow":"auto"}
+PASS  infra framing restored on panel close (1440x900-en) — Δ 0.000
+PASS  topology asset panel does not obscure selection (1440x900-en) — hidden none
+PASS  topology framing restored on panel close (1440x900-en) — Δ 0.000
+PASS  topology framing does not drift across quick re-selections (1440x900-en) — Δ 0.000
+PASS  incident focus scn-db in topology (1440x900-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-db in infrastructure (1440x900-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in topology (1440x900-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in infrastructure (1440x900-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  topology node positions stable across scenarios (1440x900-en)
+PASS  topology draws only data relationships (1440x900-en) — {"drawn":191,"data":191,"foreign":0}
+PASS  incident affected-asset status matches data (1440x900-en) — []
+PASS  group member counts shown consistently (1440x900-en) — {"total":64,"reporting":0}
+PASS  incident severity independent of asset health (1440x900-en) — {"severity":"critical","firewall":"healthy"}
+PASS  infrastructure labels stable and non-overlapping (1440x900-ar) — {"moving":[],"overlaps":0}
+PASS  single language + direction (1440x900-ar infrastructure) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  single language + direction (1440x900-ar topology) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  navigation: only Dashboard active (1440x900-ar) — {"active":["dashboard"],"current":["dashboard"]}
+PASS  scenario normal (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario dbOutage (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":64.5,"responseMs":890,"utilization":47} mismatches none, labels ok, groups ok
+PASS  scenario serverFailure (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":94.6,"responseMs":340,"utilization":43} mismatches none, labels ok, groups ok
+PASS  scenario networkDisconnect (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":96.1,"responseMs":520,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario highLatency (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":640,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario appOutage (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":55,"responseMs":1200,"utilization":55} mismatches none, labels ok, groups ok
+PASS  scenario cyberThreat (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":155,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario serviceDegradation (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":97.3,"responseMs":480,"utilization":42} mismatches none, labels ok, groups ok
+PASS  scenario threatBlocked (1440x900-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario recovery (1440x900-ar) — alerts 2/2 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  infra asset panel does not obscure selection (1440x900-ar) — {"open":true,"mode":"asset","width":273,"overflow":"auto","hidden":[]}
+PASS  details panel responsive + independently scrollable (1440x900-ar) — {"open":true,"mode":"asset","width":273,"overflow":"auto"}
+PASS  infra framing restored on panel close (1440x900-ar) — Δ 0.000
+PASS  topology asset panel does not obscure selection (1440x900-ar) — hidden none
+PASS  topology framing restored on panel close (1440x900-ar) — Δ 0.000
+PASS  topology framing does not drift across quick re-selections (1440x900-ar) — Δ 0.000
+PASS  incident focus scn-db in topology (1440x900-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-db in infrastructure (1440x900-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in topology (1440x900-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in infrastructure (1440x900-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  single language + direction (1440x900-ar incident panel) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  infrastructure labels stable and non-overlapping (1920x1080-en) — {"moving":[],"overlaps":0}
+PASS  single language + direction (1920x1080-en infrastructure) — {"mixed":[],"titles":[],"dir":"ltr"}
+PASS  single language + direction (1920x1080-en topology) — {"mixed":[],"titles":[],"dir":"ltr"}
+PASS  navigation: only Dashboard active (1920x1080-en) — {"active":["dashboard"],"current":["dashboard"]}
+PASS  scenario normal (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario dbOutage (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":64.5,"responseMs":890,"utilization":47} mismatches none, labels ok, groups ok
+PASS  scenario serverFailure (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":94.6,"responseMs":340,"utilization":43} mismatches none, labels ok, groups ok
+PASS  scenario networkDisconnect (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":96.1,"responseMs":520,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario highLatency (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":640,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario appOutage (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":55,"responseMs":1200,"utilization":55} mismatches none, labels ok, groups ok
+PASS  scenario cyberThreat (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":155,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario serviceDegradation (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":97.3,"responseMs":480,"utilization":42} mismatches none, labels ok, groups ok
+PASS  scenario threatBlocked (1920x1080-en) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario recovery (1920x1080-en) — alerts 2/2 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  infra asset panel does not obscure selection (1920x1080-en) — {"open":true,"mode":"asset","width":340,"overflow":"auto","hidden":[]}
+PASS  details panel responsive + independently scrollable (1920x1080-en) — {"open":true,"mode":"asset","width":340,"overflow":"auto"}
+PASS  infra framing restored on panel close (1920x1080-en) — Δ 0.000
+PASS  topology asset panel does not obscure selection (1920x1080-en) — hidden none
+PASS  topology framing restored on panel close (1920x1080-en) — Δ 0.000
+PASS  topology framing does not drift across quick re-selections (1920x1080-en) — Δ 0.000
+PASS  incident focus scn-db in topology (1920x1080-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-db in infrastructure (1920x1080-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in topology (1920x1080-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in infrastructure (1920x1080-en) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  topology node positions stable across scenarios (1920x1080-en)
+PASS  topology draws only data relationships (1920x1080-en) — {"drawn":191,"data":191,"foreign":0}
+PASS  incident affected-asset status matches data (1920x1080-en) — []
+PASS  group member counts shown consistently (1920x1080-en) — {"total":64,"reporting":0}
+PASS  incident severity independent of asset health (1920x1080-en) — {"severity":"critical","firewall":"healthy"}
+PASS  infrastructure labels stable and non-overlapping (1920x1080-ar) — {"moving":[],"overlaps":0}
+PASS  single language + direction (1920x1080-ar infrastructure) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  single language + direction (1920x1080-ar topology) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  navigation: only Dashboard active (1920x1080-ar) — {"active":["dashboard"],"current":["dashboard"]}
+PASS  scenario normal (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario dbOutage (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":64.5,"responseMs":890,"utilization":47} mismatches none, labels ok, groups ok
+PASS  scenario serverFailure (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":94.6,"responseMs":340,"utilization":43} mismatches none, labels ok, groups ok
+PASS  scenario networkDisconnect (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":96.1,"responseMs":520,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario highLatency (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":640,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario appOutage (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":55,"responseMs":1200,"utilization":55} mismatches none, labels ok, groups ok
+PASS  scenario cyberThreat (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":155,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario serviceDegradation (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":97.3,"responseMs":480,"utilization":42} mismatches none, labels ok, groups ok
+PASS  scenario threatBlocked (1920x1080-ar) — alerts 4/4 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  scenario recovery (1920x1080-ar) — alerts 2/2 complete, clipped 0, KPI {"availability":98.9,"responseMs":132,"utilization":39} mismatches none, labels ok, groups ok
+PASS  infra asset panel does not obscure selection (1920x1080-ar) — {"open":true,"mode":"asset","width":340,"overflow":"auto","hidden":[]}
+PASS  details panel responsive + independently scrollable (1920x1080-ar) — {"open":true,"mode":"asset","width":340,"overflow":"auto"}
+PASS  infra framing restored on panel close (1920x1080-ar) — Δ 0.000
+PASS  topology asset panel does not obscure selection (1920x1080-ar) — hidden none
+PASS  topology framing restored on panel close (1920x1080-ar) — Δ 0.000
+PASS  topology framing does not drift across quick re-selections (1920x1080-ar) — Δ 0.000
+PASS  incident focus scn-db in topology (1920x1080-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-db in infrastructure (1920x1080-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in topology (1920x1080-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  incident focus scn-cyber in infrastructure (1920x1080-ar) — {"covered":[],"outside":[],"overlay":1,"expectOverlay":true,"zoomOk":true,"dupHeadings":false,"redundant":false,"stickyOk":true,"scrolls":true}
+PASS  single language + direction (1920x1080-ar incident panel) — {"mixed":[],"titles":[],"dir":"rtl"}
+PASS  no console errors
+
+109/109 checks passed
+alerts fully visible {"1440x900-en":{"normal":"4/4","dbOutage":"4/4","serverFailure":"4/4","networkDisconnect":"4/4","highLatency":"4/4","appOutage":"4/4","cyberThreat":"4/4","serviceDegradation":"4/4","threatBlocked":"4/4","recovery":"2/2"},"1440x900-ar":{"normal":"4/4","dbOutage":"4/4","serverFailure":"4/4","networkDisconnect":"4/4","highLatency":"4/4","appOutage":"4/4","cyberThreat":"4/4","serviceDegradation":"4/4","threatBlocked":"4/4","recovery":"2/2"},"1920x1080-en":{"normal":"4/4","dbOutage":"4/4","serverFailure":"4/4","networkDisconnect":"4/4","highLatency":"4/4","appOutage":"4/4","cyberThreat":"4/4","serviceDegradation":"4/4","threatBlocked":"4/4","recovery":"2/2"},"1920x1080-ar":{"normal":"4/4","dbOutage":"4/4","serverFailure":"4/4","networkDisconnect":"4/4","highLatency":"4/4","appOutage":"4/4","cyberThreat":"4/4","serviceDegradation":"4/4","threatBlocked":"4/4","recovery":"2/2"}}
+perf 1440x900-en [{"label":"infrastructure","fps":60,"renderCpuMs":1.8},{"label":"topology","fps":60,"renderCpuMs":0.7}]
+perf 1920x1080-en [{"label":"infrastructure","fps":60,"renderCpuMs":3},{"label":"topology","fps":60,"renderCpuMs":0.9}]
