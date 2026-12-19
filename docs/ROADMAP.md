@@ -1,11 +1,9 @@
 # Roadmap
 
-Status as of 2026-12-19 (after relocation to `~/Developer/Operation`).
-
-The written migration plan and the owner's "revised migration roadmap" are **not available** (see
-`docs/PROJECT-CONTEXT.md` → Unrecoverable context). This file therefore records only what is
-evidenced; placeholders mark what the owner must re-supply. Nothing here should be read as a newly
-invented plan.
+Approved by the owner on 2026-12-19 (M1 corrective-action authorization). It replaces the earlier
+evidence-only roadmap and is the governing plan for Phase 04. **Each milestone requires explicit
+owner approval before the next one starts.** Functional parity with `legacy/` is mandatory;
+pixel-for-pixel reproduction of the legacy dashboard is not required.
 
 ## Completed prototype phases (`legacy/`)
 
@@ -16,42 +14,67 @@ invented plan.
 | Phase 03 | Dashboard final refinement (framing, KPI thresholds, alerts density, RTL, navigation, data integrity) | `validate-phase03.mjs` 109/109 |
 | UI pass | Flaticon UIcons, infrastructure asset rail, label icon badges (logic unchanged) | Included in the M0 baseline and regressions |
 
-Visual approval of the final dashboard: **not recorded**. Internal pages remain blocked until the
-dashboard receives explicit approval.
+Visual approval of the legacy dashboard: **not recorded**. Under the approved vision the legacy app
+is the functional reference, not the final visual design.
 
 ## Phase 04 — Angular migration
 
-| Milestone | Status | Evidence / notes |
+| Milestone | Scope | Status |
 |---|---|---|
-| **M0 — Safety baseline** | **Complete; approved by the owner on 2026-12-19** ("I approve the completed M0 safety baseline based on the reported integrity checks and regression results.") | Git repo (commits `e1adf4a`, `9cb1ee2`, `c7916a8`), annotated tag `baseline/pre-angular`, archive + 540-file manifest, `tools/backup/`, `docs/migration/m0/`, `docs/migration/PATH-MAP.md`. Pre-move regression all green; post-move rerun green after one load-related retry. |
-| Relocation (inserted by the owner before M1) | **Complete — awaiting owner approval** | `docs/migration/relocation/RELOCATION-REPORT.md` |
-| **M1** | **Incomplete — paused by the owner** ("do not resume M1 yet") | Uncommitted scaffold at the root (`angular.json`, `package.json`, `src/`, `public/`, `tsconfig*`, `.vscode/`, `.editorconfig`, `.npmrc`, `.prettierrc`). Dependencies not installed; no root lockfile; scaffold not committed; `src/app/app.html` is still the CLI placeholder. The full M1 scope/acceptance criteria are in the unavailable plan; `PATH-MAP.md` states the root `node_modules/` is "installed in M1". |
-| **M2** | Not started — owner instruction: "Do not continue M1 or begin M2." | Scope unknown (unavailable plan). |
-| **Design System approval milestone** | Named by the owner (2026-12-19) as part of the revised roadmap | **Position, scope and approval criteria not recoverable.** To be re-supplied. |
-| Later milestones | Unknown | To be re-supplied with the revised roadmap. |
+| **M0 — Safety baseline and backup** | Git baseline, tag, archive, checksum manifest, legacy reorganisation | **Completed and approved** (2026-12-19) |
+| **Workspace relocation** | `~/Desktop/Operation` → `~/Developer/Operation` with verification | **Completed** (`docs/migration/relocation/RELOCATION-REPORT.md`) |
+| **M1 — Angular Foundation** | See [M1 acceptance criteria](#m1--angular-foundation-acceptance-criteria) | **Corrective actions complete — awaiting owner approval** |
+| **M2 — Domain and Simulation Migration** | See [M2 scope](#m2--domain-and-simulation-migration-scope) | Not started (requires M1 approval) |
+| **M3 — Providers, State and Localization** | Replaceable monitoring provider interface; RxJS provider; Angular Signals stores; Arabic RTL and English LTR; single selected language; translation parity | Not started |
+| **M3.5 — Design System and Visual Architecture Approval** | Original approved visual references (Design 02 / Design 03 images); design tokens; typography; colour palette; layout and spacing; navigation; cards and charts; Three.js visual direction; lighting and materials; motion and animation; responsive layouts; Arabic and English layouts; **explicit visual approval before implementation** | Not started; owner to provide the original images before this milestone |
+| **M4 — New Dashboard Shell and Widgets** | — | Not started |
+| **M5 — ECharts Integration** | In-house directive over tree-shaken `echarts/core` | Not started |
+| **M6 — Immersive Three.js Integration** | Existing GLB assets, unchanged | Not started |
+| **M7 — Interaction and Functional Parity** | — | Not started |
+| **M8 — Full Validation and Performance Testing** | — | Not started |
+| **M9 — Final Cutover** | — | Not started |
 
-The questionnaire's approval option "Approved: start with M0 and M1, then stop for review" shows
-the original plan intended a review stop after M1.
+### M1 — Angular Foundation: acceptance criteria
 
-## Remaining tasks (in order of dependency)
+Criteria as approved by the owner; status as of the M1 corrective actions (2026-12-19).
 
-1. Owner approves the relocation (this hand-over).
-2. Owner re-supplies: the revised roadmap, the M1/M2 definitions, the Design System approval
-   milestone, the "changes" to the migration plan, and which files are "Design 02" / "Design 03".
-3. Decide whether to commit `docs/` context files and relocation records (currently uncommitted).
-4. Resume M1 only on explicit instruction: commit scaffold, install root dependencies (needs disk
-   space, see risks), produce lockfile, verify `ng build` / `ng test`, keep `legacy/` regression green.
-5. Dashboard explicit visual approval before any internal page work.
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | Compatible pinned dependencies | Met | 21 direct dependencies pinned exactly; `package.json` = lockfile = installed; all required peer ranges satisfied (`npm ls` exit 0) |
+| 2 | Reproducible dependency configuration | Met (dry-run) | `.npmrc` `legacy-peer-deps=true`; `npm ci --dry-run` succeeds; lockfile regenerated from scratch is byte-identical (SHA-256 `d5de6fc1…`). A real clean `npm ci` was **not** run (no reinstall authorized) |
+| 3 | Strict TypeScript | Met | `strict` + `strictTemplates` etc.; `tsc --noEmit` 0 errors for app, spec and e2e configs |
+| 4 | Standalone components | Met | No NgModules; `bootstrapApplication` |
+| 5 | Zoneless change detection | Met | No `zone.js` installed or bundled; `Zone` undefined in unit and E2E tests |
+| 6 | SCSS foundation | Met | `src/styles.scss` → `src/styles/_base.scss`; component SCSS; tokens deferred to M3.5 |
+| 7 | Modular directory structure | Met | `src/app/{core,shared,visualization,features}`, `src/styles/`, `public/assets/{models,images,i18n}`, `e2e/` (see `docs/ARCHITECTURE.md`) |
+| 8 | Development and production builds | Met | Both green; production initial bundle 187.7 kB raw / 51.3 kB transfer (budget 500 kB) |
+| 9 | Unit and E2E testing foundation | Met | Vitest 3/3; Playwright smoke 1/1 (`npm run e2e`) |
+| 10 | Updated project documentation | Met | This file, `PROJECT-CONTEXT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `HANDOVER.md` |
+| 11 | Validated Git commits | Met | See `docs/HANDOVER.md` → Git |
+
+Evidence: `docs/migration/m1/`.
+
+### M2 — Domain and Simulation Migration: scope
+
+- Typed domain models.
+- Existing mock data.
+- All ten simulation scenarios.
+- Monitoring-state derivation.
+- Selectors and KPI thresholds.
+- Golden snapshot parity tests against the legacy implementation.
+- No dashboard redesign.
 
 ## Known risks
 
 | Risk | Detail | Mitigation |
 |---|---|---|
-| Disk space | Volume ~99 % used; ≈3.8 GB free after the copy. Root `npm install` for Angular 21 + Playwright + ECharts + Three is estimated at 0.5–1 GB, plus Playwright browsers if not already cached. | Free space before M1; original Desktop copy (≈0.4 GB) can be removed by the owner once the relocation is approved. |
-| Lost planning context | Migration plan, roadmap, Design System milestone, Design 02/03 unavailable. | Do not proceed on assumptions; owner to re-supply. |
-| Two copies of the project | `~/Desktop/Operation` (original, iCloud) and `~/Developer/Operation` (working copy) can drift. | Work only in `~/Developer/Operation`; deletion of the original is the owner's manual decision. |
-| Cursor history tied to old path | Chats/transcripts remain under the Desktop workspace. | This `docs/` set; old workspace stays openable read-only. |
+| Disk space | Data volume 98 % used, ≈ 4.2 GB free after the M1 install. | No further downloads without approval; free space before M3.5–M6 (assets, browsers). The original Desktop copy (≈ 0.4 GB) can be removed by the owner. |
+| Playwright browsers | No browser in the standard Playwright cache. E2E currently uses an existing compatible Chromium via `PLAYWRIGHT_BROWSERS_PATH` (a temporary cache path) or the installed Google Chrome via `OMC_E2E_CHANNEL=chrome`. | Owner to approve `npx playwright install chromium` into the standard cache when disk allows. |
+| npm peer-resolver workaround | `legacy-peer-deps=true` disables automatic peer installation. | Removal criteria in `docs/DECISIONS.md` D-M1-02. |
+| Dev-tooling vulnerabilities | 16 (15 moderate, 1 high) in Angular CLI/build tooling; production 0. | Accepted with monitoring, D-M1-03. |
+| Missing visual originals | Design 02 / Design 03 images not yet in the project. | Owner provides them before M3.5; no substitutes. |
+| Two copies of the project | `~/Desktop/Operation` (original, iCloud) and `~/Developer/Operation` (working copy) can drift. | Work only in `~/Developer/Operation`; deleting the original is the owner's decision. |
 | CDN dependency of legacy | Three.js loads from CDN; offline runs fail. | Angular target bundles `three` 0.170.0 locally. |
-| Regression flakiness under load | Post-move `capture-i18n` / `validate-phase03` timed out once at high system load and passed on retry. | Rerun on a quiet machine; record load average. |
-| Node version | Node 22.21.0 blocks Angular 22 (needs ≥ 22.22.3). | Decision recorded: Angular 21.2 now, 22 later. |
+| Regression flakiness under load | Legacy `capture-i18n` / `validate-phase03` have timed out at high system load. | Run on a quiet machine; record load average; run copies of the scripts outside the repo so tracked screenshots are not overwritten (D-M1-07). |
+| Node version | Node 22.21.0 blocks Angular 22 (needs ≥ 22.22.3). | Angular 21.2 now; no Angular/Node/npm upgrades without approval. |
 | Simulated data | Must never be presented as live. | Simulation badge and `isSimulated` flag preserved. |

@@ -1,0 +1,27 @@
+
+> operations-monitoring-center@0.4.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.07 kB | 
+spec-app-app.js      | spec-app-app      |   3.29 kB | 
+init-testbed.js      | init-testbed      |   1.21 kB | 
+vitest-mock-patch.js | vitest-mock-patch | 974 bytes | 
+styles.css           | styles            | 222 bytes | 
+
+                     | Initial total     |   9.77 kB
+
+Application bundle generation complete. [0.716 seconds] - 2026-12-19T20:11:11.316Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:11:11
+   Duration  729ms (transform 40ms, setup 137ms, import 32ms, tests 30ms, environment 446ms)
+
+exit=0

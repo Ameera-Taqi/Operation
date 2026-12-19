@@ -3,8 +3,9 @@
 Two applications share this repository root:
 
 1. `legacy/` — the working prototype (functional and visual reference for the migration).
-2. Root Angular workspace (`angular.json`, `package.json`, `src/`, `public/`, `tsconfig*.json`) —
-   the Phase 04 migration target, currently an **uncommitted, uninstalled scaffold** (M1 paused).
+2. Root Angular workspace (`angular.json`, `package.json`, `src/`, `public/`, `e2e/`,
+   `tsconfig*.json`) — the Phase 04 migration target: the **M1 Angular foundation** (committed,
+   dependencies installed, no domain logic or design yet).
 
 ## Repository layout
 
@@ -13,9 +14,9 @@ Two applications share this repository root:
 | `legacy/` | Prototype app: `index.html`, `scripts/`, `styles/`, `assets/models/` (served GLBs), `vendor/uicons/`, `references/`, `validation/`, `serve.json`, `README.md`, `DESIGN-SPEC.md`. `node_modules/` (Playwright 1.66.0, serve-handler) on disk only. | tracked (except `node_modules/`) |
 | `blender/` | Blender sources and outputs: `library/` (11 `.blend`, 11 `.glb`, metadata, renders, showcase, `build.py`, `composition.py`, `lib/`, `assets/`), `assets/data_center/`, `scripts/`, `pipeline/`, `exports/`, `renders/`. | tracked (except `.blend1`, `__pycache__`) |
 | `backups/` | M0 archive `omc-baseline-2026-12-19.tar.gz` (on disk only) + `.sha256`, `.files.sha256` (540 entries, `prototype/…` paths), restore-check log. | manifests tracked, archive ignored |
-| `docs/` | This context set, `design-references/`, `migration/` (M0 evidence, `PATH-MAP.md`, `relocation/`). | context docs + relocation records currently uncommitted |
+| `docs/` | This context set, `design-references/`, `migration/` (M0 evidence, `PATH-MAP.md`, `relocation/`, `m1/`). | tracked |
 | `tools/backup/` | `verify-backup.sh`, `smoke-restored.mjs`. | tracked |
-| Root Angular files | `angular.json`, `package.json`, `src/`, `public/`, `tsconfig*.json`, `.editorconfig`, `.npmrc`, `.prettierrc`, `.vscode/` | **untracked** (M1 scaffold) |
+| Root Angular files | `angular.json`, `package.json`, `package-lock.json`, `src/`, `public/`, `e2e/`, `playwright.config.ts`, `tsconfig*.json`, `.editorconfig`, `.npmrc`, `.prettierrc`, `.vscode/` | tracked (M1); `node_modules/`, `dist/`, `.angular/`, `test-results/` ignored |
 
 ## Legacy prototype (`legacy/`)
 
@@ -65,36 +66,98 @@ Selected option labels, verbatim:
 | "How should ECharts be integrated?" | "A small in-house directive using tree-shaken echarts/core, with fewer dependencies" (rejected alternative: the `ngx-echarts` 21 wrapper) |
 | "Do you approve the migration plan?" | "Not yet: I have changes to the plan" (alternative was "Approved: start with M0 and M1, then stop for review"). The requested changes were never recorded. |
 
-### Observed in the uncommitted scaffold (not separately approved)
+### Angular foundation (M1)
 
-These values come from the files written during M1; they are facts about the scaffold, not
-decisions recovered from the plan.
+Toolchain: Node 22.21.0, npm 10.9.4 (`packageManager`), engines `^20.19 || ^22.12 || >=24`.
+No Angular, Node or npm upgrade before an explicit decision (D-M1-01).
 
-- `package.json` `operations-monitoring-center` v0.4.0, exact pins (`.npmrc`: `save-exact=true`,
-  `engine-strict=true`), `packageManager: npm@10.9.4`, engines `^20.19 || ^22.12 || >=24`.
-- Runtime: `@angular/*` 21.2.28, `@ngx-translate/core` + `http-loader` 18.2.0, `echarts` 6.1.0,
-  `three` 0.170.0 (same as legacy), `rxjs` 7.8.2, `tslib` 2.8.1.
-- Dev: `@angular/build` + `@angular/cli` 21.2.34, `typescript` 5.9.3, `vitest` 4.1.12 + `jsdom`
-  28.1.0 (unit tests via `@angular/build:unit-test`), `@playwright/test` 1.66.0, `@types/three`,
-  `prettier` 3.10.3.
-- `angular.json`: application builder, SCSS, component prefix `omc`, production budgets 500 kB /
-  1 MB initial, 4/8 kB per component style.
-- `src/`: default standalone bootstrap (`App` with `RouterOutlet`, empty `routes`,
-  `provideBrowserGlobalErrorListeners`, no zone provider), CLI placeholder template.
-- Root scripts: `start`, `build`, `test`, `e2e`, `legacy:start`, `legacy:validate`, `backup:verify`.
-- No root `package-lock.json` and no root `node_modules/` exist.
+| Package | Version | Kind |
+|---|---|---|
+| `@angular/common`, `compiler`, `core`, `forms`, `platform-browser`, `router` | 21.2.28 | runtime |
+| `@ngx-translate/core`, `@ngx-translate/http-loader` | 18.2.0 | runtime (not used yet) |
+| `echarts` | 6.1.0 | runtime (not used yet; M5) |
+| `three` | 0.170.0 (same as legacy) | runtime (not used yet; M6) |
+| `rxjs` / `tslib` | 7.8.2 / 2.8.1 | runtime |
+| `@angular/build`, `@angular/cli` | 21.2.34 | dev |
+| `@angular/compiler-cli` | 21.2.28 | dev |
+| `typescript` | 5.9.3 | dev |
+| `vitest` + `jsdom` | 4.1.12 + 28.1.0 | dev (unit tests via `@angular/build:unit-test`) |
+| `@playwright/test` | 1.66.0 | dev (E2E) |
+| `@types/three`, `prettier` | 0.170.0, 3.10.3 | dev |
 
-### Not recoverable
+All pins are exact (`.npmrc` `save-exact=true`, `engine-strict=true`); `package-lock.json`
+(lockfileVersion 3, 588 packages) is committed. `.npmrc` also sets `legacy-peer-deps=true`
+temporarily (D-M1-02).
 
-The approved target architecture beyond the above (module/feature boundaries, state management,
-how the Three.js scenes, data provider and translations are ported, Design System structure) was
-defined in the migration plan, which is not available. See `docs/PROJECT-CONTEXT.md`.
+Configuration:
+
+- **TypeScript:** `strict`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
+  `noImplicitReturns`, `noFallthroughCasesInSwitch`, `isolatedModules`; Angular `strictTemplates`,
+  `strictInjectionParameters`, `strictInputAccessModifiers`. Three projects: `tsconfig.app.json`,
+  `tsconfig.spec.json`, `e2e/tsconfig.json`.
+- **Bootstrap:** standalone `bootstrapApplication(App, appConfig)`; providers
+  `provideBrowserGlobalErrorListeners()` and `provideRouter(routes)` (no routes yet). No NgModules.
+- **Change detection:** zoneless (Angular 21 default; `zone.js` not installed, no polyfills); root
+  component uses `OnPush`.
+- **Styles:** SCSS; global entry `src/styles.scss` → `src/styles/_base.scss` (neutral defaults
+  only); component prefix `omc`.
+- **Build:** `@angular/build:application`; production budgets 500 kB / 1 MB initial, 4 / 8 kB per
+  component style; `public/` copied to the output except `README.md` and `.gitkeep`.
+- **Placeholder:** `App` renders a neutral "Angular foundation (M1)" notice. It is **not** the
+  approved dashboard design.
+
+### Directory structure (M1)
+
+```
+src/
+  main.ts, index.html, styles.scss
+  styles/                 global SCSS partials (_base.scss)
+  app/
+    app.ts|html|scss|spec.ts, app.config.ts, app.routes.ts
+    core/                 models/ domain/ providers/ state/ i18n/ debug/
+    shared/               components/ directives/ pipes/
+    visualization/        engine/ components/ services/
+    features/             dashboard/ infrastructure/ network/ cybersecurity/ alerts/ reports/
+public/
+  favicon.ico
+  assets/                 models/ images/ i18n/
+e2e/                      Playwright tests (*.e2e.ts), tsconfig.json
+playwright.config.ts
+```
+
+Each area has a README (`src/app/README.md`, `core/`, `shared/`, `visualization/`, `features/`,
+`src/styles/`, `public/assets/`) describing its responsibilities, the legacy module it will port
+and its milestone; empty leaf folders hold a `.gitkeep`.
+
+Dependency rules (`src/app/README.md`): `features → visualization, shared, core`;
+`visualization → shared, core`; `shared → core/models`; `core` → nothing outside `core`. Features
+never import each other. `core/models` and `core/domain` stay Angular-free for parity testing.
+
+Planned mapping of legacy modules: `mock-data.js`, `simulation-engine.js`, `monitoring-state.js`,
+`kpi-thresholds.js` → `core/models` + `core/domain` (M2); `data-provider.js` → `core/providers`,
+state → `core/state`, `translations.js` → `core/i18n` + `public/assets/i18n` (M3);
+`infrastructure-view.js`, `network-topology.js`, `asset-factory.js`, `path-overlay.js` →
+`visualization/engine` (M6); GLBs → `public/assets/models` (M6, copied unchanged).
+
+### Testing
+
+| Layer | Tool | Location / pattern | Command |
+|---|---|---|---|
+| Unit | Vitest 4 via `@angular/build:unit-test` (jsdom) | `src/**/*.spec.ts` | `npm test` |
+| E2E | Playwright 1.66 | `e2e/**/*.e2e.ts` (`testDir` + `testMatch` in `playwright.config.ts`) | `npm run e2e` |
+| Legacy regression | Playwright scripts | `legacy/validation/*.mjs` | see `docs/HANDOVER.md` |
+
+The distinct `*.e2e.ts` suffix keeps the two runners from discovering each other's files.
+Playwright starts `ng serve` on `OMC_E2E_PORT` (default 4200) or reuses a running server.
+Browser resolution needs no download when either `PLAYWRIGHT_BROWSERS_PATH` points at an existing
+compatible cache, or `OMC_E2E_CHANNEL=chrome` selects the installed Google Chrome.
+`e2e/node-env.d.ts` types `process.env` so `@types/node` is not needed.
 
 ## Path couplings
 
 - The legacy app loads GLBs only from `legacy/assets/models/`; it never reads `blender/`.
 - `blender/library/run_library.sh` runs the contact-sheet step from the project root and needs
-  `playwright` resolvable from a root `node_modules/` (planned for M1).
+  `playwright` resolvable from the root `node_modules/` (installed in M1; Playwright 1.66.0).
 - `blender/library/showcase/contact_sheet.mjs` writes absolute `file://` image paths when
   regenerated (computed at run time, so correct for wherever it runs); the committed
   `contact_sheet.html` uses relative `../renders/` paths since the relocation.

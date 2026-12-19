@@ -1,0 +1,85 @@
+PASS  layout 1440x900-en infrastructure — {"clipped":0,"outside":0,"overlaps":0,"selectWidth":220,"visibleAlerts":4}
+PASS  single language 1440x900-en infrastructure
+PASS  single language 1440x900-en topology
+PASS  single language 1440x900-en incident panel
+PASS  single language 1440x900-en asset panel
+PASS  consistency normal — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  consistency dbOutage — total 142, dist 142, pct 100, health 93%, overall critical, KPI 64.5/64.5, attacks Δ-37%
+PASS  consistency serverFailure — total 142, dist 142, pct 100, health 96%, overall warning, KPI 94.6/94.6, attacks Δ-37%
+PASS  consistency networkDisconnect — total 142, dist 142, pct 100, health 46%, overall critical, KPI 96.1/96.1, attacks Δ-37%
+PASS  consistency highLatency — total 142, dist 142, pct 100, health 95%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  consistency appOutage — total 142, dist 142, pct 100, health 94%, overall critical, KPI 55/55, attacks Δ-37%
+PASS  consistency cyberThreat — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ28%
+PASS  consistency serviceDegradation — total 142, dist 142, pct 100, health 96%, overall warning, KPI 97.3/97.3, attacks Δ-37%
+PASS  consistency threatBlocked — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-12%
+PASS  consistency recovery — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  alert selection focuses incident — {"focus":"scn-cyber","panel":"incident","chip":true}
+PASS  unrelated infrastructure dimmed, not hidden — dimmed 8, focused 3
+PASS  suspected incident not presented as confirmed — confidence chip shows suspected
+PASS  incident preserved across mode switch (topology) — {"focus":"scn-cyber","mode":"topology","chip":true,"topoFocus":"scn-cyber","dimmed":8}
+PASS  incident preserved switching back (infrastructure) — {"focus":"scn-cyber","dimmed":8}
+PASS  exit focus clears highlighting — {"focus":null,"chip":false,"dimmed":0,"open":false}
+PASS  keyboard: Enter focuses alert, Escape exits — scn-cyber → null
+PASS  asset selection (infrastructure) opens details — Databases | Database
+PASS  device selection (topology) DB-01 — selected DB-01, flags live,simulated
+PASS  device selection (topology) BS-09 — selected BS-09, flags stale,simulated
+PASS  device selection (topology) SVC-04 — selected SVC-04, flags missing,live,simulated
+PASS  reset view restores default camera — moved 7.71, after reset 0.00 [1.11,28.16,21.3] [1.11,28.16,21.3]
+PASS  no resource growth over scenario cycles (1440x900) — {"first":{"geometries":44,"textures":16},"second":{"geometries":44,"textures":16}}
+PASS  only the visible view runs a render loop (1440x900) — {"infra":true,"topo":false}
+PASS  layout 1440x900-ar infrastructure — {"clipped":0,"outside":0,"overlaps":0,"selectWidth":220,"visibleAlerts":4}
+PASS  single language 1440x900-ar infrastructure
+PASS  single language 1440x900-ar topology
+PASS  single language 1440x900-ar incident panel
+PASS  single language 1440x900-ar asset panel
+PASS  layout 1920x1080-en infrastructure — {"clipped":0,"outside":0,"overlaps":0,"selectWidth":220,"visibleAlerts":4}
+PASS  single language 1920x1080-en infrastructure
+PASS  single language 1920x1080-en topology
+PASS  single language 1920x1080-en incident panel
+PASS  single language 1920x1080-en asset panel
+PASS  consistency normal — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  consistency dbOutage — total 142, dist 142, pct 100, health 93%, overall critical, KPI 64.5/64.5, attacks Δ-37%
+PASS  consistency serverFailure — total 142, dist 142, pct 100, health 96%, overall warning, KPI 94.6/94.6, attacks Δ-37%
+PASS  consistency networkDisconnect — total 142, dist 142, pct 100, health 46%, overall critical, KPI 96.1/96.1, attacks Δ-37%
+PASS  consistency highLatency — total 142, dist 142, pct 100, health 95%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  consistency appOutage — total 142, dist 142, pct 100, health 94%, overall critical, KPI 55/55, attacks Δ-37%
+PASS  consistency cyberThreat — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ28%
+PASS  consistency serviceDegradation — total 142, dist 142, pct 100, health 96%, overall warning, KPI 97.3/97.3, attacks Δ-37%
+PASS  consistency threatBlocked — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-12%
+PASS  consistency recovery — total 142, dist 142, pct 100, health 97%, overall warning, KPI 98.9/98.9, attacks Δ-37%
+PASS  alert selection focuses incident — {"focus":"scn-cyber","panel":"incident","chip":true}
+PASS  unrelated infrastructure dimmed, not hidden — dimmed 8, focused 3
+PASS  suspected incident not presented as confirmed — confidence chip shows suspected
+PASS  incident preserved across mode switch (topology) — {"focus":"scn-cyber","mode":"topology","chip":true,"topoFocus":"scn-cyber","dimmed":8}
+PASS  incident preserved switching back (infrastructure) — {"focus":"scn-cyber","dimmed":8}
+PASS  exit focus clears highlighting — {"focus":null,"chip":false,"dimmed":0,"open":false}
+PASS  keyboard: Enter focuses alert, Escape exits — scn-cyber → null
+PASS  asset selection (infrastructure) opens details — Databases | Database
+PASS  device selection (topology) DB-01 — selected DB-01, flags live,simulated
+PASS  device selection (topology) BS-09 — selected BS-09, flags stale,simulated
+PASS  device selection (topology) SVC-04 — selected SVC-04, flags missing,live,simulated
+PASS  reset view restores default camera — moved 6.56, after reset 0.00 [1.12,23.82,18.28] [1.12,23.82,18.28]
+PASS  no resource growth over scenario cycles (1920x1080) — {"first":{"geometries":44,"textures":16},"second":{"geometries":44,"textures":16}}
+PASS  only the visible view runs a render loop (1920x1080) — {"infra":true,"topo":false}
+PASS  layout 1920x1080-ar infrastructure — {"clipped":0,"outside":0,"overlaps":0,"selectWidth":220,"visibleAlerts":4}
+PASS  single language 1920x1080-ar infrastructure
+PASS  single language 1920x1080-ar topology
+PASS  single language 1920x1080-ar incident panel
+PASS  single language 1920x1080-ar asset panel
+PASS  no console errors
+
+69/69 checks passed
+
+Performance 1440x900
+  infrastructure idle: 60 fps, p95 16.8 ms, max 16.8 ms, render CPU 2.5 ms/frame, 726 draw calls, 790909 tris
+  topology idle: 60 fps, p95 16.7 ms, max 16.8 ms, render CPU 0.8 ms/frame, 118 draw calls, 47260 tris
+  topology incident focus: 60 fps, p95 16.8 ms, max 16.8 ms, render CPU 0.8 ms/frame, 76 draw calls, 39336 tris
+  infrastructure after mode round-trip: 60 fps, p95 16.7 ms, max 16.8 ms, render CPU 2.4 ms/frame, 726 draw calls, 790909 tris
+  timings {"scenarioSwitchTopoMs":27.2,"incidentFocusMs":31.1,"selectionMs":33.5}
+
+Performance 1920x1080
+  infrastructure idle: 60 fps, p95 16.7 ms, max 16.8 ms, render CPU 2.5 ms/frame, 726 draw calls, 790909 tris
+  topology idle: 60 fps, p95 16.7 ms, max 16.8 ms, render CPU 0.9 ms/frame, 118 draw calls, 47260 tris
+  topology incident focus: 60 fps, p95 16.8 ms, max 16.8 ms, render CPU 0.8 ms/frame, 74 draw calls, 39270 tris
+  infrastructure after mode round-trip: 60 fps, p95 16.8 ms, max 16.8 ms, render CPU 2.6 ms/frame, 726 draw calls, 790909 tris
+  timings {"scenarioSwitchTopoMs":35.9,"incidentFocusMs":20.2,"selectionMs":33.8}

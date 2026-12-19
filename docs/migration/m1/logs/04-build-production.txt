@@ -1,0 +1,19 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-X5FESZW4.js    | main          | 187.59 kB |                51.12 kB
+styles-TWG7LV7K.css | styles        | 127 bytes |               127 bytes
+
+                    | Initial total | 187.72 kB |                51.25 kB
+
+Application bundle generation complete. [0.975 seconds] - 2026-12-19T20:11:10.222Z
+
+Output location: /tmp/omc-m1-verify/dist-prod
+
+exit=0
+./3rdpartylicenses.txt
+./browser/favicon.ico
+./browser/index.html
+./browser/main-X5FESZW4.js
+./browser/styles-TWG7LV7K.css
+./prerendered-routes.json

@@ -1,0 +1,5 @@
+Sat Dec 19 23:11:04 +03 2026
+/dev/disk3s5   228Gi   195Gi   2.7Gi    99%    2.6M   28M    8%   /System/Volumes/Data
+load { 6.70 6.45 6.31 }
+v22.21.0
+10.9.4

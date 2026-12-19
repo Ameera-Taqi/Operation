@@ -22,8 +22,18 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 - Single active language (AR RTL Cairo / EN LTR Inter); keep acronyms (VPN, IDS/IPS, ERP, IP);
   panel physical positions do not mirror.
 - Validate with Playwright screenshots and inspect them; never claim visual fidelity without it.
-- Relocation-time restrictions (2026-12-19): do not delete the original Desktop project, do not
-  install dependencies, do not resume M1, do not begin M2, do not push to a remote.
+- Relocation-time restrictions (2026-12-19), as amended by the M1 corrective-action authorization
+  (2026-12-19):
+  - Still in force: do not delete or modify the original Desktop project; do not begin M2; do not
+    push to any remote.
+  - **Superseded:** "do not install dependencies" (root dependencies were installed and are now
+    approved to stay; any further reinstall, removal of `node_modules/` or new download still needs
+    approval) and "do not resume M1" (M1 corrective actions authorized).
+- Dependency safety (M1 authorization): no `npm audit fix --force`; no unsafe dependency
+  overrides; no Angular, Node.js or npm upgrades at this stage; no additional dependency or browser
+  downloads without approval; no automatic file deletion.
+- Do not generate replacement visual references or implement visual designs without approval.
+- Each milestone requires explicit owner approval before the next one starts.
 
 ## Decision log
 
@@ -42,11 +52,76 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-19 | Angular migration questionnaire: Angular 21.2 with current Node (22 later); `prototype/` → `legacy/`, `blender/` → root with checksum checks; Git baseline with tag, archive, manifest; in-house ECharts directive over tree-shaken `echarts/core`. Plan approval answer: "Not yet: I have changes to the plan". | Questionnaire (see `ARCHITECTURE.md` for verbatim labels) |
 | 2026-12-19 | M0 safety baseline approved; M1 paused. | Owner message, 21:40 |
 | 2026-12-19 | Relocate project to `~/Developer/Operation` with verification; relative path fixes applied in the copy only (two docs, two symlinks); original preserved. | Owner approval, 22:14 |
+| 2026-12-19 | Product vision: premium, immersive, enterprise-grade operations command center. Legacy prototype = functional reference, not final visual design. Visual direction Design 02 (cinematic 3D dashboard) and Design 03 (holographic topology / cybersecurity); original images to be provided before M3.5. Functional parity mandatory; pixel parity not required. | M1 authorization (see `PROJECT-CONTEXT.md`) |
+| 2026-12-19 | Approved roadmap M0 → M9 including M3.5 Design System and Visual Architecture Approval; each milestone needs explicit approval. | M1 authorization (see `ROADMAP.md`) |
+| 2026-12-19 | M1 technical decisions D-M1-01 … D-M1-07 below. | M1 authorization |
+
+## M1 technical decisions
+
+**D-M1-01 — Toolchain and pins.** Angular 21.2 (runtime 21.2.28, CLI/build 21.2.34), TypeScript
+5.9.3, Node 22.21.0, npm 10.9.4, all dependencies pinned exactly. No Angular, Node or npm upgrade
+at this stage (Angular 22 needs Node ≥ 22.22.3).
+
+**D-M1-02 — Temporary `legacy-peer-deps=true` in `.npmrc`.**
+- Problem: with npm 10.9.4 a lockfile-less `npm install` crashes with `TypeError: Cannot read
+  properties of null (reading 'edgesOut')` in Arborist `#loadPeerSet`
+  (`build-ideal-tree.js:1289`) while recursing the optional peer chain `vitest@4.1.12` →
+  `@vitest/browser-playwright@*` (resolves to 5.1.2) → `vitest@*` / `@vitejs/devtools*`. It is an
+  npm resolver defect, not a version conflict: every required peer range is satisfied.
+  Reproduced repeatedly in scratch copies; removing `jsdom` does not avoid it.
+- Effect: npm does not auto-install peers. The lockfile therefore omits only the optional
+  WebAssembly fallbacks `@emnapi/core`, `@emnapi/runtime`, `@emnapi/wasi-threads` (unused on
+  macOS arm64). Without the setting, `npm ci` rejects the lockfile ("Missing: @emnapi/core").
+- Verification (2026-12-19, dry-run only): `npm ci --dry-run` with the project `.npmrc` succeeds
+  (588 packages); a lockfile regenerated from scratch with `--package-lock-only` is byte-identical
+  to the committed one. A real clean install was not performed.
+- **Removal criteria** (all required, with owner approval): (1) a newer approved npm, or a
+  dependency change such as a Vitest upgrade, no longer crashes — verified by a lockfile-less
+  `npm install --dry-run --legacy-peer-deps=false` in a scratch copy; (2) the lockfile is
+  regenerated without the flag and its diff (expected: the `@emnapi/*` additions) is reviewed;
+  (3) `npm ci` (dry-run, then a real clean install when approved), builds, unit and E2E tests pass.
+
+**D-M1-03 — Development-tooling vulnerabilities accepted temporarily, with monitoring.**
+- `npm audit` (2026-12-19): 16 findings (15 moderate, 1 high), all in dev tooling;
+  `npm audit --omit=dev`: **0**. Raw results: `docs/migration/m1/security/`.
+- Chains: `@angular/cli` → `pacote` → `tar` (high; archive extraction / symlink / DoS advisories),
+  `glob`, `minimatch`, `ignore-walk`, `npm-packlist`, `sigstore`, `@sigstore/tuf`, `tuf-js`,
+  `@tufjs/models`; `@angular/build` → `beasties` → `css-select` → `css-what` (CSS selector parsing);
+  `semver` (ReDoS). No production code path; nothing ships to the browser.
+- Exposure: `tar`/`pacote` run only when the CLI downloads packages (`ng add`, `ng update`);
+  `css-what` only parses the project's own CSS at build time.
+- No safe fix exists: plain `npm audit fix` (dry-run) changes nothing; npm's only remedies are
+  major upgrades (Angular CLI/build 22 — blocked by Node 22.21.0) or forced/overridden versions
+  outside the declared ranges (`tar` 8 vs `pacote`'s `^7`). Not applied.
+- Mitigations: no `ng add` / `ng update` with untrusted packages; installs only from the lockfile;
+  production audit must stay at 0; re-run both audits at every milestone gate and before any
+  dependency change; re-evaluate during the Angular 22 upgrade.
+
+**D-M1-04 — Modular structure.** `src/app/{core,shared,visualization,features}` with the dependency
+rules in `src/app/README.md`; `src/styles/`; `public/assets/{models,images,i18n}`; `e2e/`. No domain
+logic, providers, state, charts, Three.js engines or features in M1.
+
+**D-M1-05 — Testing split.** Vitest unit tests are `src/**/*.spec.ts`; Playwright tests are
+`e2e/**/*.e2e.ts` (`testDir` + `testMatch`). Browser resolution through the standard
+`PLAYWRIGHT_BROWSERS_PATH` or `OMC_E2E_CHANNEL=chrome`; no browser downloads without approval.
+`e2e/node-env.d.ts` types `process.env` instead of adding `@types/node`.
+
+**D-M1-06 — Neutral placeholder.** The CLI welcome page is replaced by a neutral foundation notice.
+It is not, and must not be treated as, the approved dashboard design.
+
+**D-M1-07 — Legacy regression runs on a copy of the validation scripts.** `validate-phase02.mjs`
+and `validate-phase03.mjs` write screenshots relative to the working directory, but
+`validate-phase01.mjs` and `capture-i18n.mjs` write next to the script file
+(`legacy/validation/screenshots/`, tracked). Copy `legacy/validation/*.mjs` into a scratch
+directory (with a `node_modules` symlink to `legacy/node_modules`) and run the copies there, as M0
+did. During M1 the Phase 01 / i18n scripts were first run in place and overwrote 18 tracked PNGs;
+they were restored from Git and re-verified against the M0 manifest (record in
+`docs/migration/m1/README.md`).
 
 ## Decisions not available
 
-- Contents of the migration plan, the owner's requested changes to it, and the revised roadmap.
-- The Design System approval milestone definition.
-- What "Design 02" and "Design 03" refer to.
-- Any Angular architecture decision beyond the questionnaire (state management, feature layout,
-  i18n library choice — the scaffold pins `@ngx-translate` but no recorded decision selects it).
+- The original migration plan text and the owner's requested changes to it (superseded for
+  planning by the approved roadmap).
+- The original Design 02 / Design 03 image files (to be provided before M3.5).
+- State-management details, i18n library confirmation (the scaffold pins `@ngx-translate`, but no
+  recorded decision selects it — to confirm in M3), and the Design System structure (M3.5).

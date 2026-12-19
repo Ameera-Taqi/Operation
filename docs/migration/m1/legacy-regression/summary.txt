@@ -1,0 +1,6 @@
+start 22:58:56 load { 5.97 6.32 5.98 }
+validate-phase01 exit=0 seconds=80 load { 7.84 6.88 6.23 }
+capture-i18n exit=0 seconds=10 load { 7.19 6.77 6.20 }
+validate-phase02 exit=0 seconds=253 load { 7.25 6.89 6.36 }
+validate-phase03 exit=0 seconds=362 load { 5.62 6.22 6.23 }
+end 23:10:41

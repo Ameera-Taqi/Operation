@@ -7,6 +7,10 @@ carried-over record. Everything here is sourced from the original requests, the 
 evidence; items that could not be recovered are listed explicitly in
 [Unrecoverable context](#unrecoverable-context).
 
+Updated later on 2026-12-19 with the owner's M1 corrective-action authorization, which supplied the
+approved product vision, the visual direction (Design 02 / Design 03 descriptions) and the approved
+roadmap (`docs/ROADMAP.md`).
+
 ## Vision (from the Phase 01 brief, 2026-12-17)
 
 > "Build a unified, interactive Operations and Security Monitoring Center that provides centralized
@@ -28,6 +32,31 @@ evidence; items that could not be recovered are listed explicitly in
 - Bilingual: Arabic (RTL, Cairo) and English (LTR, Inter); **one active language at a time** (no
   duplicated bilingual subtitles); panel physical positions do not mirror between languages.
 
+## Approved product vision (owner, 2026-12-19)
+
+> "The Operations Monitoring Center is a premium, immersive, enterprise-grade operations command
+> center."
+
+> "The legacy prototype is the functional reference, not the final visual design reference."
+
+Approved visual direction (owner's descriptions, verbatim):
+
+- **Design 02:** "cinematic main dashboard with realistic interactive 3D infrastructure,
+  sophisticated lighting, monitoring widgets and operational indicators."
+- **Design 03:** "immersive holographic network topology and cybersecurity visualization with
+  interconnected nodes, digital globe concepts and animated data flows."
+
+> "These descriptions are not substitutes for the original approved images. The original images
+> will be provided before the Design System milestone."
+
+Consequences:
+
+- Functional parity with `legacy/` is mandatory; pixel-for-pixel reproduction of the legacy
+  dashboard is not required.
+- No replacement reference images are generated, and no visual design is implemented, before the
+  Design System and Visual Architecture approval (M3.5).
+- The Angular app currently shows a neutral foundation placeholder; it is not a design.
+
 ## Current state (2026-12-19)
 
 | Area | State |
@@ -35,7 +64,8 @@ evidence; items that could not be recovered are listed explicitly in
 | Legacy prototype (`legacy/`) | Working HTML/CSS/JS + Three.js 0.170 dashboard, simulated data only. Phase 01–03 refinements + Flaticon UIcons/asset-rail UI pass complete. Regression: Phase 01 (9 runs, 0 errors), i18n OK, Phase 02 69/69, Phase 03 109/109. |
 | Dashboard visual approval | **No explicit approval of the Phase 03 dashboard is recorded** in the available history. The standing rule "Do not proceed to the internal pages until the dashboard receives explicit approval" still applies. |
 | Blender assets (`blender/`) | 11 asset library GLBs + Data Center source, renders, contact sheet, composition. Must not be regenerated or modified. |
-| Angular migration (Phase 04) | **M0 complete and approved** by the user on 2026-12-19. **M1 incomplete and paused** (scaffold files exist, uncommitted, no dependencies installed). M2 not started. |
+| Angular migration (Phase 04) | **M0 complete and approved** (2026-12-19). Relocation complete. **M1 corrective actions complete — awaiting owner approval** (foundation committed, dependencies installed, builds and tests green; see `docs/ROADMAP.md`). M2 not started. |
+| Root dependencies | Installed on 2026-12-19 (588 packages, `node_modules/` ≈ 403 MB) from exact pins; `package-lock.json` committed; `legacy-peer-deps=true` in `.npmrc` as a temporary npm 10.9.4 workaround (`docs/DECISIONS.md` D-M1-02). Production audit: 0 vulnerabilities; 16 accepted dev-tooling findings (D-M1-03). |
 | Location | Relocated to `~/Developer/Operation` on 2026-12-19; original left intact at `~/Desktop/Operation`. See `docs/migration/relocation/`. |
 
 ## Approved visual references (actual files)
@@ -52,13 +82,17 @@ evidence; items that could not be recovered are listed explicitly in
 The original uploads also remain in Cursor's per-workspace store
 `~/.cursor/projects/Users-ameerataqi-Desktop-Operation/assets/` (not part of this project).
 
+The references above shaped the legacy prototype. Under the approved vision, `legacy/` remains the
+**functional** reference; the final visual design is set by Design 02 / Design 03 and approved in
+M3.5.
+
 ### "Design 02" and "Design 03"
 
-The relocation request names "Design 02" and "Design 03" as previously approved visual concepts.
-**No file, document, commit or chat message in the available history uses these names**, and no
-mapping between them and the images above was ever recorded. They are therefore listed as
-unrecoverable. Do not assume that they correspond to Phase 02 / Phase 03 or to any of the images
-above until the owner identifies the files.
+The owner has described both concepts (see [Approved product vision](#approved-product-vision-owner-2026-12-19)).
+The **image files are still not in the project**: no file, document, commit or chat message in the
+available history uses these names. The owner will provide the originals before the Design System
+milestone (M3.5). Until then, do not assume that they correspond to Phase 02 / Phase 03 or to any of
+the images above, and do not generate substitutes.
 
 ## Functionality preserved in `legacy/`
 
@@ -99,11 +133,10 @@ The following was referenced by the owner but is **not present** in this project
 or any locally available Cursor conversation. M0 was executed in a separate session whose
 transcript is not available on this machine.
 
-1. The written Angular migration plan (milestone list, M1/M2 scope, acceptance criteria). The owner
-   answered "changes" at plan approval; the requested changes were never recorded.
-2. The "revised migration roadmap".
-3. The "Design System approval milestone" (position in the roadmap, scope, approval criteria).
-4. "Design 02" and "Design 03" (files and their mapping to the images above).
-5. Any explicit visual approval of the Phase 03 dashboard.
-
-These must be re-supplied by the owner; see `docs/HANDOVER.md`.
+1. The original written Angular migration plan text and the owner's requested "changes" to it.
+   **Superseded** for planning purposes by the approved roadmap of 2026-12-19 (`docs/ROADMAP.md`).
+2. ~~The "revised migration roadmap".~~ **Supplied** by the owner on 2026-12-19.
+3. ~~The "Design System approval milestone".~~ **Defined** as M3.5 (scope in `docs/ROADMAP.md`).
+4. "Design 02" and "Design 03": **described** by the owner; the **original image files are still
+   outstanding** (to be provided before M3.5).
+5. Any explicit visual approval of the Phase 03 dashboard — still not recorded.
