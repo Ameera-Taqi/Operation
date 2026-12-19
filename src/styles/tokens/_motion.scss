@@ -1,0 +1,25 @@
+@use 'breakpoints' as bp;
+
+// DESIGN-SYSTEM.md §11.
+:root {
+  --omc-duration-fast: 120ms;
+  --omc-duration-base: 200ms;
+  --omc-duration-slow: 320ms;
+  --omc-duration-camera-focus: 850ms;
+  --omc-duration-camera-reset: 650ms;
+  --omc-duration-camera-pan: 550ms;
+  --omc-duration-pulse: 1600ms;
+  --omc-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --omc-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@include bp.reduced-motion {
+  :root {
+    --omc-duration-fast: 0ms;
+    --omc-duration-base: 0ms;
+    --omc-duration-slow: 0ms;
+    --omc-duration-camera-focus: 0ms;
+    --omc-duration-camera-reset: 0ms;
+    --omc-duration-camera-pan: 0ms;
+  }
+}

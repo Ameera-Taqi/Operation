@@ -1,0 +1,61 @@
+@let v = view();
+<omc-card
+  [title]="i18n.translate('details.incident')"
+  icon="bullseye"
+  [help]="i18n.translate('context.help')"
+  [variant]="v && v.alert.severity === 'critical' ? 'alert' : 'default'"
+  data-testid="incident-context"
+>
+  @if (v) {
+    <button
+      card-actions
+      type="button"
+      class="omc-text-btn omc-text-btn--ghost details-btn"
+      data-testid="context-details"
+      (click)="ui.focusAlert(v.alert.id)"
+    >
+      {{ i18n.translate('context.details') }}
+      <omc-icon name="angle-small-right" [mirrorInRtl]="true" />
+    </button>
+  }
+  @if (v) {
+    <div class="body" [attr.data-alert-id]="v.alert.id" [attr.data-focused]="v.focused">
+      <div class="meta">
+        <span class="kind" [class.is-focused]="v.focused">
+          {{ i18n.translate(v.focused ? 'context.focused' : 'context.top') }}
+        </span>
+        <omc-severity [severity]="v.alert.severity" />
+      </div>
+      <p class="title">{{ i18n.translate(v.alert.titleKey) }}</p>
+      <omc-alert-tags [alert]="v.alert" />
+      <div class="affected">
+        <span class="label omc-sr-below-xl">{{ i18n.translate('context.affected') }}</span>
+        <span class="chips">
+          @for (chip of v.chips; track chip.id) {
+            <button type="button" class="omc-chip" [attr.data-entity]="chip.id" (click)="ui.openEntity(chip.id)">
+              <span class="omc-dot omc-bg-{{ chip.status }}" aria-hidden="true"></span>
+              <span dir="auto">{{ chip.name }}</span>
+            </button>
+          }
+          @if (v.more) {
+            <span class="more">{{ v.more }}</span>
+          }
+        </span>
+      </div>
+      <p class="impact">
+        <span class="omc-sr-only">{{ i18n.translate('incident.impact') }}: </span>{{ i18n.translate(v.alert.impactKey) }}
+      </p>
+      @if (v.pathNote) {
+        <p class="path">
+          <omc-icon name="route" [size]="12" />
+          <span>{{ i18n.translate(v.pathNote) }}</span>
+        </p>
+      }
+    </div>
+  } @else {
+    <p class="empty">
+      <omc-icon name="check-circle" [solid]="true" class="omc-c-healthy" />
+      {{ i18n.translate('context.none') }}
+    </p>
+  }
+</omc-card>

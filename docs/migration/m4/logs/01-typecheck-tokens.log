@@ -1,0 +1,11 @@
+## tsc -p tsconfig.app.json --noEmit
+OK
+## tsc -p tsconfig.spec.json --noEmit
+OK
+## tsc -p e2e/tsconfig.json --noEmit
+OK
+## tokens:check
+ok   healthy      domain #35db65  scss #35db65
+ok   warning      domain #ffad32  scss #ffad32
+ok   critical     domain #ff414d  scss #ff414d
+ok   unavailable  domain #6d8096  scss #6d8096

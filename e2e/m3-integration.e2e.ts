@@ -43,7 +43,7 @@ async function recordLanguage(page: Page, storedLang?: 'ar' | 'en'): Promise<voi
         appText: appText.trim(),
         foreignScript: root.lang === 'en' && /[\u0600-\u06FF]/.test(appText),
         rawKey:
-          /\b(?:app|nav|health|scenario|alert|viz|kpi|sim|harness|details|incident|stats)\.[a-zA-Z]/.test(
+          /\b(?:app|nav|health|scenario|alerts?|alertStatus|viz|kpi|sim|details|incidents?|stats|dist|context|chart|legend|traffic|attacks|areas|availability|actions|metric|freshness|confidence|severity|a11y)\.[a-zA-Z]/.test(
             appText,
           ),
       });
@@ -60,7 +60,7 @@ async function recordLanguage(page: Page, storedLang?: 'ar' | 'en'): Promise<voi
 const languageLog = (page: Page) =>
   page.evaluate(() => (window as unknown as { __langLog: LangRecord[] }).__langLog);
 
-test.describe('M3 integration (temporary harness)', () => {
+test.describe('Dashboard integration (language, scenarios, selection, focus)', () => {
   test('starts in Arabic, right-to-left, with the simulated provider state', async ({ page }) => {
     await recordLanguage(page);
     await page.goto('/');
@@ -129,22 +129,49 @@ test.describe('M3 integration (temporary harness)', () => {
     await expect(page.getByTestId('alert').first()).toHaveAttribute('data-alert-id', 'scn-db');
 
     await page.locator('[data-testid="asset"][data-asset-id="databases"]').click();
-    await expect(page.getByTestId('selection')).toHaveAttribute('data-selected', 'databases');
+    await expect(page.locator('[data-testid="asset"][data-asset-id="databases"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-testid="area-row"][data-asset-id="databases"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('panel')).toHaveAttribute('data-panel', 'asset');
+    await expect(page.getByTestId('panel').locator('h2')).toHaveText('Databases');
 
     const alert = page.getByTestId('alert').first();
     await alert.click();
     await expect(alert).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('focus')).toHaveAttribute('data-alert-id', 'scn-db');
     await expect(page.getByTestId('panel')).toHaveAttribute('data-panel', 'incident');
+    await expect(page.getByTestId('incident-context').locator('[data-alert-id]')).toHaveAttribute('data-focused', 'true');
 
     await alert.click();
     await expect(page.getByTestId('focus')).toHaveCount(0);
     await alert.click();
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('focus')).toHaveCount(0);
+    await expect(page.getByTestId('panel')).not.toHaveAttribute('data-panel', /./);
 
     await page.getByTestId('scenario-select').selectOption('normal');
     await expect(page.getByTestId('kpi-response')).toHaveAttribute('data-status', 'healthy');
+  });
+
+  test('opens incident details from the context card and exits focus from the focus chip', async ({ page }) => {
+    await recordLanguage(page, 'en');
+    await page.goto('/');
+    await page.getByTestId('context-details').click();
+    await expect(page.getByTestId('panel')).toHaveAttribute('data-panel', 'incident');
+    await expect(page.getByTestId('focus')).toBeVisible();
+    await page.getByTestId('exit-focus').click();
+    await expect(page.getByTestId('focus')).toHaveCount(0);
+  });
+
+  test('switches the visualization mode with the keyboard', async ({ page }) => {
+    await recordLanguage(page, 'en');
+    await page.goto('/');
+    await page.getByTestId('mode-infra').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId('mode-topo')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('mode-topo')).toBeFocused();
+    await expect(page.getByTestId('asset-rail')).toHaveCount(0);
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByTestId('mode-infra')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('asset-rail')).toBeVisible();
   });
 });

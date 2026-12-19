@@ -1,0 +1,28 @@
+@use 'sass:map';
+
+// DESIGN-SYSTEM.md §13 / RESPONSIVE-AND-RTL.md §1.
+$omc-breakpoints: (
+  sm: 768px,
+  md: 1024px,
+  lg: 1280px,
+  xl: 1600px,
+  xxl: 2200px,
+);
+
+@mixin up($bp) {
+  @media (min-width: map.get($omc-breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: map.get($omc-breakpoints, $bp) - 1px) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

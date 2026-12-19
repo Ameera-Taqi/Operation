@@ -129,12 +129,25 @@ describe('UIStore', () => {
     expect(ui.hoveredId()).toBeNull();
   });
 
+  it('toggles scene layers immutably, starting with every layer visible', () => {
+    const { ui } = setup();
+    const initial = ui.layers();
+    expect(initial).toEqual({ labels: true, traffic: true, grid: true, platform: true });
+    ui.toggleLayer('grid');
+    expect(ui.layers()).toEqual({ labels: true, traffic: true, grid: false, platform: true });
+    expect(Object.isFrozen(ui.layers())).toBe(true);
+    expect(initial.grid).toBe(true);
+    ui.toggleLayer('grid');
+    expect(ui.layers().grid).toBe(true);
+  });
+
   it('keeps presentation state out of the monitoring provider', () => {
     const { ui } = setup();
     const provider = TestBed.inject(MONITORING_PROVIDER);
     const revision = provider.snapshot().revision;
     ui.setVizMode('topology');
     ui.setHovered('databases');
+    ui.toggleLayer('labels');
     expect(provider.snapshot().revision).toBe(revision);
   });
 

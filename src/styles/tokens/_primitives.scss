@@ -1,0 +1,35 @@
+// Raw palette (DESIGN-SYSTEM.md §13). Components use the semantic custom properties, never these.
+$omc-palette: (
+  'navy-950': #02070f,
+  'navy-900': #050d18,
+  'navy-850': #0a1828,
+  'navy-800': #0f2136,
+  'navy-750': #142a42,
+  'navy-600': #1c3a57,
+  'navy-500': #3d7099,
+  'cyan-300': #7fdcff,
+  'cyan-500': #27c5ff,
+  'cyan-900': #06324a,
+  'blue-400': #3d9bff,
+  'blue-500': #087fd8,
+  'teal-400': #27e2c5,
+  'violet-400': #8b6cff,
+  'green-500': #35db65,
+  'amber-500': #ffad32,
+  'red-500': #ff414d,
+  'red-400': #ff6b74,
+  'slate-500': #6d8096,
+  'slate-400': #8b9db1,
+  'white-100': #eef4fb,
+  'slate-200': #b4c6d8,
+  'slate-300': #8ea4ba,
+  'slate-600': #5f748a,
+);
+
+// Status values equal the domain's KPI_STATUS_COLOR (DS-12; checked by `npm run tokens:check`).
+$omc-status: (
+  healthy: (base: #35db65, text: #35db65, tint: #0b2416),
+  warning: (base: #ffad32, text: #ffad32, tint: #2a1d0a),
+  critical: (base: #ff414d, text: #ff6b74, tint: #2a0f17),
+  unavailable: (base: #6d8096, text: #8b9db1, tint: #17202b),
+);

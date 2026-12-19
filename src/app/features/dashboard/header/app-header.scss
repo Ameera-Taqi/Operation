@@ -1,0 +1,199 @@
+@use 'tokens/breakpoints' as bp;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--omc-space-6);
+  height: 100%;
+  padding-inline: var(--omc-space-6);
+  border-block-end: 1px solid var(--omc-border-subtle);
+  background: linear-gradient(180deg, rgb(10 24 40 / 0.95), rgb(5 13 24 / 0.9));
+  box-shadow: inset 0 -1px 0 rgb(39 197 255 / 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-5);
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(42px * var(--omc-ui-scale));
+  height: calc(42px * var(--omc-ui-scale));
+  border-radius: var(--omc-radius-md);
+  border: 1px solid rgb(39 197 255 / 0.5);
+  background: radial-gradient(circle at 50% 30%, rgb(39 197 255 / 0.28), var(--omc-accent-tint));
+  box-shadow: inset 0 0 12px rgb(39 197 255 / 0.2);
+  color: var(--omc-accent-strong);
+  font-size: calc(22px * var(--omc-ui-scale));
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.title {
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-app-title);
+  font-weight: 700;
+  line-height: calc(1.3 * var(--omc-lh-factor));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-body-sm);
+  line-height: calc(1.35 * var(--omc-lh-factor));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--omc-space-5);
+  min-width: 0;
+}
+
+.sim {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  padding: var(--omc-space-2) var(--omc-space-5);
+  border-radius: var(--omc-radius-pill);
+  background: var(--omc-accent-tint);
+  border: 1px solid rgb(39 197 255 / 0.35);
+  color: var(--omc-accent-strong);
+  font-size: var(--omc-fs-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lang {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-pill);
+  background: var(--omc-surface-2);
+
+  button {
+    min-width: 44px;
+    height: calc(30px * var(--omc-ui-scale));
+    padding: 0 var(--omc-space-4);
+    border: 0;
+    border-radius: var(--omc-radius-pill);
+    background: transparent;
+    color: var(--omc-text-muted);
+    font-size: var(--omc-fs-body-sm);
+    font-weight: 600;
+
+    &[lang='ar'] {
+      font-family: var(--omc-font-ar);
+    }
+    &[lang='en'] {
+      font-family: var(--omc-font-en);
+    }
+    &[aria-pressed='true'] {
+      background: var(--omc-accent-tint);
+      color: var(--omc-text-primary);
+      box-shadow: inset 0 0 0 1px rgb(39 197 255 / 0.5);
+    }
+  }
+}
+
+.user {
+  display: grid;
+  place-items: center;
+  width: calc(40px * var(--omc-ui-scale));
+  height: calc(40px * var(--omc-ui-scale));
+  border-radius: 50%;
+  border: 1px solid var(--omc-border-control);
+  background: radial-gradient(circle at 50% 35%, var(--omc-surface-3), var(--omc-surface-2));
+  color: var(--omc-text-secondary);
+  font-size: calc(18px * var(--omc-ui-scale));
+}
+
+.incidents-btn {
+  display: none;
+  align-items: center;
+  gap: var(--omc-space-3);
+  height: 36px;
+  padding: 0 var(--omc-space-5);
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-pill);
+  background: var(--omc-surface-2);
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body-sm);
+  font-weight: 600;
+
+  &[aria-expanded='true'] {
+    border-color: var(--omc-accent);
+    background: var(--omc-accent-tint);
+  }
+
+  .critical {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: var(--omc-radius-pill);
+    background: var(--omc-status-critical-tint);
+    color: var(--omc-status-critical-text);
+    box-shadow: inset 0 0 0 1px rgb(255 65 77 / 0.5);
+  }
+}
+
+// lg: compact header — the clock date and the subtitle make room for the navigation.
+@include bp.down(xl) {
+  .header {
+    gap: var(--omc-space-5);
+    padding-inline: var(--omc-space-5);
+  }
+  .subtitle {
+    display: none;
+  }
+}
+
+// md: incidents column becomes a drawer opened from the header.
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .actions {
+    gap: var(--omc-space-4);
+  }
+  .incidents-btn {
+    display: inline-flex;
+  }
+}
+
+@include bp.down(md) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: var(--omc-space-4);
+  }
+  .nav {
+    order: -1;
+  }
+  .clock {
+    display: none;
+  }
+}
+
+@include bp.down(sm) {
+  .brand-mark {
+    display: none;
+  }
+  .user {
+    display: none;
+  }
+}

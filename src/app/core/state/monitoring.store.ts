@@ -4,9 +4,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import {
   KPI_THRESHOLDS,
   alertsFor,
+  areaHealthRows,
+  contextIncident,
   getAreaOf,
   getEntity,
   kpiStatus,
+  openAlertCounts,
   resolveFocus,
 } from '../domain';
 import { EntityRef, IncidentFocus, KpiKind, OperationalStatus } from '../models';
@@ -102,6 +105,12 @@ export class MonitoringStore {
 
   /** Resolved incident focus, `null` without focus or for an unknown alert id. */
   readonly focus = computed(() => resolveFocus(this.state()), { equal: sameFocus });
+
+  readonly openAlertCounts = computed(() => openAlertCounts(this.state()), { equal: sameRecord });
+  readonly areaHealthRows = computed(() => areaHealthRows(this.state()));
+  readonly contextIncident = computed(() => contextIncident(this.state()), {
+    equal: (a, b) => a === b || (a !== null && b !== null && a.alert === b.alert && a.focused === b.focused),
+  });
 
   selectAsset(id: string | null): void {
     this.provider.selectAsset(id);

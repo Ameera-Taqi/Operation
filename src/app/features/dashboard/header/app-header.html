@@ -1,0 +1,70 @@
+<header class="header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><omc-icon name="shield-check" [solid]="true" /></span>
+    <div class="brand-text">
+      <h1 class="title" data-testid="app-title">{{ i18n.translate('app.title') }}</h1>
+      <p class="subtitle">{{ i18n.translate('app.subtitle') }}</p>
+    </div>
+  </div>
+
+  <omc-nav-tabs class="nav" />
+
+  <div class="actions">
+    <button
+      type="button"
+      class="incidents-btn"
+      data-testid="incidents-toggle"
+      aria-controls="omc-incident-column"
+      [attr.aria-expanded]="incidentsOpen()"
+      (click)="toggleIncidents.emit()"
+    >
+      <omc-icon name="bell" />
+      <span class="omc-sr-below-xl">{{ i18n.translate('incidents.open') }}</span>
+      <span class="count omc-num">{{ format.number(monitoring.openAlertCounts().total) }}</span>
+      @if (monitoring.openAlertCounts().critical > 0) {
+        <span class="critical omc-num" [attr.aria-label]="i18n.translate('severity.critical')">
+          {{ format.number(monitoring.openAlertCounts().critical) }}
+        </span>
+      }
+    </button>
+
+    <omc-header-clock class="clock" />
+
+    @if (monitoring.isSimulated()) {
+      <span class="sim" data-testid="sim-badge" [omcTooltip]="i18n.translate('sim.badgeHelp')" tabindex="0">
+        <omc-icon name="flask" />
+        <span class="sim-label omc-sr-below-xl">{{ i18n.translate('sim.badge') }}</span>
+      </span>
+    }
+
+    <div class="lang" role="group" [attr.aria-label]="i18n.translate('a11y.language')">
+      <button
+        type="button"
+        lang="ar"
+        data-testid="lang-ar"
+        [attr.aria-pressed]="i18n.language() === 'ar'"
+        (click)="setLanguage('ar')"
+      >
+        عربي
+      </button>
+      <button
+        type="button"
+        lang="en"
+        data-testid="lang-en"
+        [attr.aria-pressed]="i18n.language() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        EN
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="user"
+      [attr.aria-label]="i18n.translate('a11y.userProfile')"
+      [omcTooltip]="i18n.translate('a11y.userProfile')"
+    >
+      <omc-icon name="user" [solid]="true" />
+    </button>
+  </div>
+</header>

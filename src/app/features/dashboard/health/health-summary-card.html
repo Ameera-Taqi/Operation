@@ -1,0 +1,75 @@
+@let health = monitoring.overallHealth();
+@let open = monitoring.openAlertCounts();
+<omc-card
+  [title]="i18n.translate('health.overall')"
+  icon="heart-rate"
+  [help]="i18n.translate('health.help')"
+  data-testid="health-card"
+>
+  <div class="body">
+    <div class="banner banner--{{ health }}" data-testid="overall-health" [attr.data-status]="health">
+      <span class="omc-tile omc-tile--{{ health }} banner-icon">
+        <omc-icon [name]="statusIcon[health]" [solid]="true" />
+      </span>
+      <div class="banner-text">
+        <span class="banner-status omc-c-{{ health }}">{{ i18n.translate('health.' + health) }}</span>
+        <span class="banner-open" data-testid="open-incidents">
+          <span class="omc-sr-below-xl">{{ i18n.translate('health.openIncidents') }}:</span>
+          <span class="sev omc-c-critical">
+            <omc-icon [name]="statusIcon.critical" [solid]="true" [size]="11" />
+            <span class="omc-num">{{ format.number(open.critical) }}</span>
+            <span class="omc-sr-only">{{ i18n.translate('severity.critical') }}</span>
+          </span>
+          <span class="sev omc-c-warning">
+            <omc-icon [name]="statusIcon.warning" [solid]="true" [size]="11" />
+            <span class="omc-num">{{ format.number(open.warning) }}</span>
+            <span class="omc-sr-only">{{ i18n.translate('severity.warning') }}</span>
+          </span>
+          <span class="sev info">
+            <omc-icon name="info" [size]="11" />
+            <span class="omc-num">{{ format.number(open.info) }}</span>
+            <span class="omc-sr-only">{{ i18n.translate('severity.healthy') }}</span>
+          </span>
+        </span>
+      </div>
+      <div class="banner-avail" data-testid="mean-availability" [attr.data-status]="monitoring.kpiStatus().availability">
+        <span class="avail-value omc-num omc-c-{{ monitoring.kpiStatus().availability }}">
+          {{ format.percent(monitoring.kpis().availability) }}
+        </span>
+        <span class="avail-label">{{ i18n.translate('metric.availability') }}</span>
+      </div>
+    </div>
+
+    <div class="dist">
+      <div class="donut" role="img" [attr.aria-label]="i18n.translate('dist.title') + ': ' + ringLabel()">
+        <div class="ring" [style.background]="ring()"></div>
+        <div class="center">
+          <span class="pct omc-num" data-testid="health-pct">{{ format.number(monitoring.healthPct()) }}%</span>
+          <span class="center-label">{{ i18n.translate('dist.center') }}</span>
+        </div>
+      </div>
+      <table class="legend" data-testid="distribution">
+        <caption class="omc-sr-only">{{ i18n.translate('dist.title') }}</caption>
+        <tbody>
+          @for (status of statuses; track status) {
+            <tr [attr.data-status]="status">
+              <th scope="row">
+                <span class="omc-dot omc-bg-{{ status }}" aria-hidden="true"></span>
+                {{ i18n.translate('health.' + status) }}
+              </th>
+              <td class="omc-num count">{{ format.number(monitoring.distribution()[status]) }}</td>
+              <td class="omc-num pct-cell">{{ format.number(monitoring.distributionPct()[status]) }}%</td>
+            </tr>
+          }
+          <tr class="total">
+            <th scope="row">{{ i18n.translate('dist.total') }}</th>
+            <td class="omc-num count" data-testid="total-systems">
+              {{ format.number(monitoring.systemCounts().totalSystems) }}
+            </td>
+            <td class="omc-num pct-cell">{{ format.number(100) }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</omc-card>

@@ -41,6 +41,14 @@ export class FormatService {
     });
   }
 
+  /** Short localized name of the local time zone, e.g. "GMT+3". */
+  timeZoneName(value: Date | number): string {
+    const parts = new Intl.DateTimeFormat(this.language.locale(), {
+      timeZoneName: 'short',
+    }).formatToParts(new Date(value));
+    return parts.find((part) => part.type === 'timeZoneName')?.value ?? '';
+  }
+
   minutesAgo(minutes: number): string {
     const form = minutesAgoForm(this.language.language(), minutes);
     return this.language.translate(`time.minutesAgo.${form}`, { n: String(minutes) });

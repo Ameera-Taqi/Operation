@@ -1,0 +1,382 @@
+@use 'tokens/breakpoints' as bp;
+
+// Shared visual primitives (DESIGN-SYSTEM.md §5–§9). Global so every card and widget uses the
+// same styling without per-component copies.
+
+/* —— Card —— */
+.omc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.018), transparent 40%), var(--omc-surface-1);
+  border: 1px solid var(--omc-border-default);
+  border-radius: var(--omc-radius-md);
+  box-shadow: var(--omc-elevation-1);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 12%;
+    height: 1px;
+    background: var(--omc-card-edge);
+    pointer-events: none;
+  }
+
+  &--alert {
+    border-color: rgb(255 65 77 / 0.45);
+
+    &::before {
+      background: linear-gradient(90deg, transparent, rgb(255 65 77 / 0.7), transparent);
+    }
+  }
+}
+
+.omc-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-4);
+  min-height: calc(40px * var(--omc-ui-scale));
+  padding-inline: var(--omc-space-6);
+  padding-block-start: var(--omc-space-2);
+  flex: none;
+}
+
+.omc-card__icon {
+  color: var(--omc-accent);
+  font-size: calc(18px * var(--omc-ui-scale));
+}
+
+.omc-card__title {
+  flex: 1;
+  min-width: 0;
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-title-sm);
+  font-weight: 600;
+  line-height: calc(1.375 * var(--omc-lh-factor));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.omc-card__count {
+  color: var(--omc-status-critical-text);
+  font-weight: 600;
+}
+
+.omc-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-2);
+  margin-inline-start: auto;
+}
+
+.omc-card__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--omc-space-6) var(--omc-space-5);
+}
+
+.omc-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@include bp.down(xl) {
+  .omc-card__header {
+    padding-inline: var(--omc-space-5);
+  }
+  .omc-card__body {
+    padding: 0 var(--omc-space-5) var(--omc-space-4);
+  }
+}
+
+[dir='rtl'] .omc-mirror {
+  transform: scaleX(-1);
+}
+
+/* Visible label that becomes screen-reader-only on compact layouts (below xl). */
+@include bp.down(xl) {
+  .omc-sr-below-xl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* —— Status colour helpers —— */
+@each $status in healthy, warning, critical, unavailable {
+  .omc-c-#{$status} {
+    color: var(--omc-status-#{$status}-text);
+  }
+  .omc-bg-#{$status} {
+    background: var(--omc-status-#{$status});
+  }
+}
+
+/* —— Severity badge and tags —— */
+.omc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-2);
+  padding: 1px var(--omc-space-4);
+  border-radius: var(--omc-radius-xs);
+  border: 1px solid transparent;
+  font-size: var(--omc-fs-caption);
+  font-weight: 600;
+  line-height: calc(1.5 * var(--omc-lh-factor));
+  white-space: nowrap;
+
+  @each $status in healthy, warning, critical, unavailable {
+    &--#{$status} {
+      background: var(--omc-status-#{$status}-tint);
+      border-color: color-mix(in srgb, var(--omc-status-#{$status}) 45%, transparent);
+      color: var(--omc-status-#{$status}-text);
+    }
+  }
+
+  // `healthy` severity = info / recovery notice.
+  &--info {
+    background: var(--omc-accent-tint);
+    border-color: rgb(39 197 255 / 0.45);
+    color: var(--omc-accent-strong);
+  }
+}
+
+.omc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-2);
+  padding: 0 var(--omc-space-3);
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-xs);
+  color: var(--omc-text-secondary);
+  font-size: var(--omc-fs-caption);
+  font-weight: 500;
+  line-height: calc(1.5 * var(--omc-lh-factor));
+  white-space: nowrap;
+
+  &--suspected {
+    border-style: dashed;
+  }
+
+  &--simulated {
+    border-color: transparent;
+    background: var(--omc-accent-tint);
+    color: var(--omc-accent-strong);
+  }
+
+  &--stale {
+    border-color: color-mix(in srgb, var(--omc-status-warning) 50%, transparent);
+    color: var(--omc-status-warning-text);
+  }
+
+  &--missing,
+  &--unavailable {
+    border-color: var(--omc-border-default);
+    color: var(--omc-status-unavailable-text);
+  }
+}
+
+/* —— Status indicator —— */
+.omc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.omc-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* —— Icon tile (entity / incident) —— */
+.omc-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(32px * var(--omc-ui-scale));
+  height: calc(32px * var(--omc-ui-scale));
+  border-radius: var(--omc-radius-sm);
+  background: var(--omc-surface-2);
+  border: 1px solid var(--omc-border-default);
+  color: var(--omc-accent);
+  font-size: calc(16px * var(--omc-ui-scale));
+
+  @each $status in healthy, warning, critical, unavailable {
+    &--#{$status} {
+      background: var(--omc-status-#{$status}-tint);
+      border-color: color-mix(in srgb, var(--omc-status-#{$status}) 40%, transparent);
+      color: var(--omc-status-#{$status}-text);
+    }
+  }
+}
+
+/* —— Buttons —— */
+.omc-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: calc(36px * var(--omc-ui-scale));
+  height: calc(36px * var(--omc-ui-scale));
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-sm);
+  background: var(--omc-surface-overlay);
+  backdrop-filter: var(--omc-blur-overlay);
+  color: var(--omc-text-secondary);
+  font-size: calc(16px * var(--omc-ui-scale));
+  transition:
+    background var(--omc-duration-fast) var(--omc-ease-standard),
+    color var(--omc-duration-fast) var(--omc-ease-standard),
+    border-color var(--omc-duration-fast) var(--omc-ease-standard);
+
+  &:hover:not([aria-disabled='true']) {
+    background: var(--omc-surface-3);
+    color: var(--omc-text-primary);
+    border-color: var(--omc-accent);
+  }
+
+  &[aria-pressed='true'],
+  &[aria-expanded='true'] {
+    background: var(--omc-accent-tint);
+    border-color: var(--omc-accent);
+    color: var(--omc-accent-strong);
+  }
+
+  &[aria-disabled='true'] {
+    color: var(--omc-text-disabled);
+    border-color: var(--omc-border-default);
+    cursor: not-allowed;
+  }
+
+  &--ghost {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+  }
+}
+
+.omc-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  min-height: calc(32px * var(--omc-ui-scale));
+  padding: 0 var(--omc-space-5);
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-sm);
+  background: transparent;
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--omc-duration-fast) var(--omc-ease-standard);
+
+  &:hover {
+    background: var(--omc-surface-3);
+  }
+
+  &--ghost {
+    border-color: transparent;
+    color: var(--omc-accent);
+    padding-inline: var(--omc-space-3);
+  }
+}
+
+/* —— Progress bar —— */
+.omc-bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--omc-radius-pill);
+  background: rgb(255 255 255 / 0.07);
+  overflow: hidden;
+
+  &__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: inherit;
+    transition: width var(--omc-duration-slow) var(--omc-ease-standard);
+  }
+}
+
+/* —— Entity chip —— */
+.omc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px var(--omc-space-4);
+  border: 1px solid var(--omc-border-control);
+  border-radius: var(--omc-radius-pill);
+  background: var(--omc-surface-2);
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    background: var(--omc-surface-3);
+    border-color: var(--omc-accent);
+  }
+}
+
+/* —— Reserved area for a later milestone (charts M5, 3D M6) —— */
+.omc-pending {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  border: 1px dashed var(--omc-border-default);
+  border-radius: var(--omc-radius-sm);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgb(64 150 210 / 0.05) 23px 24px),
+    rgb(2 7 15 / 0.35);
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+  text-align: center;
+  padding: var(--omc-space-4);
+}
+
+/* —— Tooltip (single overlay, TooltipService) —— */
+.omc-tooltip {
+  position: fixed;
+  z-index: var(--omc-z-tooltip);
+  max-width: 280px;
+  padding: var(--omc-space-4) var(--omc-space-5);
+  border: 1px solid var(--omc-border-default);
+  border-radius: var(--omc-radius-sm);
+  background: var(--omc-surface-overlay);
+  backdrop-filter: var(--omc-blur-overlay);
+  box-shadow: var(--omc-elevation-2);
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body-sm);
+  line-height: calc(1.4 * var(--omc-lh-factor));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--omc-duration-fast) var(--omc-ease-standard);
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .omc-tooltip,
+  .omc-icon-btn {
+    background: rgb(10 24 40 / 0.96);
+  }
+}

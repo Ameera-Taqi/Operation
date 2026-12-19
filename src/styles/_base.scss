@@ -11,6 +11,83 @@ body {
 }
 
 body {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(13 43 70 / 0.55), transparent 60%),
+    var(--omc-bg-app);
+  color: var(--omc-text-secondary);
+  font-family: var(--omc-font-ui);
+  font-size: var(--omc-fs-body);
+  line-height: calc(1.43 * var(--omc-lh-factor));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--omc-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--omc-border-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--omc-accent-tint);
+  color: var(--omc-text-primary);
+}
+
+// Thin scrollbars that match the surfaces.
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--omc-border-default) transparent;
+}
+
+.omc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Numbers in both languages: Latin digits in the numeric font, isolated from surrounding text.
+.omc-num {
+  font-family: var(--omc-font-numeric);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
 }

@@ -24,14 +24,15 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the neutral foundation placeholder', async () => {
+  it('should render the dashboard', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Operations Monitoring Center');
-    expect(compiled.querySelector('[data-testid="foundation-notice"]')?.textContent).toContain(
-      'not the approved dashboard design',
-    );
+    expect(compiled.querySelector('omc-dashboard-page')).not.toBeNull();
+    expect(compiled.querySelector('[data-testid="viz-stage"]')).not.toBeNull();
+    expect(compiled.querySelector('omc-integration-harness')).toBeNull();
+    fixture.destroy();
   });
 
   it('should run without zone.js', () => {

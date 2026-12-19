@@ -1,0 +1,53 @@
+
+> operations-monitoring-center@0.4.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files                                      | Names                                                 |  Raw size
+chunk-CP6OV3FM.js                                        | -                                                     |   1.93 MB | 
+chunk-KNYCHEKV.js                                        | -                                                     | 360.78 kB | 
+spec-app-core-domain-parity-legacy-parity.js             | spec-app-core-domain-parity-legacy-parity             | 230.63 kB | 
+spec-app-core-i18n-i18n-parity.js                        | spec-app-core-i18n-i18n-parity                        | 164.92 kB | 
+chunk-6PQVILGO.js                                        | -                                                     |  73.22 kB | 
+chunk-67JR43VX.js                                        | -                                                     |  39.23 kB | 
+spec-app-integration-harness-integration-harness.js      | spec-app-integration-harness-integration-harness      |  22.80 kB | 
+styles.css                                               | styles                                                |  20.83 kB | 
+spec-app-features-dashboard-dashboard-page.js            | spec-app-features-dashboard-dashboard-page            |  11.30 kB | 
+spec-app-core-providers-simulated-monitoring-provider.js | spec-app-core-providers-simulated-monitoring-provider |   8.47 kB | 
+chunk-4WPHK5LU.js                                        | -                                                     |   8.27 kB | 
+spec-app-core-state-monitoring.store.js                  | spec-app-core-state-monitoring.store                  |   7.63 kB | 
+spec-app-core-i18n-language.service.js                   | spec-app-core-i18n-language.service                   |   6.61 kB | 
+spec-app-core-state-ui.store.js                          | spec-app-core-state-ui.store                          |   5.98 kB | 
+spec-app-core-i18n-format.service.js                     | spec-app-core-i18n-format.service                     |   5.10 kB | 
+chunk-ERH7SBNY.js                                        | -                                                     |   4.79 kB | 
+chunk-RSTWSNOR.js                                        | -                                                     |   4.75 kB | 
+chunk-IBEFQD6X.js                                        | -                                                     |   4.11 kB | 
+spec-app-core-domain-mock-data.js                        | spec-app-core-domain-mock-data                        |   4.06 kB | 
+spec-app-core-domain-selectors.js                        | spec-app-core-domain-selectors                        |   3.93 kB | 
+chunk-WTFM46HU.js                                        | -                                                     |   3.28 kB | 
+spec-app-core-domain-simulation.js                       | spec-app-core-domain-simulation                       |   3.26 kB | 
+spec-app-app.js                                          | spec-app-app                                          |   3.17 kB | 
+spec-app-core-domain-monitoring-state.js                 | spec-app-core-domain-monitoring-state                 |   2.78 kB | 
+chunk-42JMUZ5T.js                                        | -                                                     |   2.77 kB | 
+spec-app-core-domain-kpi-thresholds.js                   | spec-app-core-domain-kpi-thresholds                   |   1.59 kB | 
+chunk-XNQXWA64.js                                        | -                                                     |   1.50 kB | 
+init-testbed.js                                          | init-testbed                                          |   1.21 kB | 
+chunk-XMGM7WZ5.js                                        | -                                                     |   1.04 kB | 
+vitest-mock-patch.js                                     | vitest-mock-patch                                     | 974 bytes | 
+chunk-ZCJEITZY.js                                        | -                                                     | 691 bytes | 
+chunk-27BLKUXL.js                                        | -                                                     | 279 bytes | 
+
+                                                         | Initial total                                         |   2.94 MB
+
+Application bundle generation complete. [2.353 seconds] - 2026-12-19T22:10:18.848Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  15 passed (15)
+      Tests  626 passed (626)
+   Start at  22:10:18
+   Duration  2.94s (transform 4.43s, setup 1.93s, import 5.86s, tests 3.36s, environment 8.10s)
+

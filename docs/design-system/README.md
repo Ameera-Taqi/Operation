@@ -1,8 +1,9 @@
 # M3.5 — Design System and Visual Architecture
 
 **Status: approved by the owner on 2026-12-20, with the conditions recorded in §5.** This folder is
-the governing design specification for M4–M9. Nothing in it is implemented yet: M3.5 was design
-and planning only, and token values appear here as documentation until M4.
+the governing design specification for M4–M9. M4 implemented the tokens, typography, icons and
+dashboard layout (`src/styles/tokens/`, `docs/migration/m4/`); chart and Three.js sections apply
+from M5 and M6.
 
 **Precedence:** the approved visual references (Design 02, Design 03) take precedence over the
 appearance of the legacy dashboard. `legacy/` remains the functional reference only.

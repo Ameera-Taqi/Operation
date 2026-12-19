@@ -1,0 +1,91 @@
+<div class="tools" role="toolbar" aria-orientation="vertical" [attr.aria-label]="i18n.translate('a11y.vizTools')">
+  <button
+    type="button"
+    class="omc-icon-btn"
+    data-testid="viz-fullscreen"
+    [attr.aria-pressed]="fullscreen()"
+    [attr.aria-disabled]="canFullscreen ? null : true"
+    [attr.aria-label]="i18n.translate(fullscreen() ? 'viz.exitFullscreen' : 'viz.fullscreen')"
+    [omcTooltip]="i18n.translate(fullscreen() ? 'viz.exitFullscreen' : 'viz.fullscreen')"
+    (click)="canFullscreen && toggleFullscreen()"
+  >
+    <omc-icon [name]="fullscreen() ? 'compress' : 'expand'" />
+  </button>
+
+  <span class="divider" aria-hidden="true"></span>
+
+  @for (tool of cameraTools; track tool.key) {
+    <button
+      type="button"
+      class="omc-icon-btn"
+      aria-disabled="true"
+      [attr.data-testid]="tool.testId"
+      [attr.aria-label]="i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
+      [omcTooltip]="i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
+    >
+      <omc-icon [name]="tool.icon" />
+    </button>
+  }
+
+  <span class="divider" aria-hidden="true"></span>
+
+  <div class="menu-anchor">
+    <button
+      type="button"
+      class="omc-icon-btn"
+      data-testid="viz-layers"
+      aria-haspopup="true"
+      aria-controls="omc-viz-layers"
+      [attr.aria-expanded]="open() === 'layers'"
+      [attr.aria-label]="i18n.translate('viz.layers')"
+      [omcTooltip]="i18n.translate('viz.layers')"
+      (click)="toggle('layers')"
+    >
+      <omc-icon name="layers" />
+    </button>
+    @if (open() === 'layers') {
+      <div class="popover" id="omc-viz-layers" role="group" [attr.aria-label]="i18n.translate('viz.layers')">
+        <p class="popover-title">{{ i18n.translate('viz.layers') }}</p>
+        @for (layer of layers; track layer) {
+          <label class="check">
+            <input
+              type="checkbox"
+              [attr.data-layer]="layer"
+              [checked]="ui.layers()[layer]"
+              (change)="ui.toggleLayer(layer)"
+            />
+            <span>{{ i18n.translate('viz.layer.' + layer) }}</span>
+          </label>
+        }
+        <p class="popover-note">{{ i18n.translate('viz.pendingControl') }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="menu-anchor">
+    <button
+      type="button"
+      class="omc-icon-btn"
+      data-testid="viz-help"
+      aria-controls="omc-viz-help"
+      [attr.aria-expanded]="open() === 'help'"
+      [attr.aria-label]="i18n.translate('a11y.help')"
+      [omcTooltip]="i18n.translate('a11y.help')"
+      (click)="toggle('help')"
+    >
+      <omc-icon name="interrogation" />
+    </button>
+    @if (open() === 'help') {
+      <div class="popover popover--help" id="omc-viz-help" role="note">
+        <p>{{ i18n.translate('viz.help') }}</p>
+        <a
+          class="credit"
+          href="https://www.flaticon.com/uicons"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="icon-credit"
+        >{{ i18n.translate('viz.iconCredit') }}</a>
+      </div>
+    }
+  </div>
+</div>

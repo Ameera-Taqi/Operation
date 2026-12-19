@@ -1,0 +1,76 @@
+@use 'sass:map';
+@use 'primitives' as p;
+
+// Semantic tokens as CSS custom properties (DESIGN-SYSTEM.md §2–§5, §13).
+:root {
+  color-scheme: dark;
+  --omc-ui-scale: 1;
+
+  --omc-bg-canvas: #{map.get(p.$omc-palette, 'navy-950')};
+  --omc-bg-app: #{map.get(p.$omc-palette, 'navy-900')};
+  --omc-surface-1: #{map.get(p.$omc-palette, 'navy-850')};
+  --omc-surface-2: #{map.get(p.$omc-palette, 'navy-800')};
+  --omc-surface-3: #{map.get(p.$omc-palette, 'navy-750')};
+  --omc-surface-overlay: rgb(6 16 28 / 0.84);
+  --omc-surface-scrim: rgb(2 7 15 / 0.6);
+
+  --omc-border-subtle: #16304a;
+  --omc-border-default: #{map.get(p.$omc-palette, 'navy-600')};
+  --omc-border-control: #{map.get(p.$omc-palette, 'navy-500')};
+  --omc-border-accent: rgb(39 197 255 / 0.45);
+  --omc-border-focus: #{map.get(p.$omc-palette, 'cyan-500')};
+
+  --omc-text-primary: #{map.get(p.$omc-palette, 'white-100')};
+  --omc-text-secondary: #{map.get(p.$omc-palette, 'slate-200')};
+  --omc-text-muted: #{map.get(p.$omc-palette, 'slate-300')};
+  --omc-text-disabled: #{map.get(p.$omc-palette, 'slate-600')};
+  --omc-text-inverse: #{map.get(p.$omc-palette, 'navy-900')};
+
+  --omc-accent: #{map.get(p.$omc-palette, 'cyan-500')};
+  --omc-accent-strong: #{map.get(p.$omc-palette, 'cyan-300')};
+  --omc-accent-tint: #{map.get(p.$omc-palette, 'cyan-900')};
+  --omc-primary-fill: #{map.get(p.$omc-palette, 'blue-500')};
+  --omc-primary-text: #{map.get(p.$omc-palette, 'blue-400')};
+  --omc-holo: #{map.get(p.$omc-palette, 'teal-400')};
+  --omc-traffic: #{map.get(p.$omc-palette, 'cyan-500')};
+  --omc-series-2: #{map.get(p.$omc-palette, 'violet-400')};
+
+  @each $status, $values in p.$omc-status {
+    --omc-status-#{$status}: #{map.get($values, base)};
+    --omc-status-#{$status}-text: #{map.get($values, text)};
+    --omc-status-#{$status}-tint: #{map.get($values, tint)};
+  }
+
+  --omc-space-1: 2px;
+  --omc-space-2: 4px;
+  --omc-space-3: 6px;
+  --omc-space-4: 8px;
+  --omc-space-5: 12px;
+  --omc-space-6: 16px;
+  --omc-space-7: 20px;
+  --omc-space-8: 24px;
+  --omc-space-9: 32px;
+  --omc-space-10: 40px;
+  --omc-space-11: 48px;
+
+  --omc-radius-xs: 4px;
+  --omc-radius-sm: 6px;
+  --omc-radius-md: 10px;
+  --omc-radius-lg: 14px;
+  --omc-radius-pill: 999px;
+
+  --omc-elevation-1: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 8px 24px rgb(0 0 0 / 0.35);
+  --omc-elevation-2: 0 16px 40px rgb(0 0 0 / 0.5);
+  --omc-glow-accent: 0 0 0 1px rgb(39 197 255 / 0.35), 0 0 16px rgb(39 197 255 / 0.18);
+  --omc-glow-critical: 0 0 0 1px rgb(255 65 77 / 0.45), 0 0 18px rgb(255 65 77 / 0.22);
+  --omc-glow-healthy: 0 0 12px rgb(53 219 101 / 0.22);
+  --omc-blur-overlay: blur(12px) saturate(120%);
+  --omc-card-edge: linear-gradient(90deg, transparent, var(--omc-border-accent), transparent);
+
+  --omc-z-stage-overlay: 10;
+  --omc-z-panel: 30;
+  --omc-z-dropdown: 40;
+  --omc-z-tooltip: 50;
+  --omc-z-toast: 60;
+  --omc-z-modal: 70;
+}

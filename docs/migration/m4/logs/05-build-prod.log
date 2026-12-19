@@ -1,0 +1,22 @@
+
+> operations-monitoring-center@0.4.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-2BPWOFHW.js    | main          | 420.35 kB |               100.78 kB
+styles-CBMLYR6G.css | styles        |  17.21 kB |                 3.09 kB
+
+                    | Initial total | 437.56 kB |               103.88 kB
+
+Application bundle generation complete. [1.851 seconds] - 2026-12-19T22:10:26.867Z
+
+▲ [WARNING] Unable to locate stylesheet: /assets/icons/uicons/css/regular/rounded.css
+
+
+▲ [WARNING] Unable to locate stylesheet: /assets/icons/uicons/css/solid/rounded.css
+
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

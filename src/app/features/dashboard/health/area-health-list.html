@@ -1,0 +1,45 @@
+<omc-card
+  [title]="i18n.translate('viz.assetNav')"
+  icon="layers"
+  [help]="i18n.translate('areas.help')"
+  [scroll]="true"
+>
+  <ul class="list" data-testid="area-list">
+    @for (row of monitoring.areaHealthRows(); track row.asset.id) {
+      @let selected = row.asset.id === monitoring.selectedAreaId();
+      @let focus = focusAreas();
+      <li>
+        <button
+          type="button"
+          class="row"
+          data-testid="area-row"
+          [attr.data-asset-id]="row.asset.id"
+          [attr.data-status]="row.status"
+          [class.is-selected]="selected"
+          [class.is-dimmed]="focus !== null && !focus.has(row.asset.id)"
+          [class.is-focus]="focus !== null && focus.has(row.asset.id)"
+          [attr.aria-pressed]="selected"
+          (click)="ui.openEntity(row.asset.id)"
+        >
+          <span class="omc-tile omc-tile--{{ row.status === 'healthy' ? 'none' : row.status }} icon">
+            <omc-icon [name]="typeIcon[row.asset.type]" [solid]="true" />
+          </span>
+          <span class="name">{{ i18n.translate(row.asset.labelKey) }}</span>
+          <span class="value omc-num" [attr.data-testid]="'area-availability'">
+            @if (row.availability === null) {
+              <span class="flag">{{ i18n.translate('data.unavailable') }}</span>
+            } @else if (row.availability === undefined) {
+              <span class="flag">{{ i18n.translate('data.missing') }}</span>
+            } @else {
+              {{ format.percent(row.availability) }}
+            }
+          </span>
+          <span class="status omc-c-{{ row.status }}">
+            <omc-icon [name]="statusIcon[row.status]" [solid]="true" />
+            <span class="omc-sr-only">{{ i18n.translate('health.' + row.status) }}</span>
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</omc-card>

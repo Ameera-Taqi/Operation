@@ -114,17 +114,17 @@ Configuration:
 ```
 src/
   main.ts, index.html, styles.scss
-  styles/                 global SCSS partials (_base.scss)
+  styles/                 global SCSS: tokens/ (design tokens), _base.scss, _components.scss
   app/
     app.ts|html|scss|spec.ts, app.config.ts, app.routes.ts
     core/                 models/ domain/ providers/ state/ i18n/ debug/
-    shared/               components/ directives/ pipes/
-    visualization/        engine/ components/ services/
-    features/             dashboard/ infrastructure/ network/ cybersecurity/ alerts/ reports/
-    integration-harness/  temporary M3 integration check (removed in M4)
+    shared/               components/ directives/ pipes/ presentation/
+    visualization/        engine/ components/ (stage, mode switcher, toolbar, rail, details panel) services/
+    features/             dashboard/ (page, header, health, incidents, analytics) infrastructure/ network/ cybersecurity/ alerts/ reports/
+    integration-harness/  former M3 check; unreferenced since M4, kept until the owner approves deletion
 public/
   favicon.ico
-  assets/                 models/ images/ i18n/
+  assets/                 models/ images/ i18n/ fonts/ (Cairo, Inter) icons/uicons/ (Flaticon)
 e2e/                      Playwright tests (*.e2e.ts), tsconfig.json
 playwright.config.ts
 ```

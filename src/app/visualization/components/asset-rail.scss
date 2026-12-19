@@ -1,0 +1,89 @@
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--omc-space-3);
+  max-height: 100%;
+  padding: var(--omc-space-3);
+  border: 1px solid var(--omc-border-default);
+  border-radius: var(--omc-radius-md);
+  background: rgb(6 17 30 / 0.55);
+  backdrop-filter: var(--omc-blur-overlay);
+}
+
+.rail-title {
+  display: grid;
+  place-items: center;
+  height: calc(24px * var(--omc-ui-scale));
+  color: var(--omc-accent);
+}
+
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omc-space-2);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(34px * var(--omc-ui-scale));
+  height: calc(34px * var(--omc-ui-scale));
+  border: 1px solid var(--omc-border-subtle);
+  border-radius: var(--omc-radius-sm);
+  background: var(--omc-surface-2);
+  color: var(--omc-text-secondary);
+  font-size: calc(15px * var(--omc-ui-scale));
+  transition:
+    background var(--omc-duration-fast) var(--omc-ease-standard),
+    opacity var(--omc-duration-base) var(--omc-ease-standard);
+
+  &:hover {
+    background: var(--omc-surface-3);
+    color: var(--omc-text-primary);
+    border-color: var(--omc-border-control);
+  }
+
+  &.status-warning {
+    color: var(--omc-status-warning-text);
+  }
+  &.status-critical {
+    color: var(--omc-status-critical-text);
+    border-color: rgb(255 65 77 / 0.4);
+  }
+  &.status-unavailable {
+    color: var(--omc-status-unavailable-text);
+  }
+
+  &.is-selected {
+    background: var(--omc-accent-tint);
+    border-color: var(--omc-accent);
+    box-shadow: var(--omc-glow-accent);
+    color: var(--omc-text-primary);
+  }
+
+  &.is-dimmed {
+    opacity: 0.4;
+  }
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  width: 6px;
+  height: 6px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--omc-text-secondary);
+  font-size: var(--omc-fs-caption);
+}

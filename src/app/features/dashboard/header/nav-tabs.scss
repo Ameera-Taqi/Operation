@@ -1,0 +1,129 @@
+@use 'tokens/breakpoints' as bp;
+
+:host {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  gap: calc(6px * var(--omc-ui-scale));
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: calc(92px * var(--omc-ui-scale));
+  height: calc(52px * var(--omc-ui-scale));
+  padding: 0 var(--omc-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--omc-radius-sm);
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--omc-duration-fast) var(--omc-ease-standard),
+    color var(--omc-duration-fast) var(--omc-ease-standard);
+
+  omc-icon {
+    font-size: calc(19px * var(--omc-ui-scale));
+  }
+
+  &:hover {
+    background: var(--omc-surface-3);
+    color: var(--omc-text-secondary);
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  &.is-active {
+    background: linear-gradient(180deg, rgb(39 197 255 / 0.22), rgb(6 50 74 / 0.9));
+    border-color: rgb(39 197 255 / 0.55);
+    box-shadow: var(--omc-glow-accent);
+    color: var(--omc-text-primary);
+
+    omc-icon {
+      color: var(--omc-accent-strong);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 18%;
+      inset-block-end: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--omc-accent);
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+}
+
+// lg: icon-only tabs below 1400 px (labels in tooltips / screen-reader text).
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .tab {
+    min-width: calc(52px * var(--omc-ui-scale));
+    height: calc(44px * var(--omc-ui-scale));
+    padding: 0 var(--omc-space-4);
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+}
+
+// sm / xs: navigation in a menu.
+@include bp.down(md) {
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .list {
+    display: none;
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    z-index: var(--omc-z-dropdown);
+    flex-direction: column;
+    min-width: 220px;
+    padding: var(--omc-space-3);
+    border: 1px solid var(--omc-border-default);
+    border-radius: var(--omc-radius-md);
+    background: var(--omc-surface-1);
+    box-shadow: var(--omc-elevation-2);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--omc-space-4);
+    width: 100%;
+    height: 44px;
+  }
+}

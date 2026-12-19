@@ -82,6 +82,20 @@ describe('FormatService (English)', () => {
   });
 });
 
+describe('FormatService time zone name', () => {
+  it('returns the short local time-zone name in the active locale', async () => {
+    const { format, i18n } = await setup('en');
+    const expected = (locale: string) =>
+      new Intl.DateTimeFormat(locale, { timeZoneName: 'short' })
+        .formatToParts(LOCAL_TIME)
+        .find((p) => p.type === 'timeZoneName')!.value;
+    expect(format.timeZoneName(LOCAL_TIME)).toBe(expected('en-GB'));
+    await i18n.setLanguage('ar');
+    expect(format.timeZoneName(LOCAL_TIME)).toBe(expected('ar-SA-u-nu-latn'));
+    expect(ARABIC_INDIC_DIGITS.test(format.timeZoneName(LOCAL_TIME))).toBe(false);
+  });
+});
+
 describe('FormatService reactivity', () => {
   it('recomputes formatted values when the language changes', async () => {
     const { i18n, format } = await setup('ar');

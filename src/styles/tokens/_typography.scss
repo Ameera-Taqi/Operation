@@ -1,0 +1,79 @@
+// Self-hosted Cairo (Arabic + Latin) and Inter (Latin), SIL OFL 1.1 — DS-08.
+$omc-weights: 400, 500, 600, 700;
+
+$cairo-arabic-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+  U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+$latin-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+  U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+@each $w in $omc-weights {
+  @font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: $w;
+    font-display: swap;
+    src: url('/assets/fonts/cairo/cairo-arabic-#{$w}-normal.woff2') format('woff2');
+    unicode-range: $cairo-arabic-range;
+  }
+  @font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: $w;
+    font-display: swap;
+    src: url('/assets/fonts/cairo/cairo-latin-#{$w}-normal.woff2') format('woff2');
+    unicode-range: $latin-range;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: $w;
+    font-display: swap;
+    src: url('/assets/fonts/inter/inter-latin-#{$w}-normal.woff2') format('woff2');
+    unicode-range: $latin-range;
+  }
+}
+
+:root {
+  --omc-font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --omc-font-en: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --omc-font-numeric: 'Inter', 'Cairo', sans-serif;
+  --omc-font-ui: var(--omc-font-ar);
+  --omc-lh-factor: 1;
+
+  --omc-fs-caption: max(12px, calc(12px * var(--omc-ui-scale)));
+  --omc-fs-body-sm: max(12px, calc(13px * var(--omc-ui-scale)));
+  --omc-fs-body: calc(14px * var(--omc-ui-scale));
+  --omc-fs-title-sm: calc(16px * var(--omc-ui-scale));
+  --omc-fs-title: calc(18px * var(--omc-ui-scale));
+  --omc-fs-app-title: calc(20px * var(--omc-ui-scale));
+  --omc-fs-metric: calc(22px * var(--omc-ui-scale));
+  --omc-fs-kpi: calc(28px * var(--omc-ui-scale));
+  --omc-fs-hero: calc(36px * var(--omc-ui-scale));
+}
+
+html[lang='ar'] {
+  --omc-font-ui: var(--omc-font-ar);
+  --omc-lh-factor: 1.12;
+}
+
+html[lang='en'] {
+  --omc-font-ui: var(--omc-font-en);
+}
+
+@media (max-width: 1599px) {
+  :root {
+    --omc-ui-scale: 0.9375;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --omc-ui-scale: 0.875;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --omc-ui-scale: 1.25;
+  }
+}

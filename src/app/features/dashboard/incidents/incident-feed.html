@@ -1,0 +1,44 @@
+<omc-card
+  [title]="i18n.translate('alerts.title')"
+  icon="signal-stream"
+  [help]="i18n.translate('alerts.help')"
+  [count]="format.number(monitoring.alerts().length)"
+  [scroll]="true"
+>
+  <ul class="feed" aria-live="polite" data-testid="incident-feed">
+    @for (alert of monitoring.alerts(); track alert.id) {
+      @let focused = alert.id === monitoring.focusAlertId();
+      <li>
+        <button
+          type="button"
+          class="row row--{{ variant(alert.severity) }}"
+          data-testid="alert"
+          [attr.data-alert-id]="alert.id"
+          [attr.data-severity]="alert.severity"
+          [class.is-focused]="focused"
+          [class.is-hot]="alert.severity === 'critical' && alert.status === 'active'"
+          [attr.aria-pressed]="focused"
+          [attr.aria-label]="accessibleName(alert)"
+          (click)="ui.toggleAlertFocus(alert.id)"
+        >
+          <span class="omc-tile omc-tile--{{ alert.severity === 'healthy' ? 'none' : alert.severity }} tile">
+            <omc-icon [name]="categoryIcon[alert.category]" [solid]="true" />
+          </span>
+          <span class="main">
+            <span class="top">
+              <span class="title">{{ i18n.translate(alert.titleKey) }}</span>
+              <span class="time">{{ format.minutesAgo(alert.minutesAgo) }}</span>
+            </span>
+            <span class="desc">{{ i18n.translate(alert.descKey) }}</span>
+            <span class="tags">
+              <omc-severity [severity]="alert.severity" />
+              <omc-alert-tags [alert]="alert" />
+            </span>
+          </span>
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">{{ i18n.translate('context.none') }}</li>
+    }
+  </ul>
+</omc-card>

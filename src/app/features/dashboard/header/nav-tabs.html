@@ -1,0 +1,37 @@
+<nav class="nav" [attr.aria-label]="i18n.translate('a11y.primaryNav')">
+  <button
+    type="button"
+    class="omc-icon-btn menu-toggle"
+    data-testid="nav-menu"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="omc-nav-list"
+    [attr.aria-label]="i18n.translate('nav.menu')"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    <omc-icon name="menu-burger" />
+  </button>
+  <ul id="omc-nav-list" class="list" [class.is-open]="menuOpen()">
+    @for (item of items; track item.id) {
+      @let current = item.id === active;
+      <li>
+        <a
+          class="tab"
+          href="#"
+          data-testid="nav-tab"
+          [attr.data-nav]="item.id"
+          [class.is-active]="current"
+          [attr.aria-current]="current ? 'page' : null"
+          [attr.aria-disabled]="current ? null : 'true'"
+          [omcTooltip]="current ? null : i18n.translate('nav.soon')"
+          (click)="$event.preventDefault()"
+        >
+          <omc-icon [name]="item.icon" />
+          <span class="label">{{ i18n.translate('nav.' + item.id) }}</span>
+          @if (!current) {
+            <span class="omc-sr-only">({{ i18n.translate('nav.soon') }})</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

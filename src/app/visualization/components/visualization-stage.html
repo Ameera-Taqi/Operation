@@ -1,0 +1,43 @@
+<section
+  #stage
+  class="stage"
+  data-testid="viz-stage"
+  [attr.data-mode]="ui.vizMode()"
+  [class.has-panel]="ui.isPanelOpen()"
+  [attr.aria-label]="i18n.translate('a11y.stage')"
+>
+  <div class="scene" dir="ltr" data-testid="scene-host">
+    <div class="glow" aria-hidden="true"></div>
+    @if (ui.layers().grid) {
+      <div class="floor" aria-hidden="true"></div>
+    }
+    <div class="pending">
+      <omc-icon [name]="ui.vizMode() === 'infrastructure' ? 'cubes' : 'chart-network'" [size]="22" />
+      <p class="pending-mode" [attr.dir]="i18n.direction()">
+        {{ i18n.translate(ui.vizMode() === 'infrastructure' ? 'viz.infra' : 'viz.topology') }}
+      </p>
+      <p class="pending-text" [attr.dir]="i18n.direction()">{{ i18n.translate('viz.pending') }}</p>
+    </div>
+  </div>
+
+  <div class="top">
+    <omc-mode-switcher />
+    <omc-focus-chip class="focus" />
+  </div>
+
+  @if (ui.vizMode() === 'infrastructure') {
+    <omc-asset-rail class="rail" />
+  }
+
+  <omc-viz-toolbar class="tools" [target]="stage" />
+
+  <div class="panel-slot">
+    <omc-details-panel />
+  </div>
+
+  <omc-scenario-selector class="scenario" />
+
+  <div class="stage-legend">
+    <omc-legend [compact]="true" />
+  </div>
+</section>

@@ -1,0 +1,236 @@
+@use 'tokens/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+/* —— xl (1600–2199) is the reference layout —— */
+.shell {
+  display: grid;
+  grid-template-areas:
+    'header header header'
+    'start stage end'
+    'bottom bottom bottom';
+  grid-template-columns: 352px minmax(0, 1fr) 432px;
+  grid-template-rows: 72px minmax(0, 1fr) 256px;
+  gap: 12px;
+  height: 100dvh;
+  padding: 0 12px 12px;
+  overflow: hidden;
+}
+
+.header {
+  grid-area: header;
+  margin-inline: -12px;
+}
+
+.start,
+.end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: inherit;
+  min-height: 0;
+  min-width: 0;
+}
+
+.start {
+  grid-area: start;
+  grid-template-rows: 212px 76px minmax(0, 1fr);
+}
+
+.stage {
+  grid-area: stage;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+
+  omc-visualization-stage {
+    flex: 1;
+  }
+}
+
+.end {
+  grid-area: end;
+  grid-template-rows: minmax(0, 1fr) 220px 112px;
+}
+
+.bottom {
+  grid-area: bottom;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1.1fr 1.35fr 0.8fr;
+  gap: inherit;
+  min-height: 0;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.scrim {
+  display: none;
+}
+
+/* —— xxl —— */
+@include bp.up(xxl) {
+  .shell {
+    grid-template-columns: 448px minmax(0, 1fr) 544px;
+    grid-template-rows: 88px minmax(0, 1fr) 336px;
+    gap: 16px;
+    padding: 0 16px 16px;
+  }
+  .header {
+    margin-inline: -16px;
+  }
+  .start {
+    grid-template-rows: 272px 100px minmax(0, 1fr);
+  }
+  .end {
+    grid-template-rows: minmax(0, 1fr) 280px 156px;
+  }
+}
+
+/* —— lg (1280–1599): the legend moves into the stage —— */
+@include bp.down(xl) {
+  .shell {
+    grid-template-columns: 296px minmax(0, 1fr) 352px;
+    grid-template-rows: 60px minmax(0, 1fr) 208px;
+    gap: 10px;
+    padding: 0 10px 10px;
+  }
+  .header {
+    margin-inline: -10px;
+  }
+  .start {
+    grid-template-rows: 184px 64px minmax(0, 1fr);
+  }
+  .end {
+    grid-template-rows: minmax(0, 1fr) 176px 90px;
+  }
+  .bottom {
+    grid-template-columns: 1.45fr 1fr 1.1fr 1.35fr;
+  }
+  .legend {
+    display: none;
+  }
+}
+
+/* Short desktop viewports scroll instead of crushing the columns. */
+@media (min-width: 1280px) and (max-height: 719px) {
+  .shell {
+    height: auto;
+    min-height: 720px;
+  }
+}
+
+/* —— md (1024–1279): health strip, stage, analytics 2×2; incidents in a drawer —— */
+@include bp.down(lg) {
+  .shell {
+    grid-template-areas:
+      'header'
+      'start'
+      'stage'
+      'bottom';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px auto minmax(520px, 62vh) auto;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .start {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+  .hero {
+    min-height: 184px;
+  }
+  .areas {
+    display: none;
+  }
+  .bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 200px;
+  }
+  .end {
+    position: fixed;
+    z-index: var(--omc-z-modal);
+    inset-block: 64px 10px;
+    inset-inline-end: 10px;
+    width: min(400px, calc(100vw - 20px));
+    grid-template-rows: minmax(0, 1fr) 200px 110px;
+    transform: translateX(calc(100% + 20px));
+    visibility: hidden;
+    transition:
+      transform var(--omc-duration-base) var(--omc-ease-standard),
+      visibility 0s linear var(--omc-duration-base);
+  }
+  :host-context([dir='rtl']) .end {
+    transform: translateX(calc(-100% - 20px));
+  }
+  .drawer-open .end {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--omc-duration-base) var(--omc-ease-standard);
+  }
+  .drawer-open .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--omc-z-modal) - 1);
+    background: var(--omc-surface-scrim);
+  }
+}
+
+/* —— sm (768–1023): single column, incidents inline —— */
+@include bp.down(md) {
+  .shell {
+    grid-template-areas:
+      'header'
+      'start'
+      'stage'
+      'end'
+      'bottom';
+    grid-template-rows: 56px auto 480px auto auto;
+  }
+  .end,
+  :host-context([dir='rtl']) .end {
+    position: static;
+    width: auto;
+    transform: none;
+    visibility: visible;
+    grid-template-rows: 420px auto 140px;
+  }
+  .scrim,
+  .drawer-open .scrim {
+    display: none;
+  }
+}
+
+/* —— xs (< 768): monitoring-first stack —— */
+@include bp.down(sm) {
+  .shell {
+    grid-template-areas:
+      'header'
+      'start'
+      'end'
+      'stage'
+      'bottom';
+    grid-template-rows: 56px auto auto 420px auto;
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+  .header {
+    margin-inline: -8px;
+  }
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+
+    > * {
+      min-height: 180px;
+    }
+  }
+}

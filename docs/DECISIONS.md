@@ -64,6 +64,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | Design 02 (`design-02.png`, SHA-256 `4d9efa0f…`) and Design 03 (`design-03.png`, `b8aa2516…`) are the official visual references; committed in a dedicated commit (`7f88cde`). Design 02 governs the main dashboard and Infrastructure view; Design 03 the network/cybersecurity view; one shared design system; placeholder bars in Design 03 are guidance only; no geographic locations, threats or data may be invented. | Owner M3.5 instructions |
 | 2026-12-20 | M3.5 design proposal delivered (`docs/design-system/`). Proposed decisions DS-01 … DS-18 are **pending owner approval** and are not in force. | M3.5 deliverables |
 | 2026-12-20 | **M3.5 approved.** DS-02, DS-03, DS-04, DS-05, DS-07, DS-08, DS-10, DS-12, DS-14, DS-15, DS-16, DS-17 approved as proposed. With conditions: **DS-01** mirror the dashboard layout between Arabic RTL and English LTR, never mirror the 3D scene (supersedes "panel physical positions do not mirror"); **DS-06** abstract holographic globe without invented geographic data, infrastructure platform beneath the globe retained as in Design 03, adaptive quality settings; **DS-09** subtle cinematic environment with depth, grid details and ambient lighting, no distracting decorative elements; **DS-11** verify icon licensing and attribution before reuse; **DS-13** configurable cinematic isometric camera, final framing visually validated against Design 02; **DS-18** preserve all existing assets, reassess their visual quality in M6 and request approval for any improvement. Read-only selectors, incident-context selection and layers control approved provided they introduce no duplicated business logic. The approved visual references take precedence over the legacy dashboard appearance (functional parity still mandatory). Original JPEG uploads preserved next to the PNGs (`7e6e3c0`). M4 waits for the next instruction. | Owner M3.5 approval |
+| 2026-12-20 | M3.5 approved at `4b1ea85`; M4 authorized (dashboard shell and widgets; Design 02 primary reference; no ECharts/Three.js scenes, no new dependencies, no M5/M6; 8 GiB disk threshold). | Owner M4 instructions |
+| 2026-12-20 | M4 technical decisions D-M4-01 … D-M4-07 below. M4 delivered, awaiting owner approval. | M4 implementation |
 
 ## M1 technical decisions
 
@@ -204,7 +206,37 @@ shows the key instead, so the interface can never mix languages. Both files carr
 **D-M3-06 — Temporary integration harness.** `src/app/integration-harness/` exercises provider,
 stores and localization in the browser for unit and E2E tests. Unstyled, not a design, outside the
 `core/shared/visualization/features` areas, and to be removed with `harness.notice` when the M4
-dashboard shell exists.
+dashboard shell exists. *M4:* superseded by D-M4-02.
+
+## M4 technical decisions
+
+**D-M4-01 — Incident context, not root cause.** Design 02's "Root Cause Analysis" card is built
+as **Incident context** from the `contextIncident` selector (focused alert, otherwise the
+highest-priority active one). The source data has no root-cause field, so none is claimed; impact
+and affected-path notes are shown only when present.
+
+**D-M4-02 — Harness retained, unreferenced.** `src/app/integration-harness/` is no longer
+rendered; its behaviour is covered by `dashboard-page.spec.ts` and the E2E suite. Deletion
+(including the `harness.notice` key) waits for owner approval, per the no-automatic-deletion rule.
+
+**D-M4-03 — Status colour check as a tool script.** `npm run tokens:check`
+(`tools/tokens/check-status-tokens.mjs`) compares `KPI_STATUS_COLOR` with the SCSS status tokens.
+A Vitest spec could not read SCSS files without adding Node types to the spec configuration.
+
+**D-M4-04 — Responsive behaviour.** Grid breakpoints follow `DASHBOARD-LAYOUT.md`; overlays inside
+the stage respond to its width through a container query (`stage-top`), so labels collapse
+before they overlap. Below md the incidents column becomes a drawer; below sm the page stacks and
+scrolls. A global `.omc-sr-below-xl` utility hides secondary labels visually (not from assistive
+technology) on smaller desktops.
+
+**D-M4-05 — Header clock component.** The live clock is a separate `header-clock` component so
+the header's timer and styles stay small (component style budget 4 kB).
+
+**D-M4-06 — Identifiers are not translated.** Asset codes and evidence values carry
+`translate="no"`; the Arabic text check skips them.
+
+**D-M4-07 — E2E file names kept.** `e2e/m3-integration.e2e.ts` keeps its name (history) but now
+tests the dashboard; renaming is optional and can follow owner approval.
 
 ## Decisions not available
 

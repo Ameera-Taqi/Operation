@@ -1,0 +1,241 @@
+@let head = header();
+<aside
+  class="panel"
+  data-testid="panel"
+  [attr.data-panel]="ui.panel()"
+  [attr.aria-label]="i18n.translate(ui.panel() === 'incident' ? 'incident.title' : 'details.title')"
+  [hidden]="!head"
+>
+  @if (head) {
+    <header class="head">
+      <span class="omc-tile omc-tile--{{ head.status === 'healthy' ? 'none' : head.status }}">
+        <omc-icon [name]="head.icon" [solid]="true" />
+      </span>
+      <div class="heading">
+        <h2 class="title">{{ head.title }}</h2>
+        @if (head.subtitle && head.subtitle !== head.title) {
+          <p class="subtitle">{{ head.subtitle }}</p>
+        }
+      </div>
+      <button
+        type="button"
+        class="omc-icon-btn omc-icon-btn--ghost"
+        data-testid="panel-close"
+        [attr.aria-label]="i18n.translate('details.close')"
+        (click)="ui.closePanel()"
+      >
+        <omc-icon name="cross-small" />
+      </button>
+    </header>
+  }
+
+  <div class="content omc-scroll">
+    @if (asset(); as a) {
+      <dl class="rows">
+        <div class="row">
+          <dt>{{ i18n.translate('details.id') }}</dt>
+          <dd class="mono" dir="ltr" translate="no">{{ a.code }}</dd>
+        </div>
+        @if (a.category) {
+          <div class="row">
+            <dt>{{ i18n.translate('details.category') }}</dt>
+            <dd>{{ a.category }}</dd>
+          </div>
+        }
+        @if (a.area) {
+          <div class="row">
+            <dt>{{ i18n.translate('details.area') }}</dt>
+            <dd>{{ a.area }}</dd>
+          </div>
+        }
+        <div class="row">
+          <dt>{{ i18n.translate('details.health') }}</dt>
+          <dd><omc-status [status]="a.status" /></dd>
+        </div>
+        @if (a.members) {
+          <div class="row">
+            <dt>{{ i18n.translate('details.members') }}</dt>
+            <dd>{{ a.members }}</dd>
+          </div>
+        }
+      </dl>
+
+      @if (a.metrics; as m) {
+        <h3 class="section"><omc-icon name="chart-line-up" />{{ i18n.translate('details.metrics') }}</h3>
+        <dl class="rows" data-testid="panel-metrics">
+          @for (key of m.keys; track key) {
+            @let value = m.values[key];
+            <div class="row" [attr.data-metric]="key">
+              <dt>{{ i18n.translate('metric.' + key) }}</dt>
+              <dd>
+                @if (value === undefined) {
+                  <span class="omc-tag omc-tag--missing">{{ i18n.translate('data.missing') }}</span>
+                } @else if (value === null) {
+                  <span class="omc-tag omc-tag--unavailable">{{ i18n.translate('data.unavailable') }}</span>
+                } @else {
+                  <span class="omc-num" dir="ltr" [class.is-stale]="m.freshness === 'stale'">{{ metricText(key, value) }}</span>
+                }
+              </dd>
+            </div>
+          }
+          <div class="row">
+            <dt>{{ i18n.translate('details.lastCheck') }}</dt>
+            <dd>
+              @if (m.lastCheckSec === null) {
+                <span class="omc-tag omc-tag--unavailable">{{ i18n.translate('data.unavailable') }}</span>
+              } @else {
+                {{ format.secondsAgo(m.lastCheckSec) }}
+              }
+            </dd>
+          </div>
+          <div class="row">
+            <dt>{{ i18n.translate('details.freshness') }}</dt>
+            <dd class="tags">
+              <span class="omc-tag" [class.omc-tag--stale]="m.freshness === 'stale'" [class.omc-tag--unavailable]="m.freshness === 'unavailable'">
+                {{ i18n.translate('freshness.' + m.freshness) }}
+              </span>
+              <span class="omc-tag omc-tag--simulated">{{ i18n.translate('data.simulated') }}</span>
+            </dd>
+          </div>
+        </dl>
+      }
+
+      <h3 class="section"><omc-icon name="link-alt" />{{ i18n.translate('details.connected') }}</h3>
+      <ng-container *ngTemplateOutlet="chipList; context: { $implicit: a.connected }" />
+
+      @if (a.dependents && a.dependents.items.length) {
+        <h3 class="section"><omc-icon name="sitemap" />{{ i18n.translate('details.dependents') }}</h3>
+        <ng-container *ngTemplateOutlet="chipList; context: { $implicit: a.dependents }" />
+      }
+
+      <h3 class="section"><omc-icon name="bell" />{{ i18n.translate('details.related') }}</h3>
+      @if (a.related.length) {
+        <ul class="related">
+          @for (alert of a.related; track alert.id) {
+            <li>
+              <button type="button" class="related-alert" [attr.data-alert]="alert.id" (click)="ui.focusAlert(alert.id)">
+                <omc-severity [severity]="alert.severity" />
+                <span>{{ i18n.translate(alert.titleKey) }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="empty">{{ i18n.translate('details.none') }}</p>
+      }
+
+      <p class="note">{{ i18n.translate('details.readonly') }}</p>
+      @if (a.tool) {
+        <a class="omc-text-btn link" [href]="a.tool" target="_blank" rel="noopener">
+          <omc-icon name="arrow-up-right-from-square" [mirrorInRtl]="true" />
+          {{ i18n.translate('details.adminLink') }}
+        </a>
+      }
+    }
+
+    @if (incident(); as inc) {
+      <dl class="rows">
+        <div class="row">
+          <dt>{{ i18n.translate('incident.severity') }}</dt>
+          <dd><omc-severity [severity]="inc.alert.severity" /></dd>
+        </div>
+        <div class="row">
+          <dt>{{ i18n.translate('incident.status') }}</dt>
+          <dd><span class="omc-tag">{{ i18n.translate('alertStatus.' + inc.alert.status) }}</span></dd>
+        </div>
+        <div class="row">
+          <dt>{{ i18n.translate('incident.confidence') }}</dt>
+          <dd>
+            <span class="omc-tag" [class.omc-tag--suspected]="!inc.alert.confirmed">
+              {{ i18n.translate('confidence.' + inc.alert.confidence) }}
+            </span>
+          </dd>
+        </div>
+        <div class="row">
+          <dt>{{ i18n.translate('incident.source') }}</dt>
+          <dd>{{ i18n.translate(inc.alert.sourceKey) }}</dd>
+        </div>
+        <div class="row">
+          <dt>{{ i18n.translate('incident.detected') }}</dt>
+          <dd><span class="omc-num" dir="ltr">{{ inc.detected }}</span> · {{ format.minutesAgo(inc.alert.minutesAgo) }}</dd>
+        </div>
+      </dl>
+
+      <h3 class="section"><omc-icon name="cubes" />{{ i18n.translate('incident.assets') }}</h3>
+      <ng-container *ngTemplateOutlet="chipList; context: { $implicit: inc.assets }" />
+
+      <h3 class="section"><omc-icon name="info" />{{ i18n.translate('incident.description') }}</h3>
+      <p class="text">{{ i18n.translate(inc.alert.descKey) }}</p>
+
+      <h3 class="section"><omc-icon name="triangle-warning" />{{ i18n.translate('incident.impact') }}</h3>
+      <p class="text">{{ i18n.translate(inc.alert.impactKey) }}</p>
+
+      <h3 class="section"><omc-icon name="route" />{{ i18n.translate('incident.path') }}</h3>
+      @if (inc.path.length) {
+        <ul class="path">
+          @for (link of inc.path; track link.id) {
+            <li>
+              <span dir="auto">{{ link.from }}</span>
+              <omc-icon name="arrow-small-right" [mirrorInRtl]="true" class="arrow" />
+              <span dir="auto">{{ link.to }}</span>
+            </li>
+          }
+        </ul>
+      }
+      @if (inc.pathNote) {
+        <p class="note tight">{{ i18n.translate(inc.pathNote) }}</p>
+      }
+
+      <h3 class="section"><omc-icon name="search-alt" />{{ i18n.translate('incident.evidence') }}</h3>
+      <dl class="rows">
+        @for (entry of inc.alert.evidence; track $index) {
+          <div class="row">
+            <dt>{{ i18n.translate(entry[0]) }}</dt>
+            <dd class="mono" [attr.translate]="entry[1].startsWith('@') ? null : 'no'">{{ evidenceText(entry[1]) }}</dd>
+          </div>
+        }
+      </dl>
+
+      <h3 class="section"><omc-icon name="list-check" />{{ i18n.translate('incident.steps') }}</h3>
+      <ol class="steps">
+        @for (step of inc.alert.stepKeys; track step) {
+          <li>{{ i18n.translate(step) }}</li>
+        }
+      </ol>
+
+      <h3 class="section"><omc-icon name="arrow-up-right-from-square" />{{ i18n.translate('incident.external') }}</h3>
+      @if (inc.tool) {
+        <a class="omc-text-btn link" [href]="inc.tool" target="_blank" rel="noopener">
+          <omc-icon name="arrow-up-right-from-square" [mirrorInRtl]="true" />
+          {{ i18n.translate('incident.open') }}
+        </a>
+      } @else {
+        <p class="empty">{{ i18n.translate('incident.notConfigured') }}</p>
+      }
+
+      <p class="note">{{ i18n.translate('incident.healthNote') }} {{ i18n.translate('details.readonly') }}</p>
+      <button type="button" class="omc-text-btn exit" data-testid="panel-exit-focus" (click)="ui.exitFocus()">
+        <omc-icon name="cross-circle" />
+        {{ i18n.translate('incident.exit') }}
+      </button>
+    }
+  </div>
+</aside>
+
+<ng-template #chipList let-list>
+  @if (list.items.length) {
+    <div class="chips">
+      @for (chip of list.items; track chip.id) {
+        <button type="button" class="omc-chip" [attr.data-entity]="chip.id" (click)="ui.openEntity(chip.id)">
+          <span class="omc-dot omc-bg-{{ chip.status }}" aria-hidden="true"></span>
+          <span dir="auto">{{ chip.name }}</span>
+        </button>
+      }
+      @if (list.more) {
+        <span class="empty">{{ list.more }}</span>
+      }
+    </div>
+  } @else {
+    <p class="empty">{{ i18n.translate('details.none') }}</p>
+  }
+</ng-template>

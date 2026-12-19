@@ -1,0 +1,206 @@
+@use 'tokens/breakpoints' as bp;
+
+:host {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  --stage-inset: var(--omc-space-6);
+  --panel-width: 380px;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--omc-border-default);
+  border-radius: var(--omc-radius-lg);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 58%, rgb(22 92 150 / 0.28), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 100%, rgb(9 41 72 / 0.55), transparent 65%),
+    var(--omc-bg-canvas);
+  box-shadow:
+    inset 0 0 80px rgb(0 0 0 / 0.55),
+    var(--omc-elevation-1);
+  overflow: hidden;
+  isolation: isolate;
+
+  &:fullscreen {
+    border-radius: 0;
+  }
+}
+
+/* —— Reserved scene area (M6) —— */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  inset-inline: 20%;
+  inset-block: 35% 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(39 197 255 / 0.12), transparent);
+  filter: blur(20px);
+}
+
+.floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 46%;
+  height: 90%;
+  background:
+    linear-gradient(rgb(64 170 230 / 0.16) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgb(64 170 230 / 0.16) 1px, transparent 1px) 0 0 / 56px 56px;
+  transform: perspective(700px) rotateX(64deg);
+  transform-origin: 50% 0;
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 20%, #000 20%, transparent 75%);
+}
+
+.pending {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--omc-space-2);
+  max-width: 60%;
+  padding: var(--omc-space-6) var(--omc-space-9);
+  border: 1px dashed rgb(64 150 210 / 0.35);
+  border-radius: var(--omc-radius-md);
+  background: rgb(4 13 24 / 0.45);
+  color: var(--omc-accent);
+  text-align: center;
+}
+
+.pending-mode {
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body);
+  font-weight: 600;
+}
+
+.pending-text {
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+}
+
+/* —— Overlays —— */
+.top {
+  position: absolute;
+  z-index: var(--omc-z-stage-overlay);
+  inset-block-start: var(--stage-inset);
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--omc-space-4);
+  padding-inline: var(--omc-space-4);
+  pointer-events: none;
+  container: stage-top / inline-size;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.has-panel .top {
+  inset-inline-end: calc(var(--stage-inset) + 46px + var(--omc-space-5) + min(var(--panel-width), 100% - 140px));
+}
+
+.focus {
+  max-width: min(560px, 90%);
+}
+
+.rail {
+  position: absolute;
+  z-index: var(--omc-z-stage-overlay);
+  inset-inline-start: var(--stage-inset);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  max-height: calc(100% - 2 * var(--stage-inset) - 96px);
+}
+
+.tools {
+  position: absolute;
+  z-index: var(--omc-z-stage-overlay);
+  inset-inline-end: var(--stage-inset);
+  inset-block-start: var(--stage-inset);
+}
+
+.panel-slot {
+  position: absolute;
+  z-index: var(--omc-z-panel);
+  inset-block: var(--stage-inset);
+  inset-inline-end: calc(var(--stage-inset) + 46px + var(--omc-space-5));
+  width: min(var(--panel-width), calc(100% - 140px));
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.scenario {
+  position: absolute;
+  z-index: var(--omc-z-stage-overlay);
+  inset-inline-start: var(--stage-inset);
+  inset-block-end: var(--stage-inset);
+}
+
+.stage-legend {
+  display: none;
+  position: absolute;
+  z-index: var(--omc-z-stage-overlay);
+  inset-inline-end: var(--stage-inset);
+  inset-block-end: var(--stage-inset);
+  max-width: 48%;
+  padding: var(--omc-space-3) var(--omc-space-5);
+  border: 1px solid var(--omc-border-default);
+  border-radius: var(--omc-radius-sm);
+  background: rgb(6 17 30 / 0.6);
+  backdrop-filter: var(--omc-blur-overlay);
+}
+
+/* Below xl the legend card leaves the bottom row and lives in the stage. */
+@include bp.down(xl) {
+  .stage-legend {
+    display: block;
+  }
+  .has-panel .stage-legend {
+    display: none;
+  }
+}
+
+@include bp.down(xl) {
+  :host {
+    --stage-inset: var(--omc-space-5);
+    --panel-width: 340px;
+  }
+}
+
+@include bp.up(xxl) {
+  :host {
+    --panel-width: 440px;
+  }
+}
+
+@include bp.down(sm) {
+  .rail,
+  .stage-legend {
+    display: none;
+  }
+  .pending {
+    max-width: 70%;
+    padding: var(--omc-space-5);
+  }
+  .panel-slot {
+    inset-inline: var(--stage-inset);
+    width: auto;
+  }
+}

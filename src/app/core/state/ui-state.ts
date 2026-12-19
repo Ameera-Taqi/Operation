@@ -6,18 +6,25 @@ export type VisualizationMode = 'infrastructure' | 'topology';
 /** What the details panel shows; `null` when it is closed. */
 export type DetailsPanel = 'incident' | 'asset' | null;
 
+export type SceneLayer = 'labels' | 'traffic' | 'grid' | 'platform';
+
+/** Visibility of optional scene layers (layers menu); presentation only. */
+export type SceneLayers = Readonly<Record<SceneLayer, boolean>>;
+
 /** Presentation state only; monitoring facts live in `MonitoringStore`. */
 export interface UiState {
   readonly vizMode: VisualizationMode;
   readonly panel: DetailsPanel;
   /** Entity under the pointer (tooltip), `null` when none. */
   readonly hoveredId: string | null;
+  readonly layers: SceneLayers;
 }
 
 export const INITIAL_UI_STATE: UiState = Object.freeze({
   vizMode: 'infrastructure',
   panel: null,
   hoveredId: null,
+  layers: Object.freeze({ labels: true, traffic: true, grid: true, platform: true }),
 });
 
 /**

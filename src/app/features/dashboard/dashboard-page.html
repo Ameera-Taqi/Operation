@@ -1,0 +1,33 @@
+<div class="shell" [class.drawer-open]="drawerOpen()">
+  <omc-app-header
+    class="header"
+    [incidentsOpen]="drawerOpen()"
+    (toggleIncidents)="drawerOpen.set(!drawerOpen())"
+  />
+
+  <aside class="start" [attr.aria-label]="i18n.translate('a11y.healthColumn')">
+    <omc-health-summary-card class="hero" />
+    <omc-system-stats class="stats" />
+    <omc-area-health-list class="areas" />
+  </aside>
+
+  <main class="stage" id="omc-main">
+    <h2 class="omc-sr-only">{{ i18n.translate('a11y.stage') }}</h2>
+    <omc-visualization-stage />
+  </main>
+
+  <aside class="end" id="omc-incident-column" [attr.aria-label]="i18n.translate('a11y.incidentColumn')">
+    <omc-incident-feed class="feed" />
+    <omc-incident-context-card class="context" />
+    <omc-recent-actions class="actions" />
+  </aside>
+  <div class="scrim" aria-hidden="true" (click)="drawerOpen.set(false)"></div>
+
+  <section class="bottom" [attr.aria-label]="i18n.translate('a11y.analytics')">
+    <omc-traffic-card />
+    <omc-attack-card />
+    <omc-service-availability-card />
+    <omc-kpi-card />
+    <omc-legend-card class="legend" />
+  </section>
+</div>

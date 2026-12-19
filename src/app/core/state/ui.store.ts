@@ -3,10 +3,19 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { getEntity } from '../domain';
 import { MonitoringStore } from './monitoring.store';
-import { INITIAL_UI_STATE, UiState, VisualizationMode, panelAfterChange } from './ui-state';
+import {
+  INITIAL_UI_STATE,
+  SceneLayer,
+  UiState,
+  VisualizationMode,
+  panelAfterChange,
+} from './ui-state';
 
 const sameUi = (a: UiState, b: UiState): boolean =>
-  a.vizMode === b.vizMode && a.panel === b.panel && a.hoveredId === b.hoveredId;
+  a.vizMode === b.vizMode &&
+  a.panel === b.panel &&
+  a.hoveredId === b.hoveredId &&
+  a.layers === b.layers;
 
 /**
  * Presentation and interaction state: visualization mode, details panel and hover. User
@@ -22,6 +31,7 @@ export class UIStore {
   readonly panel = computed(() => this.ui().panel);
   readonly hoveredId = computed(() => this.ui().hoveredId);
   readonly isPanelOpen = computed(() => this.panel() !== null);
+  readonly layers = computed(() => this.ui().layers);
 
   constructor() {
     this.monitoring.changes$
@@ -37,6 +47,12 @@ export class UIStore {
 
   setHovered(id: string | null): void {
     this.patch({ hoveredId: id });
+  }
+
+  /** Shows or hides an optional scene layer (layers menu). */
+  toggleLayer(layer: SceneLayer): void {
+    const layers = this.layers();
+    this.patch({ layers: Object.freeze({ ...layers, [layer]: !layers[layer] }) });
   }
 
   /** Selects an asset or device (scene, chips, rail) and shows its details when it exists. */

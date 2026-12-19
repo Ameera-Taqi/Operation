@@ -1,0 +1,141 @@
+@use 'tokens/breakpoints' as bp;
+
+:host {
+  display: flex;
+  min-height: 0;
+}
+
+/* lg column is 176 px tall: the feed already shows lifecycle and confidence. */
+@include bp.down(xl) {
+  omc-alert-tags,
+  .path {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .path {
+    display: none;
+  }
+}
+
+omc-card {
+  flex: 1;
+}
+
+.details-btn {
+  gap: 2px;
+  padding-inline: var(--omc-space-3);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omc-space-2);
+  min-height: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--omc-space-3);
+}
+
+.kind {
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.is-focused {
+    color: var(--omc-accent-strong);
+  }
+}
+
+.title {
+  color: var(--omc-text-primary);
+  font-size: var(--omc-fs-body);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.affected {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  min-width: 0;
+}
+
+.label {
+  flex: none;
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+}
+
+.chips {
+  display: flex;
+  gap: var(--omc-space-2);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.omc-chip {
+  flex: 0 1 auto;
+  min-width: 3.5em;
+  max-width: 11em;
+
+  span[dir] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.more {
+  flex: none;
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+  align-self: center;
+}
+
+.impact {
+  color: var(--omc-text-secondary);
+  font-size: var(--omc-fs-caption);
+  line-height: calc(1.45 * var(--omc-lh-factor));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.path {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-2);
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
+
+  span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  omc-icon {
+    color: var(--omc-accent);
+  }
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--omc-space-3);
+  color: var(--omc-text-secondary);
+  font-size: var(--omc-fs-body-sm);
+}

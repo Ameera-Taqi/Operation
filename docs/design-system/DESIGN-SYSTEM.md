@@ -1,7 +1,7 @@
 # Design System — Operations Monitoring Center
 
-Status: **approved (M3.5, 2026-12-20), not implemented.** Token values below are documentation;
-the SCSS/CSS files are created in M4. Values marked *legacy* are carried over unchanged from
+Status: **approved (M3.5, 2026-12-20); implemented in M4** (`src/styles/tokens/`, pending owner
+approval of M4). Values marked *legacy* are carried over unchanged from
 `legacy/styles/tokens.css` or the domain; values marked *ref* were measured from Design 02/03.
 
 ## 1. Principles
@@ -176,6 +176,13 @@ Gate before copying the icon files in M4 (no copy happens until all are true):
    in the help popover.
 4. Add a `THIRD-PARTY-NOTICES.md` entry (name, version, source, licence, attribution text).
 5. Acceptance: VA-I7 (attribution visible in both languages; licence files present).
+
+**Gate record (M4, 2026-12-20): passed.** (1) Terms at <https://www.flaticon.com/legal> re-checked
+online: free use with credit, collaborator credit and the resale clause match the vendored
+`LICENSE`; the website operator is now named Magnific AI, S.L.U. (2) `LICENSE`, `README.txt`, CSS
+and WOFF2 copied byte-identical to `public/assets/icons/uicons/`. (3) "Uicons by Flaticon" link in
+the visualization help popover, Arabic and English. (4) `THIRD-PARTY-NOTICES.md` added. (5) VA-I7
+checked by `e2e/dashboard-layout.e2e.ts`.
 
 If any step fails, the alternative (a different icon set) is brought back to the owner; it is a
 new dependency and needs approval.
