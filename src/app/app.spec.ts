@@ -31,7 +31,6 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Operations Monitoring Center');
     expect(compiled.querySelector('omc-dashboard-page')).not.toBeNull();
     expect(compiled.querySelector('[data-testid="viz-stage"]')).not.toBeNull();
-    expect(compiled.querySelector('omc-integration-harness')).toBeNull();
     fixture.destroy();
   });
 

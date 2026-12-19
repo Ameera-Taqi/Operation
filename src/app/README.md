@@ -27,5 +27,3 @@ Additional rules:
   against `legacy/scripts/` in plain Vitest.
 - All components are standalone; the application is zoneless (no `zone.js`).
 - Simulated data must remain identifiable as simulated (`isSimulated`), as in the legacy app.
-- `integration-harness/` (M3) is a temporary, unstyled integration check of providers, stores and
-  localization. It is not a feature or a design and is removed when the M4 dashboard shell exists.

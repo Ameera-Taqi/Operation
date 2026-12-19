@@ -16,7 +16,6 @@ test.describe('Dashboard smoke', () => {
     await expect(page.locator('omc-root h1')).toHaveText('Operations Monitoring Center');
     await expect(page.getByTestId('viz-stage')).toBeVisible();
     await expect(page.getByTestId('chart-pending').first()).toBeVisible();
-    await expect(page.locator('omc-integration-harness')).toHaveCount(0);
     await expect(page.locator('omc-root')).toHaveAttribute('ng-version', /^21\./);
 
     expect(await page.evaluate(() => typeof (globalThis as { Zone?: unknown }).Zone)).toBe(

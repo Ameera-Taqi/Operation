@@ -10,7 +10,7 @@ omc-card {
 .feed {
   display: flex;
   flex-direction: column;
-  gap: var(--omc-space-3);
+  gap: var(--omc-space-2);
 }
 
 .row {
@@ -19,9 +19,9 @@ omc-card {
   align-items: flex-start;
   gap: var(--omc-space-5);
   width: 100%;
-  padding: var(--omc-space-4) var(--omc-space-5);
+  padding: var(--omc-space-3) var(--omc-space-5);
   padding-inline-start: calc(var(--omc-space-5) + 3px);
-  border: 1px solid var(--omc-border-subtle);
+  border: 1px solid transparent;
   border-radius: var(--omc-radius-sm);
   background: rgb(15 33 54 / 0.7);
   text-align: start;
@@ -52,7 +52,7 @@ omc-card {
 
   &:hover {
     background: var(--omc-surface-3);
-    border-color: var(--omc-border-control);
+    border-color: var(--omc-border-default);
   }
 
   &.is-hot {

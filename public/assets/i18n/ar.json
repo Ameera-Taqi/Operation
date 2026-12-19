@@ -364,5 +364,6 @@
   "chart.pending": "الرسم البياني متاح في مرحلة لاحقة",
   "legend.title": "دليل الرموز",
   "data.readonly": "عرض للقراءة فقط",
-  "traffic.latest": "آخر قيمة"
+  "traffic.latest": "آخر قيمة",
+  "kpi.target": "الهدف"
 }

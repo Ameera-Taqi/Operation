@@ -4,6 +4,7 @@
   icon="bullseye"
   [help]="i18n.translate('context.help')"
   [variant]="v && v.alert.severity === 'critical' ? 'alert' : 'default'"
+  [scroll]="true"
   data-testid="incident-context"
 >
   @if (v) {

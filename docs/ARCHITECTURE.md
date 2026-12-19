@@ -101,13 +101,13 @@ Configuration:
   `provideMonitoring()` (simulated provider). No NgModules.
 - **Change detection:** zoneless (Angular 21 default; `zone.js` not installed, no polyfills); root
   component uses `OnPush`.
-- **Styles:** SCSS; global entry `src/styles.scss` → `src/styles/_base.scss` (neutral defaults
-  only); component prefix `omc`.
+- **Styles:** SCSS; global entry `src/styles.scss` → `src/styles/` (design tokens, `_base.scss`,
+  `_components.scss`; include path `src/styles`); component prefix `omc`.
 - **Build:** `@angular/build:application`; production budgets 500 kB / 1 MB initial, 4 / 8 kB per
-  component style; `public/` copied to the output except `README.md` and `.gitkeep`.
-- **Placeholder:** `App` renders the translated app title, a notice and, since M3, the temporary
-  integration harness (`src/app/integration-harness/`, D-M3-06). It is **not** the approved
-  dashboard design.
+  component style; critical-CSS inlining off (D-M4.1-01); `public/` copied to the output except
+  `README.md` and `.gitkeep`.
+- **App root:** `App` renders the dashboard page (`features/dashboard/`, M4). The M3 integration
+  harness was removed in M4.1.
 
 ### Directory structure (M1)
 
@@ -121,7 +121,6 @@ src/
     shared/               components/ directives/ pipes/ presentation/
     visualization/        engine/ components/ (stage, mode switcher, toolbar, rail, details panel) services/
     features/             dashboard/ (page, header, health, incidents, analytics) infrastructure/ network/ cybersecurity/ alerts/ reports/
-    integration-harness/  former M3 check; unreferenced since M4, kept until the owner approves deletion
 public/
   favicon.ico
   assets/                 models/ images/ i18n/ fonts/ (Cairo, Inter) icons/uicons/ (Flaticon)

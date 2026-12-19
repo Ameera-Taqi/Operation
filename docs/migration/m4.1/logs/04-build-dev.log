@@ -1,0 +1,16 @@
+
+> operations-monitoring-center@0.4.0 build:dev
+> ng build --configuration development
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         | Raw size
+main.js             | main          |  1.85 MB | 
+styles.css          | styles        | 20.85 kB | 
+
+                    | Initial total |  1.87 MB
+
+Application bundle generation complete. [1.864 seconds] - 2026-12-19T22:27:39.167Z
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

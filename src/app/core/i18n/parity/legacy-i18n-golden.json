@@ -42,7 +42,8 @@
   "chart.pending",
   "legend.title",
   "data.readonly",
-  "traffic.latest"
+  "traffic.latest",
+  "kpi.target"
  ],
  "keyMap": {
   "app.title": {

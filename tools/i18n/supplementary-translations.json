@@ -34,7 +34,8 @@
     "chart.pending": "الرسم البياني متاح في مرحلة لاحقة",
     "legend.title": "دليل الرموز",
     "data.readonly": "عرض للقراءة فقط",
-    "traffic.latest": "آخر قيمة"
+    "traffic.latest": "آخر قيمة",
+    "kpi.target": "الهدف"
   },
   "en": {
     "app.subtitle": "Infrastructure, network and cybersecurity monitoring",
@@ -70,6 +71,7 @@
     "chart.pending": "Chart available in a later phase",
     "legend.title": "Legend",
     "data.readonly": "Read-only view",
-    "traffic.latest": "Latest"
+    "traffic.latest": "Latest",
+    "kpi.target": "Target"
   }
 }

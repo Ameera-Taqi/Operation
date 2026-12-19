@@ -50,7 +50,8 @@ Styles: `src/styles/tokens/` (primitives, semantic, typography, spacing, motion,
 | Page | `features/dashboard/dashboard-page` — grid shell, landmarks, md incidents drawer, document-level Escape | — |
 
 The app root now renders `<omc-dashboard-page />`. The harness in `src/app/integration-harness/`
-is no longer referenced but has not been deleted (owner approval needed; its spec still runs).
+was left unreferenced in M4 and removed in M4.1 (`docs/migration/m4.1/`); the `harness.notice`
+key was already removed in M4.
 
 ### Contract additions (approved in M3.5, additive, no duplicated business logic)
 
@@ -127,12 +128,12 @@ harness spec; `app.spec.ts` and `e2e/app-smoke.e2e.ts` now target the dashboard;
 
 - Charts (traffic, attacks) — M5. 3D scene, camera reset/zoom, hover tooltips on scene objects — M6.
   Reset/zoom are visible but `aria-disabled` with a "later phase" tooltip.
-- `src/app/integration-harness/` and `harness.notice` remain until the owner approves deletion.
-- Production build prints a benign Beasties (critical CSS) warning "Unable to locate stylesheet
-  /assets/icons/uicons/css/…" — the files are emitted to `dist/browser/assets/`; icons load (E2E).
+- ~~`src/app/integration-harness/` remains until the owner approves deletion.~~ Removed in M4.1.
+- ~~Production build prints a benign Beasties (critical CSS) warning.~~ Resolved in M4.1.
 - Screenshot clock values differ between runs (live clock).
 - At md/sm the area list is replaced by the asset rail; at lg the area list and recent actions scroll
   inside their cards.
-- E2E runs against the development server only; the full legacy regression remains deferred.
+- ~~E2E runs against the development server only.~~ Production E2E added in M4.1. The full legacy
+  regression remains deferred.
 - Disk 8.1 GiB free at commit time (system fluctuation; project caches ≈ 9 MB). Close to the
   8 GiB threshold — free space before M5/M6.

@@ -154,17 +154,16 @@ omc-card {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--omc-space-1);
+  gap: var(--omc-space-2);
   min-width: 0;
   padding: var(--omc-space-4) var(--omc-space-3);
-  border: 1px solid var(--omc-border-subtle);
   border-radius: var(--omc-radius-sm);
   background: radial-gradient(
       ellipse at 50% 0%,
-      color-mix(in srgb, var(--kpi-color) 16%, transparent),
-      transparent 70%
+      color-mix(in srgb, var(--kpi-color) 18%, transparent),
+      transparent 72%
     ),
-    var(--omc-surface-2);
+    rgb(15 33 54 / 0.55);
   text-align: center;
 
   &::before {
@@ -185,14 +184,15 @@ omc-card {
 }
 
 .kpi-value {
-  font-size: var(--omc-fs-kpi);
+  font-size: calc(30px * var(--omc-ui-scale));
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .kpi-label {
-  color: var(--omc-text-secondary);
+  color: var(--omc-text-primary);
+  font-weight: 500;
   font-size: var(--omc-fs-caption);
   line-height: calc(1.3 * var(--omc-lh-factor));
 }
@@ -203,5 +203,14 @@ omc-card {
   gap: 3px;
   font-size: var(--omc-fs-caption);
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.kpi-target {
+  margin-block-start: var(--omc-space-2);
+  padding-block-start: var(--omc-space-2);
+  border-block-start: 1px solid rgb(255 255 255 / 0.06);
+  color: var(--omc-text-muted);
+  font-size: var(--omc-fs-caption);
   white-space: nowrap;
 }

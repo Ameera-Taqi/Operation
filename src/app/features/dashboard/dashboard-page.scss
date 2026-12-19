@@ -49,9 +49,11 @@
   }
 }
 
+/* Context and actions size to their content (scrolling when space is short); the feed keeps at
+   least 45 % of the column and takes the remaining height. */
 .end {
   grid-area: end;
-  grid-template-rows: minmax(0, 1fr) 220px 112px;
+  grid-template-rows: minmax(min(45%, 300px), 1fr) minmax(0, auto) minmax(0, auto);
 }
 
 .bottom {
@@ -84,9 +86,6 @@
   .start {
     grid-template-rows: 272px 100px minmax(0, 1fr);
   }
-  .end {
-    grid-template-rows: minmax(0, 1fr) 280px 156px;
-  }
 }
 
 /* —— lg (1280–1599): the legend moves into the stage —— */
@@ -103,9 +102,6 @@
   .start {
     grid-template-rows: 184px 64px minmax(0, 1fr);
   }
-  .end {
-    grid-template-rows: minmax(0, 1fr) 176px 90px;
-  }
   .bottom {
     grid-template-columns: 1.45fr 1fr 1.1fr 1.35fr;
   }
@@ -114,7 +110,20 @@
   }
 }
 
-/* Short desktop viewports scroll instead of crushing the columns. */
+/* Short desktop viewports (e.g. 1280 × 720, 1366 × 768): a lower analytics row and a larger feed share. */
+@media (min-width: 1280px) and (max-width: 1599px) and (max-height: 820px) {
+  .shell {
+    grid-template-rows: 60px minmax(0, 1fr) 184px;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 820px) {
+  .end {
+    grid-template-rows: minmax(min(52%, 300px), 1fr) minmax(0, auto) minmax(0, auto);
+  }
+}
+
+/* Very short desktop viewports scroll instead of crushing the columns. */
 @media (min-width: 1280px) and (max-height: 719px) {
   .shell {
     height: auto;
@@ -157,7 +166,6 @@
     inset-block: 64px 10px;
     inset-inline-end: 10px;
     width: min(400px, calc(100vw - 20px));
-    grid-template-rows: minmax(0, 1fr) 200px 110px;
     transform: translateX(calc(100% + 20px));
     visibility: hidden;
     transition:
@@ -198,7 +206,7 @@
     width: auto;
     transform: none;
     visibility: visible;
-    grid-template-rows: 420px auto 140px;
+    grid-template-rows: 420px auto auto;
   }
   .scrim,
   .drawer-open .scrim {

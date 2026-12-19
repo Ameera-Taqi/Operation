@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import ar from '../../../../public/assets/i18n/ar.json';
 import en from '../../../../public/assets/i18n/en.json';
-import { ASSETS } from '../../core/domain';
+import { ASSETS, KPI_THRESHOLDS } from '../../core/domain';
 import { LANGUAGE_STORAGE_KEY } from '../../core/i18n';
 import { MemoryLanguageStorage, provideI18nTesting } from '../../core/i18n/testing';
 import { provideMonitoring } from '../../core/providers';
@@ -97,6 +97,13 @@ describe('DashboardPageComponent', () => {
       expect(kpi.getAttribute('aria-label')).toContain(ar['kpi.availability']);
       expect(kpi.getAttribute('aria-label')).toContain('99');
       expect(kpi.dataset['status']).toBe(TestBed.inject(MonitoringStore).kpiStatus().availability);
+    });
+
+    it('shows each KPI target from the configured thresholds', () => {
+      const target = (id: string) => el(id).querySelector('.kpi-target [dir="ltr"]')!.textContent!.trim();
+      expect(target('kpi-availability')).toBe(`≥ ${KPI_THRESHOLDS.availability.good}%`);
+      expect(target('kpi-response')).toBe(`≤ ${KPI_THRESHOLDS.responseMs.good} ${ar['unit.ms']}`);
+      expect(target('kpi-utilization')).toBe(`< ${KPI_THRESHOLDS.utilization.good}%`);
     });
 
     it('shows the highest-priority open incident in the context card', () => {

@@ -66,6 +66,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | **M3.5 approved.** DS-02, DS-03, DS-04, DS-05, DS-07, DS-08, DS-10, DS-12, DS-14, DS-15, DS-16, DS-17 approved as proposed. With conditions: **DS-01** mirror the dashboard layout between Arabic RTL and English LTR, never mirror the 3D scene (supersedes "panel physical positions do not mirror"); **DS-06** abstract holographic globe without invented geographic data, infrastructure platform beneath the globe retained as in Design 03, adaptive quality settings; **DS-09** subtle cinematic environment with depth, grid details and ambient lighting, no distracting decorative elements; **DS-11** verify icon licensing and attribution before reuse; **DS-13** configurable cinematic isometric camera, final framing visually validated against Design 02; **DS-18** preserve all existing assets, reassess their visual quality in M6 and request approval for any improvement. Read-only selectors, incident-context selection and layers control approved provided they introduce no duplicated business logic. The approved visual references take precedence over the legacy dashboard appearance (functional parity still mandatory). Original JPEG uploads preserved next to the PNGs (`7e6e3c0`). M4 waits for the next instruction. | Owner M3.5 approval |
 | 2026-12-20 | M3.5 approved at `4b1ea85`; M4 authorized (dashboard shell and widgets; Design 02 primary reference; no ECharts/Three.js scenes, no new dependencies, no M5/M6; 8 GiB disk threshold). | Owner M4 instructions |
 | 2026-12-20 | M4 technical decisions D-M4-01 … D-M4-07 below. M4 delivered, awaiting owner approval. | M4 implementation |
+| 2026-12-20 | M4 functional and technical results accepted (`880806c`); final visual acceptance pending. M4.1 authorized: harness removal (with `harness.notice` and its 4 tests, after confirming equivalent coverage), desktop visual verification, limited refinement against Design 02 without redesigning the identity, production stylesheet warning, production E2E with existing tools. No ECharts/Three.js, no M5. | Owner M4.1 instructions |
+| 2026-12-20 | M4.1 decisions D-M4.1-01 … D-M4.1-03 below. | M4.1 implementation |
 
 ## M1 technical decisions
 
@@ -189,7 +191,7 @@ provider emissions is the pure function `panelAfterChange`. Language state belon
 kept verbatim; function-valued entries become templates (legacy parameter names) or the plural
 group `time.minutesAgo.<form>`; every conversion is verified against the legacy function. Files are
 generated output and are not edited by hand; non-legacy keys go to
-`tools/i18n/supplementary-translations.json` (currently only the temporary `harness.notice`).
+`tools/i18n/supplementary-translations.json` (M3: only the temporary `harness.notice`, removed in M4; M4 dashboard keys since).
 
 **D-M3-04 — Language behaviour.** ngx-translate 18 with the HTTP loader (only the active language
 is fetched). Default Arabic (`ar-SA-u-nu-latn`, RTL); English `en-GB`, LTR; `omc.lang` persistence
@@ -215,7 +217,7 @@ as **Incident context** from the `contextIncident` selector (focused alert, othe
 highest-priority active one). The source data has no root-cause field, so none is claimed; impact
 and affected-path notes are shown only when present.
 
-**D-M4-02 — Harness retained, unreferenced.** `src/app/integration-harness/` is no longer
+**D-M4-02 — Harness retained, unreferenced.** *Superseded in M4.1: removed with owner approval.* `src/app/integration-harness/` is no longer
 rendered; its behaviour is covered by `dashboard-page.spec.ts` and the E2E suite. Deletion
 (including the `harness.notice` key) waits for owner approval, per the no-automatic-deletion rule.
 
@@ -237,6 +239,21 @@ the header's timer and styles stay small (component style budget 4 kB).
 
 **D-M4-07 — E2E file names kept.** `e2e/m3-integration.e2e.ts` keeps its name (history) but now
 tests the dashboard; renaming is optional and can follow owner approval.
+
+## M4.1 technical decisions
+
+**D-M4.1-01 — No critical-CSS inlining in production.** `optimization.styles.inlineCritical:
+false`. Beasties runs before `public/` assets are written and could not read the icon stylesheets
+(build warning). The app is client-rendered, so `index.html` has no content to inline critical
+CSS for; minification and font optimization remain enabled.
+
+**D-M4.1-02 — Production E2E with a built-in static server.** `tools/e2e/serve-static.mjs` (Node
+built-ins only) serves the production output; `OMC_E2E_TARGET=prod` / `npm run e2e:prod`. No new
+packages.
+
+**D-M4.1-03 — Content-sized incident context.** The context and recent-actions cards size to their
+content with internal scrolling; the incident feed keeps a minimum share of the column. KPI tiles
+show the green threshold from `KPI_THRESHOLDS` as "Target", formatted as an LTR fragment.
 
 ## Decisions not available
 

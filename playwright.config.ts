@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = Number(process.env['OMC_E2E_PORT'] ?? 4200);
+// OMC_E2E_TARGET=prod serves the existing production build (run `npm run build` first) instead of
+// the development server.
+const prod = process.env['OMC_E2E_TARGET'] === 'prod';
+const port = Number(process.env['OMC_E2E_PORT'] ?? (prod ? 4300 : 4200));
 const baseURL = `http://localhost:${port}`;
 
 /**
@@ -27,7 +30,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run start -- --port ${port}`,
+    command: prod ? `node tools/e2e/serve-static.mjs ${port}` : `npm run start -- --port ${port}`,
     url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,

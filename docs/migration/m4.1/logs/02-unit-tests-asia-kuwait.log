@@ -1,0 +1,51 @@
+
+> operations-monitoring-center@0.4.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files                                      | Names                                                 |  Raw size
+chunk-CP6OV3FM.js                                        | -                                                     |   1.93 MB | 
+chunk-SFQ5HVVL.js                                        | -                                                     | 364.41 kB | 
+spec-app-core-domain-parity-legacy-parity.js             | spec-app-core-domain-parity-legacy-parity             | 230.63 kB | 
+spec-app-core-i18n-i18n-parity.js                        | spec-app-core-i18n-i18n-parity                        | 164.93 kB | 
+chunk-IM53Z5HS.js                                        | -                                                     |  73.30 kB | 
+chunk-67JR43VX.js                                        | -                                                     |  39.23 kB | 
+styles.css                                               | styles                                                |  20.81 kB | 
+spec-app-features-dashboard-dashboard-page.js            | spec-app-features-dashboard-dashboard-page            |  11.76 kB | 
+spec-app-core-providers-simulated-monitoring-provider.js | spec-app-core-providers-simulated-monitoring-provider |   8.47 kB | 
+chunk-4WPHK5LU.js                                        | -                                                     |   8.27 kB | 
+spec-app-core-state-monitoring.store.js                  | spec-app-core-state-monitoring.store                  |   7.63 kB | 
+spec-app-core-i18n-language.service.js                   | spec-app-core-i18n-language.service                   |   6.61 kB | 
+spec-app-core-state-ui.store.js                          | spec-app-core-state-ui.store                          |   5.98 kB | 
+spec-app-core-i18n-format.service.js                     | spec-app-core-i18n-format.service                     |   5.10 kB | 
+chunk-ERH7SBNY.js                                        | -                                                     |   4.79 kB | 
+chunk-RSTWSNOR.js                                        | -                                                     |   4.75 kB | 
+chunk-IBEFQD6X.js                                        | -                                                     |   4.11 kB | 
+spec-app-core-domain-mock-data.js                        | spec-app-core-domain-mock-data                        |   4.06 kB | 
+spec-app-core-domain-selectors.js                        | spec-app-core-domain-selectors                        |   3.93 kB | 
+chunk-WTFM46HU.js                                        | -                                                     |   3.28 kB | 
+spec-app-core-domain-simulation.js                       | spec-app-core-domain-simulation                       |   3.26 kB | 
+spec-app-app.js                                          | spec-app-app                                          |   3.07 kB | 
+spec-app-core-domain-monitoring-state.js                 | spec-app-core-domain-monitoring-state                 |   2.78 kB | 
+chunk-T5QO7RN6.js                                        | -                                                     |   2.77 kB | 
+spec-app-core-domain-kpi-thresholds.js                   | spec-app-core-domain-kpi-thresholds                   |   1.59 kB | 
+chunk-XNQXWA64.js                                        | -                                                     |   1.50 kB | 
+init-testbed.js                                          | init-testbed                                          |   1.21 kB | 
+chunk-XMGM7WZ5.js                                        | -                                                     |   1.04 kB | 
+vitest-mock-patch.js                                     | vitest-mock-patch                                     | 974 bytes | 
+chunk-ZCJEITZY.js                                        | -                                                     | 691 bytes | 
+
+                                                         | Initial total                                         |   2.92 MB
+
+Application bundle generation complete. [2.441 seconds] - 2026-12-19T22:27:26.530Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  14 passed (14)
+      Tests  623 passed (623)
+   Start at  01:27:26
+   Duration  3.50s (transform 2.19s, setup 3.24s, import 5.52s, tests 3.34s, environment 11.22s)
+

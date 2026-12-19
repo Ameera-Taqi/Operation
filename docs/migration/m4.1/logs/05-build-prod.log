@@ -1,0 +1,16 @@
+
+> operations-monitoring-center@0.4.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-CJ5C6VOE.js    | main          | 421.73 kB |               100.92 kB
+styles-NRMFXLO5.css | styles        |  17.16 kB |                 3.10 kB
+
+                    | Initial total | 438.89 kB |               104.02 kB
+
+Application bundle generation complete. [1.833 seconds] - 2026-12-19T22:27:41.406Z
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

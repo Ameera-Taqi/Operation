@@ -38,6 +38,9 @@ const LABEL: Record<KpiKind, string> = {
               <omc-icon [name]="statusIcon[kpi.status]" [solid]="true" [size]="11" />
               {{ i18n.translate('kpi.state.' + kpi.status) }}
             </span>
+            <span class="kpi-target" aria-hidden="true">
+              {{ i18n.translate('kpi.target') }} <span class="omc-num" dir="ltr">{{ kpi.target }}</span>
+            </span>
           </li>
         }
       </ul>
@@ -70,7 +73,9 @@ export class KpiCardComponent {
       const label = t(LABEL[kind]);
       const th = KPI_THRESHOLDS[kind];
       const tip = `${label}: ${text[kind]} — ${t('kpi.state.' + status[kind])}. ${t('kpi.tip.' + kind, { g: String(th.good), w: String(th.warn) })}`;
-      return { kind, label, text: text[kind], status: status[kind], tip, testId: testId[kind] };
+      const op = th.direction === 'higher' ? '≥' : th.inclusive ? '≤' : '<';
+      const target = `${op} ${th.good}${kind === 'responseMs' ? ` ${t('unit.ms')}` : '%'}`;
+      return { kind, label, text: text[kind], status: status[kind], tip, target, testId: testId[kind] };
     });
   });
 }
