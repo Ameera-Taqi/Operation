@@ -8,14 +8,14 @@ Generated via Blender CLI automation (`bpy`). Dashboard / Three.js / Live Networ
 
 ## Deliverable paths
 
-| Deliverable | Absolute path |
+| Deliverable | Path (relative to `blender/`) |
 |-------------|---------------|
-| Editable Blender project | `/Users/ameerataqi/Desktop/Operation/prototype/blender/assets/data_center/data_center_v01.blend` (~470 KB) |
-| Generation script | `/Users/ameerataqi/Desktop/Operation/prototype/blender/scripts/generate_data_center.py` |
-| Pipeline helpers | `/Users/ameerataqi/Desktop/Operation/prototype/blender/pipeline/common.py` |
-| CLI runner | `/Users/ameerataqi/Desktop/Operation/prototype/blender/scripts/run_data_center.sh` |
-| PNG preview | `/Users/ameerataqi/Desktop/Operation/prototype/blender/renders/data_center_v01.png` (~1.9 MB, 1920×1080) |
-| Optimized GLB | `/Users/ameerataqi/Desktop/Operation/prototype/blender/exports/data_center_v01.glb` (~2.6 MB) |
+| Editable Blender project | `assets/data_center/data_center_v01.blend` (~470 KB) |
+| Generation script | `scripts/generate_data_center.py` |
+| Pipeline helpers | `pipeline/common.py` |
+| CLI runner | `scripts/run_data_center.sh` |
+| PNG preview | `renders/data_center_v01.png` (~1.9 MB, 1920×1080) |
+| Optimized GLB | `exports/data_center_v01.glb` (~2.6 MB) |
 
 ## GLB validation
 
@@ -39,7 +39,8 @@ ok: true
 ## Regenerate
 
 ```bash
-/Users/ameerataqi/Desktop/Operation/prototype/blender/scripts/run_data_center.sh
+# from the project root
+blender/scripts/run_data_center.sh
 ```
 
 ## Blocked until approval
