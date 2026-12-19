@@ -108,8 +108,8 @@ screenshots are unchanged.
 
 ## Outstanding
 
-- `chart.pending` translation key is no longer used by any template; kept until the owner approves
-  removing it (same rule as `harness.notice` in M4.1). The stage placeholder text remains (M6).
+- ~~`chart.pending` translation key unused~~ — removed after the owner's M5 approval (follow-up
+  commit; no remaining references). The stage placeholder text remains (M6).
 - At 1440 × 900 the KPI gauges are compact (≈ 70 px); values remain legible and inside the arc.
 - At 1440 × 900 the legend card is hidden by the existing lg layout (unchanged from M4.1).
 - Tooltips are pointer-driven; the accessible summaries (`aria-label`) carry the same information

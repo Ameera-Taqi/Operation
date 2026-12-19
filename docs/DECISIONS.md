@@ -70,6 +70,7 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | M4.1 decisions D-M4.1-01 … D-M4.1-03 below. | M4.1 implementation |
 | 2026-12-20 | M4/M4.1 functional and technical completion approved (`6503a6a`); final integrated visual acceptance after M6. M5 authorized: interactive analytics with the existing `echarts` dependency through a reusable directive; actual store data only (no generated history or invented metrics); keep effective widgets; Arabic/English with LTR time axes; no other chart libraries, no budget increases, no Three.js/globe, no M6. | Owner M5 instructions |
 | 2026-12-20 | M5 decisions D-M5-01 … D-M5-08 below. M5 delivered, awaiting owner approval. | M5 implementation |
+| 2026-12-20 | M5 functional and technical completion approved (`9a229b2`); final integrated visual acceptance after M6. Unused `chart.pending` key removed (authorized). M6 split into separately approved milestones: M6.1 Three.js engine foundation and asset pipeline; M6.2 cinematic infrastructure scene (Design 02); M6.3 holographic network and cybersecurity scene (Design 03); M6.4 cinematic refinement, integrated visual acceptance and performance validation. M3.5 visual architecture and all functionality preserved. M6.1 waits for explicit authorization. | Owner M5 approval |
 
 ## M1 technical decisions
 

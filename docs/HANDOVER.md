@@ -15,8 +15,9 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 - **M4 (dashboard shell and widgets):** functional and technical completion approved (`880806c`,
   M4.1 `6503a6a`); evidence in `docs/migration/m4/` and `docs/migration/m4.1/`. Final integrated
   visual acceptance follows M6.
-- **M5 (ECharts analytics):** delivered, evidence in `docs/migration/m5/`. **Awaiting owner
-  approval. Do not begin M6 until the owner gives it.**
+- **M5 (ECharts analytics):** functional and technical completion approved (`9a229b2`); evidence
+  in `docs/migration/m5/`. M6 is split into M6.1–M6.4 (see `ROADMAP.md`), each separately
+  approved. **Do not begin M6.1 until the owner authorizes it.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
   (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
   uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
@@ -59,7 +60,7 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 
 ## Before doing anything else
 
-1. M5 is delivered; **do not begin M6 until the owner approves M5.**
+1. M5 is approved; **do not begin M6.1 until the owner authorizes it.**
 2. Later milestones follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Open M4 items are listed
    in `docs/migration/m4/README.md` → Deferred / outstanding.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the
