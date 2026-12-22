@@ -1,9 +1,11 @@
 import { SCENARIOS, buildScenarioState, resolveFocus } from '../../core/domain';
+import { alertsFor } from '../../core/domain/monitoring-state';
 import { mulberry32 } from '../../core/domain/parity/parity-testing';
 import { INITIAL_UI_STATE } from '../../core/state/ui-state';
 import { GLOBE, NETWORK_LAYOUT, NETWORK_PARTICLE, PLATFORM } from './config/network-style';
 import {
   areaArcLift,
+  discToGlobe,
   globeArc,
   globeNormal,
   globePoint,
@@ -91,6 +93,26 @@ describe('network scene input', () => {
     expect(detectionPoints({ sourceKey: 'source.nms', assetIds: ['DS-01'] }, parent)).toEqual([]);
   });
 
+  it('counts open incidents per area separately from its health', () => {
+    const normal = mapSceneInput(build('normal'), topo, null);
+    const dc = normal.areas.find((a) => a.id === 'dc-core')!;
+    // A healthy Data Center still shows the open rack-2 warning, without turning unhealthy.
+    expect(dc.status).toBe('healthy');
+    expect(dc.incidents).toEqual({ count: 1, severity: 'warning' });
+    for (const s of SCENARIOS) {
+      const state = build(s.id);
+      for (const area of mapSceneInput(state, topo, null).areas) {
+        const open = alertsFor(state, area.id).filter((a) => a.status !== 'resolved');
+        expect(area.incidents.count).toBe(open.length);
+        expect(area.incidents.severity === null).toBe(open.length === 0);
+      }
+    }
+    const db = mapSceneInput(build('dbOutage'), topo, null).areas.find(
+      (a) => a.id === 'databases',
+    )!;
+    expect(db.incidents.severity).toBe('critical');
+  });
+
   it('reports device status changes and ignores focus object identity', () => {
     const normal = mapSceneInput(build('normal'), topo, null);
     const outage = mapSceneInput(build('networkDisconnect'), topo, null);
@@ -107,44 +129,60 @@ describe('network layout (NETWORK §4)', () => {
   const net = network();
   const layout = networkLayout(net.groups, net.devices);
 
-  it('splits the front hemisphere into contiguous group sectors in group order', () => {
+  it('splits the visible disc into contiguous angular sectors around the centre group', () => {
     const s = [...sectors(net.groups, net.devices).entries()];
-    expect(s.map(([id]) => id)).toEqual([
-      'edge',
-      'security',
-      'datacenter',
-      'apps',
-      'campus',
-      'wan',
-    ]);
-    expect(s[0]![1].from).toBeCloseTo(NETWORK_LAYOUT.longitude[0]);
-    expect(s.at(-1)![1].to).toBeCloseTo(NETWORK_LAYOUT.longitude[1]);
+    expect(s.map(([id]) => id)).toEqual(['edge', 'security', 'apps', 'campus', 'wan']);
+    expect(s[0]![1].from).toBeCloseTo(NETWORK_LAYOUT.startDeg);
+    expect(s.at(-1)![1].to).toBeCloseTo(NETWORK_LAYOUT.startDeg - 360);
     for (let i = 1; i < s.length; i++) expect(s[i]![1].from).toBeCloseTo(s[i - 1]![1].to);
-    // Screen-space width (sine of longitude) follows 0.6 × √devices + 1.2 × hubs.
     const count = (hubs: readonly string[]) =>
       net.devices.filter((d) => hubs.includes(d.parent)).length;
+    const { devices, hubs } = NETWORK_LAYOUT.sectorWeight;
     const weight = (id: string) => {
       const g = net.groups.find((x) => x.id === id)!;
-      return 0.6 * Math.sqrt(Math.max(1, count(g.hubs))) + 1.2 * g.hubs.length;
+      return devices * Math.sqrt(Math.max(1, count(g.hubs))) + hubs * g.hubs.length;
     };
-    const screen = (id: string) => {
+    const width = (id: string) => {
       const x = s.find(([g]) => g === id)![1];
-      return Math.sin((x.to * Math.PI) / 180) - Math.sin((x.from * Math.PI) / 180);
+      return x.from - x.to;
     };
-    expect(screen('datacenter') / screen('edge')).toBeCloseTo(
-      weight('datacenter') / weight('edge'),
-    );
-    expect(screen('campus') / screen('wan')).toBeCloseTo(weight('campus') / weight('wan'));
+    expect(width('security') / width('edge')).toBeCloseTo(weight('security') / weight('edge'));
+    expect(width('campus') / width('wan')).toBeCloseTo(weight('campus') / weight('wan'));
+  });
+
+  it('maps the visible disc onto the camera-facing hemisphere', () => {
+    const e = (NETWORK_LAYOUT.viewElevationDeg * Math.PI) / 180;
+    const facing = (p: readonly number[]) => {
+      const n = globeNormal(p as [number, number, number]);
+      return n[1] * Math.sin(e) + n[2] * Math.cos(e);
+    };
+    expect(facing(globePoint(discToGlobe({ u: 0, v: 0 }), 1))).toBeCloseTo(1);
+    const right = globePoint(discToGlobe({ u: 0.5, v: 0 }), 1);
+    expect(right[0]).toBeCloseTo(GLOBE.radius * 0.5);
+    const up = globePoint(discToGlobe({ u: 0, v: 0.5 }), 1);
+    expect(up[1]).toBeGreaterThan(GLOBE.centerY);
+    const far = discToGlobe({ u: 3, v: 0 });
+    const limit = discToGlobe({ u: NETWORK_LAYOUT.maxRadius, v: 0 });
+    expect(far.lon).toBeCloseTo(limit.lon);
+    expect(far.lat).toBeCloseTo(limit.lat);
   });
 
   it('places every hub and device on the front hemisphere, deterministically', () => {
     expect(layout.hubs.size).toBe(11);
     expect(layout.devices.size).toBe(142);
+    const e = (NETWORK_LAYOUT.viewElevationDeg * Math.PI) / 180;
     for (const a of [...layout.hubs.values(), ...layout.devices.values()]) {
-      expect(Math.abs(a.lon)).toBeLessThanOrEqual(85);
-      expect(Math.abs(a.lat)).toBeLessThanOrEqual(75);
-      expect(globePoint(a)[2]).toBeGreaterThan(0);
+      const n = globeNormal(globePoint(a));
+      expect(n[1] * Math.sin(e) + n[2] * Math.cos(e)).toBeGreaterThan(0.3);
     }
+    // Hubs use the disc vertically and horizontally, not only its lower half.
+    const hubs = [...layout.hubs.values()].map((a) => globePoint(a, 1));
+    const ys = hubs.map((p) => p[1] - GLOBE.centerY);
+    const xs = hubs.map((p) => p[0]);
+    expect(Math.max(...ys)).toBeGreaterThan(GLOBE.radius * 0.4);
+    expect(Math.min(...ys)).toBeLessThan(-GLOBE.radius * 0.2);
+    expect(Math.max(...xs)).toBeGreaterThan(GLOBE.radius * 0.4);
+    expect(Math.min(...xs)).toBeLessThan(-GLOBE.radius * 0.4);
     expect(networkLayout(net.groups, net.devices)).toEqual(layout);
   });
 
@@ -165,26 +203,32 @@ describe('network layout (NETWORK §4)', () => {
       }
   });
 
-  it('places the platform on a front arc, Data Center centred, footprints apart', () => {
-    const items = [...PLATFORM.order].reverse().map((id) => ({
-      id,
-      radius: id === 'dc-core' ? 1.6 : 0.6,
-    }));
+  it('places the platform as a shallow two-row horseshoe around the Data Center', () => {
+    const ids = [PLATFORM.centre, ...PLATFORM.left, ...PLATFORM.right];
+    const radius = (id: string) => (id === PLATFORM.centre ? 1.6 : 0.6);
+    const items = [...ids].reverse().map((id) => ({ id, radius: radius(id) }));
     const arc = platformLayout(items);
-    expect(arc.get('dc-core')!.x).toBeCloseTo(0);
-    expect(arc.get('dc-core')!.z).toBeGreaterThanOrEqual(GLOBE.radius * PLATFORM.radiusFactor);
-    expect(arc.get('internet')!.x).toBeLessThan(0);
-    expect(arc.get('branches')!.x).toBeGreaterThan(0);
-    const order = PLATFORM.order.map((id) => ({ id, ...arc.get(id)! }));
-    for (let i = 1; i < order.length; i++) {
-      const [a, b] = [order[i - 1]!, order[i]!];
-      const ra = items.find((x) => x.id === a.id)!.radius;
-      const rb = items.find((x) => x.id === b.id)!.radius;
-      expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(ra + rb);
-      expect(b.angle).toBeGreaterThan(a.angle);
+    const dc = arc.get(PLATFORM.centre)!;
+    expect(dc.x).toBeCloseTo(0);
+    expect(dc.z).toBeCloseTo(GLOBE.radius * PLATFORM.centreFactor);
+    for (const id of PLATFORM.left) expect(arc.get(id)!.x).toBeLessThan(0);
+    for (const id of PLATFORM.right) expect(arc.get(id)!.x).toBeGreaterThan(0);
+    for (const side of [PLATFORM.left, PLATFORM.right]) {
+      const at = side.map((id) => arc.get(id)!);
+      for (let k = 0; k < at.length; k++) {
+        // The Data Center stays in front; each side walks outward.
+        expect(at[k]!.z).toBeLessThan(dc.z);
+        if (k > 0) expect(Math.abs(at[k]!.x)).toBeGreaterThan(Math.abs(at[k - 1]!.x));
+        // Same-row neighbours keep their footprints apart horizontally.
+        if (k > 1)
+          expect(Math.abs(at[k]!.x - at[k - 2]!.x)).toBeGreaterThanOrEqual(
+            1.2 + PLATFORM.gap - 1e-9,
+          );
+      }
+      expect(Math.abs(at[0]!.x)).toBeGreaterThanOrEqual(1.6 + 0.6 + PLATFORM.gap - 1e-9);
+      expect(at[0]!.z).toBeGreaterThan(at[1]!.z);
     }
-    for (const p of arc.values())
-      expect(Math.abs(p.angle)).toBeLessThanOrEqual((PLATFORM.spanDeg * Math.PI) / 180 + 1e-9);
+    expect(platformLayout(items)).toEqual(arc);
   });
 });
 

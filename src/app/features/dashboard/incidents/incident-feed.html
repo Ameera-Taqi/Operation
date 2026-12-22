@@ -30,7 +30,7 @@
               <span class="time">{{ format.minutesAgo(alert.minutesAgo) }}</span>
             </span>
             <span class="desc">{{ i18n.translate(alert.descKey) }}</span>
-            <span class="tags">
+            <span class="tags omc-pills-compact">
               <omc-severity [severity]="alert.severity" />
               <omc-alert-tags [alert]="alert" />
             </span>

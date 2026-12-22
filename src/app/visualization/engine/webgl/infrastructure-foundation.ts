@@ -193,7 +193,15 @@ export class InfrastructureFoundationController implements SceneController {
     }
 
     this.ctx.labels.setLabels(labels);
+    this.ctx.labels.setObstacles(() =>
+      [...this.placed.values()].map((p) => ({
+        id: p.area.id,
+        box: new THREE.Box3().setFromObject(p.group.children[0]!),
+      })),
+    );
+    this.refreshLabels(input);
     this.ctx.setProxies(this.proxies);
+    this.ctx.setGridSpots([...this.placed.values()]);
     const dc = [...this.placed.values()].find((p) => p.area.type === 'datacenter');
     this.ctx.setAccent(dc ? { x: dc.x, z: dc.z } : null);
     this.afterBuild(input);
@@ -203,8 +211,10 @@ export class InfrastructureFoundationController implements SceneController {
   }
 
   private refreshLabels(input: SceneInput): void {
-    for (const area of input.areas)
+    for (const area of input.areas) {
       this.ctx.labels.updateLabel(area.id, this.ctx.translate(area.labelKey), area.status);
+      this.ctx.labels.setIncident(area.id, area.incidents.count, area.incidents.severity);
+    }
   }
 
   private applyLayers(input: SceneInput): void {

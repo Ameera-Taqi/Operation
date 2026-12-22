@@ -53,7 +53,8 @@
   "viz.webglUnavailable",
   "viz.sceneError",
   "viz.contextLost",
-  "viz.detectionPoint"
+  "viz.detectionPoint",
+  "viz.openIncidents"
  ],
  "keyMap": {
   "app.title": {

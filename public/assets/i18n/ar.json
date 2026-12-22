@@ -375,5 +375,6 @@
   "viz.webglUnavailable": "العرض ثلاثي الأبعاد غير متاح: المتصفح لا يدعم WebGL أو أنه معطّل.",
   "viz.sceneError": "تعذّر تحميل العرض ثلاثي الأبعاد.",
   "viz.contextLost": "توقف العرض ثلاثي الأبعاد مؤقتًا لفقدان سياق الرسوميات، وجارٍ استعادته…",
-  "viz.detectionPoint": "نقطة الرصد"
+  "viz.detectionPoint": "نقطة الرصد",
+  "viz.openIncidents": "الحوادث المفتوحة: {{n}}"
 }

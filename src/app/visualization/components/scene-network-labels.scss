@@ -1,7 +1,21 @@
 /* Live Network (Design 03): compact hub pills, temporary device pills, group captions on the
-   globe and quiet platform captions; status tags for incident facts. Unencapsulated like
-   scene-viewport.scss. */
+   globe and quiet platform captions; status tags for incident facts; shared declutter leaders and
+   incident chips (both views). Unencapsulated like scene-viewport.scss. */
 omc-scene-viewport {
+  /* Displaced labels get a thin leader from the pill edge to their anchor (declutter). */
+  .omc-scene-label--leader .omc-scene-label__pill::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: var(--omc-leader-top, 0%);
+    width: 1px;
+    height: var(--omc-leader-len, 0px);
+    background: linear-gradient(rgb(64 150 210 / 0.7), rgb(64 150 210 / 0.2));
+    transform: rotate(var(--omc-leader-angle, 0rad));
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+
   .omc-scene-label--hub .omc-scene-label__pill {
     gap: 5px;
     padding: 2px 9px 2px 3px;
@@ -77,6 +91,30 @@ omc-scene-viewport {
     }
   }
 
+  /* Open-incident count, separate from the health badge (a healthy area can carry one). */
+  .omc-scene-label__incident {
+    --sev: var(--omc-status-warning);
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--sev);
+    color: #04111d;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+
+    &::before {
+      content: '!';
+      margin-inline-end: 2px;
+    }
+    &[data-severity='critical'],
+    &[data-severity='unavailable'] {
+      --sev: var(--omc-status-critical);
+    }
+  }
+
+  .omc-scene-labels.is-compact .omc-scene-label.is-selected .omc-scene-label__text,
   .omc-scene-labels.is-compact .omc-scene-label--group .omc-scene-label__text,
   .omc-scene-labels.is-compact .omc-scene-label--device .omc-scene-label__text {
     display: inline;

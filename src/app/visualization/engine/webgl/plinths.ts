@@ -374,9 +374,14 @@ export class PlinthLayer {
     const color = new THREE.Color();
     if (this.rims) {
       const owners = this.rims.userData['tierOwner'] as string[];
+      const focal = new Set(this.specs.filter((s) => s.datacenter).map((s) => s.id));
       owners.forEach((id, i) => {
         const intensity =
-          id === hoveredId || id === selectedId ? PLINTH.rim.hover : PLINTH.rim.intensity;
+          id === hoveredId || id === selectedId
+            ? PLINTH.rim.hover
+            : focal.has(id)
+              ? PLINTH.rim.datacenter
+              : PLINTH.rim.intensity;
         const dim = dimmed?.has(id) ? EMPHASIS.dimFactor : 1;
         this.rims!.setColorAt(i, color.set(ACCENT_COLOR).multiplyScalar(intensity * dim));
       });

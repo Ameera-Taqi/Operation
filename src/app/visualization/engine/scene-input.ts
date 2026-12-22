@@ -1,4 +1,5 @@
 import { NETWORK_GROUPS } from '../../core/domain/mock-data';
+import { alertsFor } from '../../core/domain/monitoring-state';
 import type {
   AlertStatus,
   AssetType,
@@ -21,9 +22,36 @@ export interface SceneArea {
   readonly libraryId: LibraryId | null;
   readonly labelKey: string;
   readonly status: OperationalStatus;
+  /**
+   * Open (not resolved) alerts on the area or its children, independent of `status`: a healthy
+   * area may still carry an incident on one of its devices.
+   */
+  readonly incidents: SceneIncidents;
   /** Domain floor position (x, z); the scene applies its own spread. */
   readonly x: number;
   readonly z: number;
+}
+
+export interface SceneIncidents {
+  readonly count: number;
+  /** Highest severity among the open alerts; `null` without any. */
+  readonly severity: Severity | null;
+}
+
+const SEVERITY_RANK: Record<Severity, number> = {
+  healthy: 0,
+  warning: 1,
+  critical: 2,
+  unavailable: 3,
+};
+
+/** Open alerts per area (domain `alertsFor`, resolved notices excluded). */
+export function areaIncidents(state: MonitoringState, areaId: string): SceneIncidents {
+  const open = alertsFor(state, areaId).filter((a) => a.status !== 'resolved');
+  let severity: Severity | null = null;
+  for (const a of open)
+    if (!severity || SEVERITY_RANK[a.severity] > SEVERITY_RANK[severity]) severity = a.severity;
+  return { count: open.length, severity };
 }
 
 /** Link colour class (legacy `infrastructure-view.js` `_linkState`). */
@@ -214,6 +242,7 @@ export function mapSceneInput(
       libraryId: LIBRARY_ID[a.type] ?? null,
       labelKey: a.labelKey,
       status: a.status,
+      incidents: areaIncidents(state, a.id),
       x: a.position.x,
       z: a.position.z,
     }));
@@ -292,7 +321,12 @@ export function diffSceneInput(prev: SceneInput | null, next: SceneInput): Scene
       (!sameIds(n1.devices, n2.devices) || !sameIds(n1.deviceLinks, n2.deviceLinks)));
   const status =
     structure ||
-    prev.areas.some((a, i) => a.status !== next.areas[i]!.status) ||
+    prev.areas.some(
+      (a, i) =>
+        a.status !== next.areas[i]!.status ||
+        a.incidents.count !== next.areas[i]!.incidents.count ||
+        a.incidents.severity !== next.areas[i]!.incidents.severity,
+    ) ||
     prev.links.some((l, i) => l.state !== next.links[i]!.state) ||
     (!!n1 &&
       !!n2 &&

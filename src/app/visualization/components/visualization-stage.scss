@@ -99,7 +99,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--omc-space-4);
-  padding-inline: var(--omc-space-4);
+  /* Clear of the asset rail (start) and the tool column (end), so the focus banner never overlaps. */
+  padding-inline: calc(var(--stage-inset) + 46px + var(--omc-space-3));
   pointer-events: none;
   container: stage-top / inline-size;
 
@@ -110,6 +111,7 @@
 
 .has-panel .top {
   inset-inline-end: calc(var(--stage-inset) + 46px + var(--omc-space-5) + min(var(--panel-width), 100% - 140px));
+  padding-inline-end: var(--omc-space-3);
 }
 
 .focus {

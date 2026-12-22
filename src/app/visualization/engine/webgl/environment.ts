@@ -17,6 +17,11 @@ export const ENVIRONMENT = {
     majorAlpha: 0.085,
     fadeStart: 9,
     fadeEnd: 22,
+    /**
+     * Localized illumination around the assets (Design 02): grid strength far from every asset,
+     * next to one, and the reach as a multiple of the asset radius.
+     */
+    spots: { far: 0.4, near: 1.9, reach: 2.4, tint: 0.03, max: 12 },
   },
   key: { color: '#f2f7ff', intensity: 2.6, azimuthDeg: -35, elevationDeg: 55, mapSize: 2048 },
   fill: { color: '#27c5ff', intensity: 0.55, azimuthDeg: 145, elevationDeg: 35 },
@@ -63,6 +68,8 @@ function studioScene(registry: DisposalRegistry): THREE.Scene {
   panel('#dce9ff', 3.2, 10, 6, [0, 9.8, 0], [Math.PI / 2, 0, 0]);
   panel('#27c5ff', 1.6, 8, 5, [-9.8, 4, 0], [0, Math.PI / 2, 0]);
   panel('#ffe9d2', 1.2, 10, 4, [0, 4, -9.8], [0, 0, 0]);
+  // Thin front strip: crisp edge highlights on metal facing the camera.
+  panel('#f4f9ff', 2.4, 16, 0.8, [0, 5, 9.8], [0, Math.PI, 0]);
   return scene;
 }
 
@@ -81,7 +88,13 @@ function backgroundTexture(registry: DisposalRegistry): THREE.Texture {
 }
 
 /** Floor: one PBR plane with the grid and radial fade drawn in its shader (THREEJS §7). */
-function floorMesh(registry: DisposalRegistry): { mesh: THREE.Mesh; grid: { value: number } } {
+interface FloorUniforms {
+  readonly grid: { value: number };
+  readonly spots: { value: THREE.Vector3[] };
+  readonly spotCount: { value: number };
+}
+
+function floorMesh(registry: DisposalRegistry): { mesh: THREE.Mesh; uniforms: FloorUniforms } {
   const f = ENVIRONMENT.floor;
   const g = ENVIRONMENT.grid;
   const material = new THREE.MeshStandardMaterial({
@@ -96,6 +109,11 @@ function floorMesh(registry: DisposalRegistry): { mesh: THREE.Mesh; grid: { valu
     uGridAlpha: { value: new THREE.Vector2(g.minorAlpha, g.majorAlpha) },
     uFade: { value: new THREE.Vector2(g.fadeStart, g.fadeEnd) },
     uFadeColor: { value: new THREE.Color(ENVIRONMENT.background.edge) },
+    uSpots: { value: Array.from({ length: g.spots.max }, () => new THREE.Vector3()) },
+    uSpotCount: { value: 0 },
+    uSpotShape: {
+      value: new THREE.Vector4(g.spots.far, g.spots.near, g.spots.reach, g.spots.tint),
+    },
   };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -116,6 +134,9 @@ uniform vec2 uGridSize;
 uniform vec2 uGridAlpha;
 uniform vec2 uFade;
 uniform vec3 uFadeColor;
+uniform vec3 uSpots[${g.spots.max}];
+uniform int uSpotCount;
+uniform vec4 uSpotShape;
 float omcGridLine(vec2 p, float size) {
   vec2 q = p / size;
   vec2 d = abs(fract(q - 0.5) - 0.5) / fwidth(q);
@@ -127,7 +148,15 @@ float omcGridLine(vec2 p, float size) {
         `#include <opaque_fragment>
 float omcR = length(vFloorPos.xz);
 float omcLine = max(omcGridLine(vFloorPos.xz, uGridSize.x) * uGridAlpha.x, omcGridLine(vFloorPos.xz, uGridSize.y) * uGridAlpha.y);
-gl_FragColor.rgb = mix(gl_FragColor.rgb, uGridColor, omcLine * uGrid * (1.0 - smoothstep(uFade.x * 0.6, uFade.y, omcR)));
+float omcSpot = 0.0;
+for (int i = 0; i < ${g.spots.max}; i++) {
+  if (i >= uSpotCount) break;
+  float d = length(vFloorPos.xz - uSpots[i].xy);
+  omcSpot = max(omcSpot, 1.0 - smoothstep(uSpots[i].z, uSpots[i].z * uSpotShape.z, d));
+}
+float omcLocal = uSpotCount > 0 ? mix(uSpotShape.x, uSpotShape.y, omcSpot) : 1.0;
+gl_FragColor.rgb += uGridColor * uSpotShape.w * omcSpot * uGrid;
+gl_FragColor.rgb = mix(gl_FragColor.rgb, uGridColor, min(1.0, omcLine * omcLocal) * uGrid * (1.0 - smoothstep(uFade.x * 0.6, uFade.y, omcR)));
 gl_FragColor.rgb = mix(gl_FragColor.rgb, uFadeColor, smoothstep(uFade.x, uFade.y, omcR));`,
       );
   };
@@ -141,7 +170,10 @@ gl_FragColor.rgb = mix(gl_FragColor.rgb, uFadeColor, smoothstep(uFade.x, uFade.y
   mesh.name = 'floor';
   mesh.matrixAutoUpdate = false;
   mesh.updateMatrix();
-  return { mesh, grid: uniforms.uGrid };
+  return {
+    mesh,
+    uniforms: { grid: uniforms.uGrid, spots: uniforms.uSpots, spotCount: uniforms.uSpotCount },
+  };
 }
 
 const directional = (
@@ -165,7 +197,7 @@ export class SceneEnvironment {
   readonly background: THREE.Texture;
   readonly fog = new THREE.Fog(ENVIRONMENT.fog.color, ENVIRONMENT.fog.near, ENVIRONMENT.fog.far);
   private readonly key: THREE.DirectionalLight;
-  private readonly gridUniform: { value: number };
+  private readonly floor: FloorUniforms;
   private readonly registry = new DisposalRegistry();
 
   constructor(renderer: THREE.WebGLRenderer) {
@@ -180,7 +212,7 @@ export class SceneEnvironment {
     this.root.name = 'environment';
 
     const floor = floorMesh(this.registry);
-    this.gridUniform = floor.grid;
+    this.floor = floor.uniforms;
     this.root.add(floor.mesh);
 
     const e = ENVIRONMENT;
@@ -208,7 +240,14 @@ export class SceneEnvironment {
   }
 
   setGrid(visible: boolean): void {
-    this.gridUniform.value = visible ? 1 : 0;
+    this.floor.grid.value = visible ? 1 : 0;
+  }
+
+  /** Asset footprints the grid is illuminated around; an empty list lights the grid evenly. */
+  setGridSpots(spots: readonly { x: number; z: number; radius: number }[]): void {
+    const list = spots.slice(0, ENVIRONMENT.grid.spots.max);
+    list.forEach((s, i) => this.floor.spots.value[i]!.set(s.x, s.z, s.radius));
+    this.floor.spotCount.value = list.length;
   }
 
   /** Focal spot over an area (Data Center); `null` removes it. */

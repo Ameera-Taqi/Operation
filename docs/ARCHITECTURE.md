@@ -155,7 +155,12 @@ part of `path-overlay.js` → `engine/webgl/infrastructure-scene.ts` with `plint
 D-M6.2-01…08; `docs/migration/m6.2/README.md`); `network-topology.js` and the network part of
 `path-overlay.js` → `engine/webgl/network-scene.ts` with `globe.ts`, `network-nodes.ts` and the
 pure `engine/network-layout.ts` / `config/network-style.ts`, network entities mapped in
-`scene-input.ts` (**done in M6.3** — D-M6.3-01…10; `docs/migration/m6.3/README.md`).
+`scene-input.ts` (**done in M6.3** — D-M6.3-01…10; `docs/migration/m6.3/README.md`). M6.4A
+refined the composition without new modules: screen-space globe layout and horseshoe platform in
+`network-layout.ts`, obstacle-aware `declutter.ts` fed by projected model boxes from
+`label-layer.ts`, per-area incident summaries (`areaIncidents`) in `scene-input.ts`, floor grid
+spots in `environment.ts`, panel safe-area fit and a development-only perspective view in
+`camera-rig.ts` (D-M6.4A-01…09; `docs/migration/m6.4a/README.md`).
 
 ### Testing
 

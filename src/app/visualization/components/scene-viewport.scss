@@ -62,7 +62,7 @@ omc-scene-viewport {
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
-    transform: translateY(var(--omc-label-offset, 0px));
+    transform: translate(var(--omc-label-offset-x, 0px), var(--omc-label-offset, 0px));
     transition:
       transform var(--omc-duration-fast) var(--omc-ease-standard),
       border-color var(--omc-duration-fast) var(--omc-ease-standard),
@@ -140,18 +140,7 @@ omc-scene-viewport {
       0 0 16px rgb(39 197 255 / 0.4);
   }
   .omc-scene-label.is-hovered .omc-scene-label__pill {
-    transform: translateY(calc(var(--omc-label-offset, 0px) - 4px));
-  }
-
-  /* Displaced labels get a short leader to their plinth (declutter). */
-  .omc-scene-label--leader .omc-scene-label__pill::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 100%;
-    width: 1px;
-    height: calc(-1 * var(--omc-label-offset, 0px));
-    background: rgb(64 150 210 / 0.55);
+    transform: translate(var(--omc-label-offset-x, 0px), calc(var(--omc-label-offset, 0px) - 4px));
   }
 
   .omc-scene-labels.is-compact .omc-scene-label__text {

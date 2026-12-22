@@ -1,3 +1,4 @@
+import { isDevMode } from '@angular/core';
 import * as THREE from 'three';
 
 import { CAMERA_PRESETS, DEFAULT_CAMERA_PRESET } from '../config/camera-presets';
@@ -118,11 +119,12 @@ export class SceneEngine implements SceneEngineApi {
       },
     });
     this.rig.reducedMotion = this.reducedMotion;
+    if (devPerspective()) this.rig.enablePerspective(DEV_PERSPECTIVE_FOV);
     this.post = new PostFxPipeline(this.host.renderer, this.scene, this.rig.camera);
     this.labels = new LabelLayer(element);
     this.labels.setDirection(options.direction);
     this.scene.add(this.labels.root);
-    this.picking = new PickingService(this.host.canvas, () => this.rig.camera, {
+    this.picking = new PickingService(this.host.canvas, () => this.rig.view, {
       hover: (pick) => this.options.onHover?.(pick),
       select: (pick) => this.options.onSelect?.(pick),
     });
@@ -155,7 +157,12 @@ export class SceneEngine implements SceneEngineApi {
     }
     if (this.controller && !this.mounting) {
       this.controller.update(input, change);
-      if (change.structure || change.layers) this.needsDeclutter = true;
+      // Hover alone never re-places labels (no jumping under the pointer).
+      const selection =
+        prev.emphasis.selectedId !== input.emphasis.selectedId ||
+        prev.emphasis.focus?.alertId !== input.emphasis.focus?.alertId;
+      if (change.structure || change.layers || change.status || selection)
+        this.needsDeclutter = true;
       this.requestFrame();
     }
   }
@@ -277,6 +284,7 @@ export class SceneEngine implements SceneEngineApi {
         this.environment.setGrid(visible);
         this.requestFrame();
       },
+      setGridSpots: (spots) => this.environment.setGridSpots(spots),
       invalidateShadows: () => this.host.invalidateShadows(),
       usableAspect: () => {
         const { clientWidth: w, clientHeight: h } = this.element;
@@ -329,7 +337,7 @@ export class SceneEngine implements SceneEngineApi {
     // Inputs that arrived while loading.
     if (this.input && this.input !== input)
       controller.update(this.input, diffSceneInput(input, this.input));
-    this.host.renderer.compile(this.scene, this.rig.camera);
+    this.host.renderer.compile(this.scene, this.rig.view);
     this.needsDeclutter = true;
     this.setState('ready');
     this.requestFrame();
@@ -393,8 +401,10 @@ export class SceneEngine implements SceneEngineApi {
   private render(interval: number): void {
     const renderer = this.host.renderer;
     renderer.info.reset();
+    const camera = this.rig.view;
+    this.post.setCamera(camera);
     this.post.render(interval / 1000);
-    this.labels.render(this.scene, this.rig.camera);
+    this.labels.render(this.scene, camera);
     if (this.needsDeclutter) {
       this.needsDeclutter = false;
       this.labels.declutter();
@@ -454,4 +464,16 @@ export class SceneEngine implements SceneEngineApi {
 
 export function createSceneEngine(element: HTMLElement, options: SceneEngineOptions): SceneEngine {
   return new SceneEngine(element, options);
+}
+
+const DEV_PERSPECTIVE_FOV = 30;
+
+/** `localStorage['omc.dev.camera'] = 'persp'` in development builds only (camera evaluation). */
+function devPerspective(): boolean {
+  if (!isDevMode()) return false;
+  try {
+    return globalThis.localStorage?.getItem('omc.dev.camera') === 'persp';
+  } catch {
+    return false;
+  }
 }

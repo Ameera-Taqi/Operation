@@ -26,8 +26,9 @@ void main() {
   float i0 = floor(f);
   vec3 p = mix(curvePoint(i0), curvePoint(min(i0 + 1.0, uCurveSize.x - 1.0)), f - i0);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-  // Orthographic: world size -> pixels (projectionMatrix[1][1] = zoom / halfHeight).
-  gl_PointSize = uSize * projectionMatrix[1][1] * uViewportHeight * 0.5;
+  // World size -> pixels (orthographic: projectionMatrix[1][1] = zoom / halfHeight, w = 1;
+  // perspective: divided by the view depth w).
+  gl_PointSize = uSize * projectionMatrix[1][1] * uViewportHeight * 0.5 / gl_Position.w;
   vColor = aColor;
   vFade = smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.94, 1.0, t));
 }`;

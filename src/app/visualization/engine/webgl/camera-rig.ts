@@ -38,6 +38,12 @@ interface Tween {
   duration: number;
 }
 
+/**
+ * Lowest zoom of the panel safe-area fit: below the user zoom range so the whole scene fits
+ * beside the panel at every desktop size (OrbitControls' `minZoom` is lowered while it is open).
+ */
+const PANEL_FIT_MIN_ZOOM = 0.5;
+
 /** Selected areas closer than this fraction to the usable-rectangle edge are panned into view. */
 const VISIBLE_MARGIN = 0.08;
 
@@ -58,6 +64,9 @@ export class CameraRig {
   private panelInsets: Insets = NO_INSETS;
   private visiblePoint: THREE.Vector3 | null = null;
   private prePanelPose: Pose | null = null;
+  /** The current pose is the panel safe-area fit (re-fitted on resize while the panel is open). */
+  private panelFitted = false;
+  private perspective: THREE.PerspectiveCamera | null = null;
   private viewport = { width: 1, height: 1 };
   private halfHeight = 10;
   private home = { target: new THREE.Vector3(), position: new THREE.Vector3(), zoom: 1 };
@@ -67,6 +76,7 @@ export class CameraRig {
   private interacting = false;
   private readonly onStart = () => {
     this.tween = null;
+    this.panelFitted = false;
     this.interacting = true;
   };
   private readonly onEnd = () => {
@@ -105,6 +115,33 @@ export class CameraRig {
     return this.camera.zoom;
   }
 
+  /**
+   * Camera used for rendering, labels and picking: the orthographic camera, or the
+   * development-only perspective comparison camera mirroring its pose (same target, orientation
+   * and visible height at the target plane).
+   */
+  get view(): THREE.Camera {
+    const p = this.perspective;
+    if (!p) return this.camera;
+    const target = this.controls.target;
+    const dir = this.camera.position.clone().sub(target).normalize();
+    const half = this.camera.top / this.camera.zoom;
+    const distance = half / Math.tan((p.fov * DEG) / 2);
+    p.position.copy(target).addScaledVector(dir, distance);
+    p.quaternion.copy(this.camera.quaternion);
+    p.aspect = this.viewport.width / this.viewport.height;
+    p.near = Math.max(0.1, distance * 0.05);
+    p.far = distance * 4;
+    p.updateProjectionMatrix();
+    p.updateMatrixWorld();
+    return p;
+  }
+
+  /** Development-only perspective comparison (M6.4A camera evaluation). */
+  enablePerspective(fovDeg: number): void {
+    this.perspective = new THREE.PerspectiveCamera(fovDeg, 1, 0.1, 1000);
+  }
+
   setPreset(preset: IsoCameraPreset): void {
     this.preset = preset;
     this.applyLimits();
@@ -117,23 +154,55 @@ export class CameraRig {
   }
 
   /**
-   * The details panel never shrinks the default framing (legacy `setPanelInset`): while it is
-   * open the selection is panned into view, and closing it restores the previous view.
+   * Panel safe area: opening the details panel from the default view re-frames the whole scene
+   * into the rectangle beside the panel (re-fitted on resize); from a user-adjusted view only the
+   * selection is panned into view. Closing the panel restores the previous view.
    */
   setInsets(insets: Insets, withPanel: Insets = insets, now = performance.now()): void {
     const panelWas = this.panelOpen;
+    const wasHome = this.isAtHome();
     this.insets = insets;
     this.panelInsets = withPanel;
     this.refit(false);
     if (this.focusBounds) return;
-    if (this.panelOpen && this.visiblePoint) {
-      this.prePanelPose ??= this.pose();
-      this.ensureVisible(this.visiblePoint, now, true);
-    } else if (panelWas && !this.panelOpen && this.prePanelPose) {
+    if (this.panelOpen) {
+      this.controls.minZoom = Math.min(this.preset.zoomRange[0], PANEL_FIT_MIN_ZOOM);
+      if (!panelWas) this.prePanelPose ??= this.pose();
+      if ((!panelWas && wasHome) || this.panelFitted) this.fitPanel(now);
+      else if (this.visiblePoint) this.ensureVisible(this.visiblePoint, now, true);
+    } else if (panelWas) {
+      this.applyLimits();
+      this.panelFitted = false;
       const p = this.prePanelPose;
       this.prePanelPose = null;
-      this.animateTo(p.target, p.position, p.zoom, CAMERA_DURATION.pan, now);
+      if (p) this.animateTo(p.target, p.position, p.zoom, CAMERA_DURATION.pan, now);
     }
+  }
+
+  /** Fits the content into the usable rectangle beside the panel (zoom ≤ 1, never closer). */
+  private fitPanel(now: number): void {
+    if (!this.bounds) return;
+    const needed = fitOrthographic(this.bounds, this.preset, this.viewport, this.panelInsets);
+    const zoom = THREE.MathUtils.clamp(this.halfHeight / needed.halfHeight, PANEL_FIT_MIN_ZOOM, 1);
+    const fit = fitOrthographic(
+      this.bounds,
+      this.preset,
+      this.viewport,
+      this.panelInsets,
+      this.halfHeight / zoom,
+    );
+    const target = new THREE.Vector3(...fit.target);
+    const dir = new THREE.Vector3(
+      ...viewDirection(this.preset.azimuthDeg, this.preset.elevationDeg),
+    );
+    this.panelFitted = true;
+    this.animateTo(
+      target,
+      target.clone().addScaledVector(dir, CAMERA_DISTANCE),
+      zoom,
+      CAMERA_DURATION.pan,
+      now,
+    );
   }
 
   /** Keeps the selection visible next to the panel; `null` releases it. */
@@ -163,15 +232,23 @@ export class CameraRig {
       this.camera.position.lerpVectors(from.position, to.position, k);
       this.camera.zoom = from.zoom + (to.zoom - from.zoom) * k;
       this.camera.updateProjectionMatrix();
-      if (t >= 1) this.tween = null;
+      if (t >= 1) {
+        this.tween = null;
+        this.handlers.settled();
+      }
     }
     return this.controls.update();
   }
 
   command(command: CameraCommand, now: number): void {
     const panStep = this.halfHeight * 0.25;
+    this.panelFitted = false;
     switch (command) {
       case 'reset':
+        if (this.panelOpen && !this.focusBounds) {
+          this.fitPanel(now);
+          return;
+        }
         this.animateTo(
           this.home.target,
           this.home.position,
@@ -331,6 +408,7 @@ export class CameraRig {
       this.camera.updateProjectionMatrix();
       this.controls.update();
       this.handlers.changed();
+      this.handlers.settled();
       return;
     }
     this.tween = {
@@ -388,7 +466,10 @@ export class CameraRig {
     const position = target.clone().addScaledVector(new THREE.Vector3(...dir), CAMERA_DISTANCE);
     const atHome = this.isAtHome();
     this.home = { target, position, zoom: 1 };
-    if (resetView) this.beforeFocus = this.focusBounds = this.prePanelPose = null;
+    if (resetView) {
+      this.beforeFocus = this.focusBounds = this.prePanelPose = null;
+      this.panelFitted = false;
+    }
     if (resetView || atHome) {
       this.tween = null;
       this.controls.target.copy(target);

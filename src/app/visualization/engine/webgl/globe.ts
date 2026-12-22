@@ -7,12 +7,19 @@ import { DisposalRegistry } from './disposal';
 
 const DEG = Math.PI / 180;
 
-/** View-space normal; the orthographic view direction is +Z in view space. */
+/**
+ * View-space normal and view direction (+Z for orthographic cameras, towards the eye for
+ * perspective ones); `vFacing` is their dot product.
+ */
 const NORMAL_VERTEX = /* glsl */ `
 varying vec3 vNormal;
+varying float vFacing;
 void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vNormal = normalize(normalMatrix * normal);
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vec3 view = projectionMatrix[3][3] == 1.0 ? vec3(0.0, 0.0, 1.0) : normalize(-mv.xyz);
+  vFacing = dot(vNormal, view);
+  gl_Position = projectionMatrix * mv;
 }`;
 
 const SHELL_FRAGMENT = /* glsl */ `
@@ -20,9 +27,11 @@ uniform vec3 uCore;
 uniform vec3 uRim;
 uniform float uCoreAlpha;
 uniform float uRimAlpha;
+uniform float uRimPower;
 varying vec3 vNormal;
+varying float vFacing;
 void main() {
-  float f = pow(max(1.0 - abs(vNormal.z), 0.0), 2.6);
+  float f = pow(max(1.0 - abs(vFacing), 0.0), uRimPower);
   gl_FragColor = vec4(mix(uCore, uRim, f), uCoreAlpha + uRimAlpha * f);
 }`;
 
@@ -30,10 +39,11 @@ const ATMOSPHERE_FRAGMENT = /* glsl */ `
 uniform vec3 uColor;
 uniform float uEdge;
 varying vec3 vNormal;
+varying float vFacing;
 void main() {
-  // Back faces: z runs from uEdge (globe silhouette) to 0 (outer edge of the halo).
-  float t = clamp((vNormal.z - uEdge) / -uEdge, 0.0, 1.0);
-  float inside = smoothstep(uEdge - 0.1, uEdge, vNormal.z);
+  // Back faces: facing runs from uEdge (globe silhouette) to 0 (outer edge of the halo).
+  float t = clamp((vFacing - uEdge) / -uEdge, 0.0, 1.0);
+  float inside = smoothstep(uEdge - 0.1, uEdge, vFacing);
   float glow = pow(1.0 - t, 2.2) * inside;
   gl_FragColor = vec4(uColor * glow, glow);
 }`;
@@ -97,6 +107,7 @@ uniform float uAlpha;
 uniform float uRadius;
 uniform float uTime;
 uniform float uSweep;
+uniform float uBase;
 varying vec2 vXY;
 void main() {
   float r = length(vXY) / uRadius;
@@ -108,7 +119,34 @@ void main() {
   float wedge = pow(smoothstep(0.82, 1.0, sweep), 3.0) * 0.9;
   float fade = 1.0 - smoothstep(0.55, 1.0, r);
   float centre = (1.0 - smoothstep(0.0, 0.42, r)) * 0.55;
-  float a = uAlpha * ((rings * 0.6 + wedge) * fade + edge + centre);
+  // Projection base: three bright rings under the globe foot.
+  float base = smoothstep(0.012, 0.0, abs(r - uBase)) * 2.2
+    + smoothstep(0.008, 0.0, abs(r - uBase * 0.72)) * 1.4
+    + smoothstep(0.006, 0.0, abs(r - uBase * 1.22)) * 0.9;
+  float a = uAlpha * ((rings * 0.6 + wedge) * fade + edge + centre + base);
+  gl_FragColor = vec4(uColor * a, a);
+}`;
+
+const COLUMN_VERTEX = /* glsl */ `
+varying float vY;
+varying float vFacing;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec3 n = normalize(normalMatrix * normal);
+  vec3 view = projectionMatrix[3][3] == 1.0 ? vec3(0.0, 0.0, 1.0) : normalize(-mv.xyz);
+  vFacing = abs(dot(n, view));
+  vY = position.y;
+  gl_Position = projectionMatrix * mv;
+}`;
+
+const COLUMN_FRAGMENT = /* glsl */ `
+uniform vec3 uColor;
+uniform float uHeight;
+varying float vY;
+varying float vFacing;
+void main() {
+  float h = clamp(vY / uHeight, 0.0, 1.0);
+  float a = pow(1.0 - h, 1.4) * vFacing * vFacing;
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
@@ -161,6 +199,7 @@ export class GlobeLayer {
             },
             uCoreAlpha: { value: GLOBE.shell.coreAlpha },
             uRimAlpha: { value: GLOBE.shell.rimAlpha },
+            uRimPower: { value: GLOBE.shell.rimPower },
           },
           transparent: true,
           depthWrite: false,
@@ -264,7 +303,13 @@ export class GlobeLayer {
     atmosphere.name = 'globe-atmosphere';
     atmosphere.renderOrder = -3;
 
-    this.root.add(atmosphere, this.graticule(), this.orbits(), this.scannerFloor());
+    this.root.add(
+      atmosphere,
+      this.graticule(),
+      this.orbits(),
+      this.scannerFloor(),
+      this.projectionColumn(),
+    );
   }
 
   private graticule(): THREE.LineSegments {
@@ -355,6 +400,43 @@ export class GlobeLayer {
     return lines;
   }
 
+  /**
+   * Light column from the projection base up into the globe (Design 03): an open cone with a
+   * vertical gradient and soft edges, additive, below the bloom threshold. One draw.
+   */
+  private projectionColumn(): THREE.Mesh {
+    const p = GLOBE.projection;
+    const R = GLOBE.radius;
+    const height = GLOBE.centerY;
+    const geometry = this.registry.track(
+      new THREE.CylinderGeometry(R * p.topRadius, R * p.baseRadius, height, 64, 1, true).translate(
+        0,
+        height / 2,
+        0,
+      ),
+    );
+    const column = new THREE.Mesh(
+      geometry,
+      this.registry.trackMaterial(
+        new THREE.ShaderMaterial({
+          vertexShader: COLUMN_VERTEX,
+          fragmentShader: COLUMN_FRAGMENT,
+          uniforms: {
+            uColor: { value: new THREE.Color(p.color).multiplyScalar(p.intensity) },
+            uHeight: { value: height },
+          },
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+        }),
+      ),
+    );
+    column.name = 'globe-projection';
+    column.renderOrder = -3;
+    return column;
+  }
+
   private scannerFloor(): THREE.Mesh {
     const f = GLOBE.floor;
     const radius = GLOBE.radius * f.radiusFactor;
@@ -368,6 +450,7 @@ export class GlobeLayer {
           uRadius: { value: radius },
           uTime: { value: 0 },
           uSweep: { value: f.sweepS },
+          uBase: { value: GLOBE.projection.baseRadius / f.radiusFactor },
         },
         transparent: true,
         depthWrite: false,

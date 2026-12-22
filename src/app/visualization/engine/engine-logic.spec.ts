@@ -217,7 +217,7 @@ describe('declutterLabels (THREEJS §13, VA-3D6)', () => {
     expect(out.map((p) => p.offsetY)).toEqual([0, 0]);
   });
 
-  it('moves lower-priority labels down until nothing overlaps, with leaders when far', () => {
+  it('moves lower-priority labels until nothing overlaps, with leaders when far', () => {
     const boxes = Array.from({ length: 6 }, (_, i) => ({
       id: `l${i}`,
       x: i * 10,
@@ -229,13 +229,37 @@ describe('declutterLabels (THREEJS §13, VA-3D6)', () => {
     const out = declutterLabels(boxes);
     expect(out.find((p) => p.id === 'l3')!.offsetY).toBe(0);
     const rects = boxes.map((b, i) => ({
-      x: b.x,
+      x: b.x + out[i]!.offsetX,
       y: b.y + out[i]!.offsetY,
       width: b.width,
       height: b.height,
     }));
     expect(countOverlaps(rects)).toBe(0);
     expect(out.filter((p) => p.leader).length).toBeGreaterThan(0);
+  });
+
+  it('keeps labels off other models but not off their own', () => {
+    const label = { id: 'internet', x: 100, y: 200, width: 80, height: 20, priority: 0 };
+    const own = { id: 'internet', x: 90, y: 120, width: 100, height: 70 };
+    const other = { id: 'dc', x: 60, y: 190, width: 200, height: 120 };
+    const [p] = declutterLabels([{ ...label, owner: 'internet' }], [own, other]);
+    // Moved above its own model (the Data Center racks stay uncovered), with a leader.
+    expect(p!.offsetX).toBe(0);
+    expect(label.y + p!.offsetY + label.height).toBeLessThanOrEqual(own.y);
+    expect(p!.leader).toBe(true);
+    const [q] = declutterLabels([{ ...label, owner: 'internet' }], [own]);
+    expect([q!.offsetX, q!.offsetY]).toEqual([0, 0]);
+  });
+
+  it('keeps displaced labels inside the viewport and prefers the least covered spot', () => {
+    const viewport = { x: 0, y: 0, width: 300, height: 300 };
+    const label = { id: 'a', x: 200, y: 100, width: 90, height: 20, priority: 0, owner: 'a' };
+    const wall = { id: 'b', x: 0, y: 0, width: 300, height: 300 };
+    const [p] = declutterLabels([label], [wall], viewport);
+    const r = { x: label.x + p!.offsetX, y: label.y + p!.offsetY };
+    expect(r.x).toBeGreaterThanOrEqual(0);
+    expect(r.x + label.width).toBeLessThanOrEqual(300);
+    expect(r.y + label.height).toBeLessThanOrEqual(300);
   });
 
   it('declutters 100 labels quickly', () => {

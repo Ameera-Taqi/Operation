@@ -15,6 +15,8 @@ export interface ControllerContext {
   setContentBounds(bounds: ContentBounds): void;
   setAccent(position: { x: number; z: number } | null): void;
   setGrid(visible: boolean): void;
+  /** Asset footprints the floor grid is illuminated around (Design 02 local glow). */
+  setGridSpots(spots: readonly { x: number; z: number; radius: number }[]): void;
   invalidateShadows(): void;
   /** Width / height of the stage minus top and bottom overlays (layout spread). */
   usableAspect(): number;

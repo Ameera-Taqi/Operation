@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 
-import { declutterLabels, type LabelBox } from '../declutter';
+import { declutterLabels, type LabelBox, type LabelObstacle } from '../declutter';
 
 export interface LabelSpec {
   readonly id: string;
@@ -18,6 +18,15 @@ export interface LabelSpec {
 export interface LabelTag {
   readonly text: string;
   readonly tone: 'critical' | 'warning' | 'neutral' | 'accent';
+}
+
+/** Displaced labels keep this distance from the canvas edge. */
+const DECLUTTER_EDGE_PX = 6;
+
+/** World-space box of a model labels should not cover; `id` matches its label's owner. */
+export interface LabelModelBox {
+  readonly id: string;
+  readonly box: THREE.Box3;
 }
 
 /** Emphasis classes of one label (THREEJS §14). */
@@ -42,6 +51,8 @@ export class LabelLayer {
   >();
   private visible = true;
   private direction: 'ltr' | 'rtl' = 'ltr';
+  private camera: THREE.Camera | null = null;
+  private obstacles: (() => readonly LabelModelBox[]) | null = null;
 
   constructor(host: HTMLElement) {
     const el = this.renderer.domElement;
@@ -64,7 +75,7 @@ export class LabelLayer {
 
   /** Replaces all labels (rebuild). */
   setLabels(specs: readonly LabelSpec[]): void {
-    this.clear();
+    this.removeAll();
     for (const spec of specs) this.addLabel(spec);
   }
 
@@ -122,6 +133,30 @@ export class LabelLayer {
     }
   }
 
+  /**
+   * Open-incident chip (count, coloured by the highest severity) next to the health badge; it
+   * never changes the label status, so a healthy area with an incident device stays healthy.
+   */
+  setIncident(id: string, count: number, severity: string | null): void {
+    const label = this.labels.get(id);
+    if (!label) return;
+    const pill = label.element.querySelector('.omc-scene-label__pill')!;
+    let chip = pill.querySelector<HTMLElement>('.omc-scene-label__incident');
+    if (!count || !severity) {
+      chip?.remove();
+      label.element.classList.remove('has-incident');
+      return;
+    }
+    if (!chip) {
+      chip = label.element.ownerDocument.createElement('span');
+      chip.className = 'omc-scene-label__incident';
+      pill.insertBefore(chip, pill.querySelector('.omc-scene-label__text'));
+    }
+    chip.dataset['severity'] = severity;
+    chip.textContent = String(count);
+    label.element.classList.add('has-incident');
+  }
+
   /** Hides one label without removing it (layer visibility). */
   setHidden(id: string, hidden: boolean): void {
     const label = this.labels.get(id);
@@ -166,35 +201,102 @@ export class LabelLayer {
   }
 
   render(scene: THREE.Scene, camera: THREE.Camera): void {
+    this.camera = camera;
     if (this.visible) this.renderer.render(scene, camera);
   }
 
-  /** Greedy vertical declutter on the current layout (THREEJS §13). */
+  /** Models the labels avoid (the scene's areas); `null` disables model avoidance. */
+  setObstacles(source: (() => readonly LabelModelBox[]) | null): void {
+    this.obstacles = source;
+  }
+
+  /**
+   * Collision-aware placement on the current layout (THREEJS §13): selected and incident
+   * labels first; labels avoid each other and other models, with a leader line when displaced.
+   */
   declutter(): void {
     if (!this.visible || !this.labels.size) return;
     const boxes: LabelBox[] = [];
     for (const [id, label] of this.labels) {
-      label.element.style.setProperty('--omc-label-offset', '0px');
-      if (label.element.style.display === 'none') continue;
-      const r = label.element.getBoundingClientRect();
+      const el = label.element;
+      el.style.setProperty('--omc-label-offset', '0px');
+      el.style.setProperty('--omc-label-offset-x', '0px');
+      if (el.style.display === 'none' || !label.object.visible) continue;
+      const r = el.getBoundingClientRect();
       if (!r.width) continue;
+      const list = el.classList;
       boxes.push({
         id,
         x: r.left,
         y: r.top,
         width: r.width,
         height: r.height,
-        priority: label.priority,
+        priority:
+          label.priority +
+          (list.contains('is-selected') ? 20 : 0) +
+          (list.contains('has-incident') ? 3 : 0) -
+          (list.contains('is-dimmed') ? 5 : 0),
+        owner: id.replace(/^platform:/, ''),
       });
     }
-    for (const placement of declutterLabels(boxes)) {
-      const label = this.labels.get(placement.id)!;
-      label.element.style.setProperty('--omc-label-offset', `${placement.offsetY}px`);
-      label.element.classList.toggle('omc-scene-label--leader', placement.leader);
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const m = DECLUTTER_EDGE_PX;
+    const viewport = {
+      x: r.left + m,
+      y: r.top + m,
+      width: r.width - 2 * m,
+      height: r.height - 2 * m,
+    };
+    for (const p of declutterLabels(boxes, this.projectObstacles(), viewport)) {
+      const label = this.labels.get(p.id)!;
+      const el = label.element;
+      el.style.setProperty('--omc-label-offset', `${p.offsetY}px`);
+      el.style.setProperty('--omc-label-offset-x', `${p.offsetX}px`);
+      el.classList.toggle('omc-scene-label--leader', p.leader);
+      if (!p.leader) continue;
+      // Leader from the pill edge nearest the anchor (top when below it, bottom when above).
+      const h = el.getBoundingClientRect().height;
+      const vx = -p.offsetX;
+      const vy = p.offsetY >= 0 ? -p.offsetY : -p.offsetY - h;
+      el.style.setProperty('--omc-leader-top', p.offsetY >= 0 ? '0%' : '100%');
+      el.style.setProperty('--omc-leader-len', `${Math.hypot(vx, vy)}px`);
+      el.style.setProperty('--omc-leader-angle', `${Math.atan2(-vx, vy)}rad`);
     }
   }
 
+  private projectObstacles(): LabelObstacle[] {
+    if (!this.obstacles || !this.camera) return [];
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return [];
+    const v = new THREE.Vector3();
+    const out: LabelObstacle[] = [];
+    for (const { id, box } of this.obstacles()) {
+      let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < 8; i++) {
+        v.set(
+          i & 1 ? box.max.x : box.min.x,
+          i & 2 ? box.max.y : box.min.y,
+          i & 4 ? box.max.z : box.min.z,
+        ).project(this.camera);
+        const x = rect.left + ((v.x + 1) / 2) * rect.width;
+        const y = rect.top + ((1 - v.y) / 2) * rect.height;
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, y);
+      }
+      out.push({ id, x: minX, y: minY, width: maxX - minX, height: maxY - minY });
+    }
+    return out;
+  }
+
+  /** Removes all labels and the model obstacles (mode switch). */
   clear(): void {
+    this.obstacles = null;
+    this.removeAll();
+  }
+
+  private removeAll(): void {
     for (const { object } of this.labels.values()) {
       object.removeFromParent();
       object.element.remove();

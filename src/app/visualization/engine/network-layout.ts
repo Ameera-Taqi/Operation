@@ -44,10 +44,33 @@ export function globeNormal(p: Vec3): Vec3 {
   return [v[0] / len, v[1] / len, v[2] / len];
 }
 
+/** Screen-disc position (unit = globe radius; u right, v up) for the default network camera. */
+export interface DiscPoint {
+  readonly u: number;
+  readonly v: number;
+}
+
 /**
- * Sector longitudes for the network groups (NETWORK §4): the front hemisphere split in group
- * order, widths weighted by √(devices) and hub count. The split is made in screen space
- * (sin of longitude) so sectors near the limb are not compressed by the projection.
+ * Point of the visible disc projected back onto the sphere as seen from the network camera
+ * (azimuth 0, `viewElevationDeg`): the camera-facing hemisphere maps one-to-one onto the disc.
+ */
+export function discToGlobe(p: DiscPoint): GlobeAngle {
+  const e = NETWORK_LAYOUT.viewElevationDeg * DEG;
+  const r = Math.hypot(p.u, p.v);
+  const k = r > NETWORK_LAYOUT.maxRadius ? NETWORK_LAYOUT.maxRadius / r : 1;
+  const u = p.u * k;
+  const v = p.v * k;
+  const w = Math.sqrt(Math.max(0, 1 - u * u - v * v));
+  // right = (1, 0, 0), up = (0, cos e, −sin e), forward (towards the camera) = (0, sin e, cos e)
+  const x = u;
+  const y = v * Math.cos(e) + w * Math.sin(e);
+  const z = -v * Math.sin(e) + w * Math.cos(e);
+  return { lon: Math.atan2(x, z) / DEG, lat: Math.asin(clamp(y, -1, 1)) / DEG };
+}
+
+/**
+ * Angular screen sectors of the groups around the centre group (NETWORK §4): group order,
+ * clockwise from `startDeg`, widths weighted by √(devices) and hub count. Degrees, `from` > `to`.
  */
 export function sectors(
   groups: readonly SceneGroup[],
@@ -55,7 +78,8 @@ export function sectors(
 ): Map<string, { from: number; to: number }> {
   const count = new Map<string, number>();
   for (const d of devices) count.set(d.parent, (count.get(d.parent) ?? 0) + 1);
-  const weights = groups.map(
+  const ring = groups.filter((g) => g.id !== NETWORK_LAYOUT.centreGroup);
+  const weights = ring.map(
     (g) =>
       NETWORK_LAYOUT.sectorWeight.devices *
         Math.sqrt(
@@ -67,48 +91,63 @@ export function sectors(
       NETWORK_LAYOUT.sectorWeight.hubs * g.hubs.length,
   );
   const total = weights.reduce((a, b) => a + b, 0) || 1;
-  const [lo, hi] = NETWORK_LAYOUT.longitude.map((d) => Math.sin(d * DEG));
-  const lon = (u: number) => Math.asin(clamp(u, -1, 1)) / DEG;
   const out = new Map<string, { from: number; to: number }>();
-  let at = lo!;
-  groups.forEach((g, i) => {
-    const width = ((hi! - lo!) * weights[i]!) / total;
-    out.set(g.id, { from: lon(at), to: lon(at + width) });
-    at += width;
+  let at = NETWORK_LAYOUT.startDeg;
+  ring.forEach((g, i) => {
+    const width = (360 * weights[i]!) / total;
+    out.set(g.id, { from: at, to: at - width });
+    at -= width;
   });
   return out;
 }
 
 /**
- * Deterministic node placement (NETWORK §4): hubs inside their group sector, devices around their
- * hub with the legacy radial tree (`network-topology.js` `_computeLayout`) mapped to angular
- * offsets. Independent of status, so positions stay put across scenarios.
+ * Deterministic node placement (NETWORK §4) on the visible disc: the centre group's first hub in
+ * the middle with its other hubs on a small ring, the other groups' hubs on the hub ring inside
+ * their sector; devices around their hub with the legacy radial tree (`network-topology.js`
+ * `_computeLayout`), the first ring fanned away from the disc centre. Independent of status, so
+ * positions stay put across scenarios.
  */
 export function networkLayout(
   groups: readonly SceneGroup[],
   devices: readonly SceneDevice[],
 ): NetworkLayout {
-  const hubs = new Map<string, GlobeAngle>();
+  const L = NETWORK_LAYOUT;
+  const disc = new Map<string, DiscPoint>();
   const captions = new Map<string, GlobeAngle>();
-  const band = NETWORK_LAYOUT.hubLatitude;
-  let sector = 0;
+  const polar = (deg: number, r: number): DiscPoint => ({
+    u: Math.cos(deg * DEG) * r,
+    v: Math.sin(deg * DEG) * r,
+  });
+  const centre = groups.find((g) => g.id === L.centreGroup);
+  if (centre) {
+    centre.hubs.forEach((hub, k) => {
+      if (k === 0) disc.set(hub, { u: 0, v: 0 });
+      else
+        disc.set(
+          hub,
+          polar(L.startDeg - 90 - (360 * (k - 1)) / (centre.hubs.length - 1), L.centreRing),
+        );
+    });
+  }
   for (const [id, s] of sectors(groups, devices)) {
     const group = groups.find((g) => g.id === id)!;
     const n = group.hubs.length;
-    const centre = (s.from + s.to) / 2;
-    const width = s.to - s.from;
+    const mid = (s.from + s.to) / 2;
+    const width = s.from - s.to;
     group.hubs.forEach((hub, k) => {
-      const lat = n === 1 ? 0 : band - (2 * band * k) / (n - 1);
-      const lon = centre + (n === 1 ? 0 : (k - (n - 1) / 2) * width * 0.18);
-      hubs.set(hub, { lon, lat });
+      const offset = n === 1 ? 0 : (k / (n - 1) - 0.5) * width * L.hubSpread;
+      const r = L.hubRing + (n === 1 ? 0 : (k % 2 === 0 ? 1 : -1) * L.hubStagger);
+      disc.set(hub, polar(mid - offset, r));
     });
-    const [low, high] = NETWORK_LAYOUT.captionLatitude;
-    captions.set(id, { lon: centre, lat: sector++ % 2 === 0 ? high : low });
+    const c = polar(mid, L.captionRadius);
+    captions.set(id, discToGlobe(c));
   }
+  const hubAngles = new Map<string, GlobeAngle>();
+  for (const [id, p] of disc) hubAngles.set(id, discToGlobe(p));
 
-  // Tangent-plane degrees (x east, y north); converted to lon/lat around each hub at the end.
-  const pos = new Map<string, [number, number]>();
-  for (const [id, a] of hubs) pos.set(id, [a.lon, a.lat]);
+  // Legacy tree in layout degrees, converted to disc units by `treeScale`.
+  const pos = new Map<string, DiscPoint>(disc);
   const known = new Set(devices.map((d) => d.id));
   const kids = new Map<string, SceneDevice[]>();
   devices.forEach((d, i) => {
@@ -121,75 +160,91 @@ export function networkLayout(
   });
 
   const hubOf = new Map<string, string>();
-  const { ring0, ring1, ringDeep } = NETWORK_LAYOUT;
+  const { ring0, ring1, ringDeep } = L;
   const place = (parentId: string, hub: string, depth: number, outward: number): void => {
     const list = kids.get(parentId);
     const c = pos.get(parentId);
     if (!list || !c) return;
     const n = list.length;
+    const hubPoint = disc.get(hub)!;
+    const central = Math.hypot(hubPoint.u, hubPoint.v) < 1e-6;
     list.forEach((d, i) => {
       if (pos.has(d.id)) return;
       let angle: number;
       let r: number;
       if (depth === 0) {
         r = Math.min(ring0.max, Math.max(ring0.min, ring0.min + n * ring0.perDevice));
-        angle = (i / n) * Math.PI * 2 + 0.4;
+        if (central) angle = (i / n) * Math.PI * 2 + 0.4;
+        else {
+          const fan = Math.min(L.fanDeg * DEG, 0.9 + n * 0.5);
+          angle = outward + (n === 1 ? 0 : (i / (n - 1) - 0.5) * fan);
+        }
       } else {
         const span = Math.min(Math.PI * 1.3, 0.5 + n * 0.32);
         angle = outward + (n === 1 ? 0 : (i / (n - 1) - 0.5) * span);
         r = depth === 1 ? ring1.base + n * ring1.perDevice : ringDeep;
       }
-      pos.set(d.id, [c[0] + Math.cos(angle) * r, c[1] + Math.sin(angle) * r]);
+      r *= L.treeScale;
+      pos.set(d.id, { u: c.u + Math.cos(angle) * r, v: c.v + Math.sin(angle) * r });
       hubOf.set(d.id, hub);
       place(d.id, hub, depth + 1, angle);
     });
   };
-  for (const hub of hubs.keys()) place(hub, hub, 0, 0);
+  for (const [hub, p] of disc) place(hub, hub, 0, Math.atan2(p.v, p.u));
 
   const placed = new Map<string, GlobeAngle>();
   for (const d of devices) {
     const hub = hubOf.get(d.id) ?? d.parent;
-    const h = hubs.get(hub);
     const p = pos.get(d.id);
-    if (!h || !p) {
-      if (h) placed.set(d.id, h);
-      hubOf.set(d.id, hub);
-      continue;
-    }
-    const lat = clamp(p[1], -75, 75);
-    const lon = clamp(h.lon + (p[0] - h.lon) / Math.cos(lat * DEG), -85, 85);
-    placed.set(d.id, { lon, lat });
+    hubOf.set(d.id, hub);
+    if (p) placed.set(d.id, discToGlobe(p));
+    else if (hubAngles.has(hub)) placed.set(d.id, hubAngles.get(hub)!);
   }
-  return { hubs, devices: placed, hubOf, captions };
+  return { hubs: hubAngles, devices: placed, hubOf, captions };
 }
 
 /**
- * Platform positions on the front arc beneath the globe (NETWORK §5a): group order along the arc,
- * neighbours spaced by their footprint radii plus `gap` (world units), the Data Center core at
- * the centre. The arc widens when the footprints do not fit the span.
+ * Platform positions on the horseshoe beneath the globe (NETWORK §5a, Design 03): the Data Center
+ * in front of the globe foot, each side walking outward and alternating between a front and a back
+ * row. Neighbours on the same row keep their footprints (radius + `gap`) apart; neighbours on the
+ * other row may overlap horizontally by `stagger`, so models never stack behind each other on
+ * screen. Rows bend back with distance. `angle` is the facing offset, positive right.
  */
 export function platformLayout(
   items: readonly { id: string; radius: number }[],
   gap = PLATFORM.gap,
 ): Map<string, { x: number; z: number; angle: number }> {
-  const known = PLATFORM.order as readonly string[];
-  const order = [
-    ...known.flatMap((id) => items.filter((i) => i.id === id)),
-    ...items.filter((i) => !known.includes(i.id)),
-  ];
+  const R = GLOBE.radius;
   const out = new Map<string, { x: number; z: number; angle: number }>();
-  if (!order.length) return out;
-  const along = [0];
-  for (let i = 1; i < order.length; i++)
-    along.push(along[i - 1]! + order[i - 1]!.radius + order[i]!.radius + gap);
-  const centre = order.findIndex((i) => i.id === PLATFORM.centre);
-  const offset = along[centre < 0 ? Math.floor(order.length / 2) : centre]!;
-  const reach = Math.max(offset, along.at(-1)! - offset);
-  const r = Math.max(GLOBE.radius * PLATFORM.radiusFactor, reach / (PLATFORM.spanDeg * DEG));
-  order.forEach((item, i) => {
-    const angle = (along[i]! - offset) / r;
-    out.set(item.id, { x: r * Math.sin(angle), z: r * Math.cos(angle), angle });
-  });
+  const radiusOf = new Map(items.map((i) => [i.id, i.radius]));
+  const centre = items.find((i) => i.id === PLATFORM.centre);
+  if (centre) out.set(centre.id, { x: 0, z: R * PLATFORM.centreFactor, angle: 0 });
+  const listed = new Set<string>([PLATFORM.centre, ...PLATFORM.left, ...PLATFORM.right]);
+  const extra = items.filter((i) => !listed.has(i.id)).map((i) => i.id);
+  const sides: [readonly string[], number][] = [
+    [[...PLATFORM.left, ...extra.filter((_, k) => k % 2 === 0)], -1],
+    [[...PLATFORM.right, ...extra.filter((_, k) => k % 2 === 1)], 1],
+  ];
+  const centreR = centre ? centre.radius : 0;
+  for (const [ids, sign] of sides) {
+    const last: ({ x: number; r: number } | undefined)[] = [undefined, undefined];
+    ids
+      .filter((id) => radiusOf.has(id))
+      .forEach((id, k) => {
+        const r = radiusOf.get(id)!;
+        const row = k % 2;
+        const same = last[row];
+        const other = last[1 - row];
+        const x = Math.max(
+          centreR + r + gap,
+          same ? same.x + same.r + r + gap : 0,
+          other ? other.x + (other.r + r) * PLATFORM.stagger : 0,
+        );
+        const z = R * (row === 0 ? PLATFORM.frontRow : PLATFORM.backRow) - PLATFORM.bend * x * x;
+        out.set(id, { x: sign * x, z, angle: sign * Math.atan2(x, R * 2) });
+        last[row] = { x, r };
+      });
+  }
   return out;
 }
 

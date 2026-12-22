@@ -25,7 +25,7 @@ export const LINK_COLOR: Readonly<Record<LinkState, string>> = {
 export const LAYOUT = {
   /** Starting spread: plinths circumscribe the model bases, so neighbours need this spacing. */
   baseSpread: { x: 1.15, z: 1.32 },
-  maxSpread: { x: 1.4, z: 1.5 },
+  maxSpread: { x: 1.55, z: 1.5 },
   /** Label band below each plinth, for spread and framing (world units). */
   labelDepth: 0.55,
   labelClearance: 0.35,
@@ -45,11 +45,12 @@ export const PLINTH = {
   color: '#0c1826',
   metalness: 0.85,
   roughness: 0.32,
-  rim: { color: ACCENT_COLOR, intensity: 1.35, hover: 2.1, tube: 0.022 },
+  /** `datacenter`: brighter rim on the focal asset (Design 02 hierarchy). */
+  rim: { color: ACCENT_COLOR, intensity: 1.35, datacenter: 1.75, hover: 2.1, tube: 0.022 },
   /** Status halo on the floor just outside the disc. */
   statusRing: { radius: 1.11, width: 0.035 },
   glowPool: { radius: 1.5, opacity: 0.5 },
-  contactShadow: { radius: 1.22, opacity: 0.8 },
+  contactShadow: { radius: 1.3, opacity: 0.95 },
 } as const;
 
 /** Status ring intensity (THREEJS §9): healthy stays below the bloom threshold. */

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
+import { alertsFor } from '../../core/domain/monitoring-state';
 import { FormatService, LanguageService } from '../../core/i18n';
 import { MonitoringStore, UIStore } from '../../core/state';
 import { IconComponent } from '../../shared/components/icon/icon';
@@ -54,14 +55,23 @@ export class AssetRailComponent {
   protected readonly rows = computed(() => {
     const focus = this.monitoring.focus();
     const selected = this.monitoring.selectedAreaId();
-    return this.monitoring.areaHealthRows().map(({ asset, status }) => ({
-      id: asset.id,
-      status,
-      icon: TYPE_ICON[asset.type],
-      selected: asset.id === selected,
-      dimmed: focus !== null && !focus.areaIds.has(asset.id) && !focus.ids.has(asset.id),
-      label: `${this.i18n.translate(asset.labelKey)} — ${this.i18n.translate('health.' + status)}`,
-    }));
+    const state = this.monitoring.state();
+    return this.monitoring.areaHealthRows().map(({ asset, status }) => {
+      const open = alertsFor(state, asset.id).filter((a) => a.status !== 'resolved').length;
+      const incidents = open
+        ? ` — ${this.i18n.translate('viz.openIncidents', { n: this.format.number(open) })}`
+        : '';
+      return {
+        id: asset.id,
+        status,
+        icon: TYPE_ICON[asset.type],
+        selected: asset.id === selected,
+        dimmed: focus !== null && !focus.areaIds.has(asset.id) && !focus.ids.has(asset.id),
+        label:
+          `${this.i18n.translate(asset.labelKey)} — ` +
+          `${this.i18n.translate('health.' + status)}${incidents}`,
+      };
+    });
   });
 
   protected readonly summary = computed(() => {

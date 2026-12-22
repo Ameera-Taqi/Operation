@@ -58,7 +58,14 @@ test.describe('Live Network Topology (M6.3, Design 03)', () => {
     await expect(page.locator('canvas')).toHaveCount(1);
     await expect(page.getByTestId('scene-pending')).toHaveCount(0);
     await expect(page.getByTestId('asset-rail')).toBeVisible();
-    await expect(page.locator('.omc-scene-label--group')).toHaveCount(6);
+    // Group captions only where they add information (M6.4A): Edge, Security, Applications &
+    // Services; groups named like one of their hubs are identified by the hub label.
+    await expect(page.locator('.omc-scene-label--group')).toHaveCount(3);
+    const hubTexts = await page.locator('.omc-scene-label--hub').allTextContents();
+    for (const caption of await page.locator('.omc-scene-label--group').allTextContents())
+      expect(hubTexts.map((t) => t.trim().toLowerCase())).not.toContain(
+        caption.trim().toLowerCase(),
+      );
     await expect(page.locator('.omc-scene-label--device')).toHaveCount(0);
     await expect(viewport(page)).toHaveAttribute('data-assets-loaded', '11');
     await expect.poll(() => stat(page, 'particles')).toBeGreaterThan(0);

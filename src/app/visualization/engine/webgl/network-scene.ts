@@ -5,6 +5,7 @@ import {
   DEVICE_SCALE,
   DEVICE_SIZE,
   GLOBE,
+  NETWORK_LAYOUT,
   NETWORK_LINK,
   NETWORK_PARTICLE,
   NODE,
@@ -49,6 +50,7 @@ const SETTLED: readonly AlertStatus[] = ['contained', 'resolved'];
 /** Soft emphasis of everything outside the selection (no incident focus). */
 const SELECTION_REST = 0.5;
 const SELECTION_LINK_BOOST = 1.9;
+/** Platform models turn this share of their horseshoe angle back towards the camera. */
 
 const TETHER_STYLE = {
   coreWidth: PLATFORM.tether.width,
@@ -169,7 +171,7 @@ export class NetworkSceneController implements SceneController {
     return false;
   }
 
-  /** Quality tier change: decorative density and device pulses only; nodes never drop. */
+  /** Quality tier change: decorative globe density only; nodes, links and pulses never drop. */
   setTier(tier: QualityTier): void {
     if (tier === this.tier) return;
     this.tier = tier;
@@ -313,7 +315,7 @@ export class NetworkSceneController implements SceneController {
       const group = new THREE.Group();
       group.name = `platform:${area.id}`;
       group.position.set(x, base, z);
-      group.rotation.y = at.angle * 0.5;
+      group.rotation.y = -at.angle * PLATFORM.facing;
       group.add(object);
       const proxy = new THREE.Mesh(proxyGeometry, proxyMaterial);
       proxy.scale.set(radius * 2, top - base + 0.2, radius * 2);
@@ -330,6 +332,9 @@ export class NetworkSceneController implements SceneController {
     this.platform.add(this.plinths.root);
     const dc = this.items.get(PLATFORM.centre);
     this.ctx.setAccent(dc ? { x: dc.x * s, z: dc.z * s } : null);
+    this.ctx.setGridSpots(
+      [...this.items.values()].map((p) => ({ x: p.x * s, z: p.z * s, radius: p.radius * s })),
+    );
   }
 
   private radiusOf(area: SceneArea): number {
@@ -354,7 +359,6 @@ export class NetworkSceneController implements SceneController {
   }
 
   private buildLabels(input: SceneInput): void {
-    const net = this.network!;
     const s = PLATFORM.modelScale;
     const labels = [];
     for (const area of input.areas) {
@@ -379,20 +383,50 @@ export class NetworkSceneController implements SceneController {
           variant: 'caption',
         });
     }
+    this.ctx.labels.setLabels(labels);
+    this.ctx.labels.setObstacles(() =>
+      [...this.items.values()]
+        .filter((p) => p.group.visible && this.platform.visible)
+        .map((p) => ({
+          id: p.area.id,
+          box: new THREE.Box3().setFromObject(p.group.children[0]!),
+        })),
+    );
+    this.refreshLabels(input);
+  }
+
+  /**
+   * Group captions only where they add information: a group named like one of its own hubs
+   * (Data Center, Corporate Network, Branches) is already identified by the hub label.
+   */
+  private syncGroupCaptions(input: SceneInput, net: SceneNetwork): void {
     for (const g of net.groups) {
+      const id = `group:${g.id}`;
+      const text = this.ctx.translate(g.labelKey);
+      const duplicate = input.areas.some(
+        (a) =>
+          g.hubs.includes(a.id) &&
+          this.ctx.translate(a.labelKey).trim().toLocaleLowerCase() ===
+            text.trim().toLocaleLowerCase(),
+      );
       const angle = this.layout!.captions.get(g.id);
-      if (!angle) continue;
-      const p = globePoint(angle, 1.03);
-      labels.push({
-        id: `group:${g.id}`,
-        text: this.ctx.translate(g.labelKey),
+      if (duplicate || !angle) {
+        this.ctx.labels.removeLabel(id);
+        continue;
+      }
+      if (this.ctx.labels.has(id)) {
+        this.ctx.labels.updateLabel(id, text, this.groupStatus(input, g.hubs));
+        continue;
+      }
+      this.ctx.labels.addLabel({
+        id,
+        text,
         status: this.groupStatus(input, g.hubs),
-        anchor: new THREE.Vector3(...p),
+        anchor: new THREE.Vector3(...globePoint(angle, 1.03)),
         priority: 0,
         variant: 'group',
       });
     }
-    this.ctx.labels.setLabels(labels);
   }
 
   private refreshLabels(input: SceneInput): void {
@@ -400,13 +434,11 @@ export class NetworkSceneController implements SceneController {
       const text = this.ctx.translate(area.labelKey);
       this.ctx.labels.updateLabel(area.id, text, area.status);
       this.ctx.labels.updateLabel(`platform:${area.id}`, text, area.status);
+      const { count, severity } = area.incidents;
+      this.ctx.labels.setIncident(area.id, count, severity);
+      this.ctx.labels.setIncident(`platform:${area.id}`, count, severity);
     }
-    for (const g of this.network?.groups ?? [])
-      this.ctx.labels.updateLabel(
-        `group:${g.id}`,
-        this.ctx.translate(g.labelKey),
-        this.groupStatus(input, g.hubs),
-      );
+    if (this.network && this.layout) this.syncGroupCaptions(input, this.network);
   }
 
   private groupStatus(input: SceneInput, hubs: readonly string[]): string {
@@ -667,14 +699,14 @@ export class NetworkSceneController implements SceneController {
       state: traffic(l.state),
       points: this.areaCurves.get(l.id)!,
       dimmed: areaDimmed(l),
-      boost: boost(l),
+      boost: boost(l) * depthCue(this.areaCurves.get(l.id)!),
     }));
     const deviceSpecs: LinkDrawSpec[] = devices.map((l) => ({
       id: l.id,
       state: l.state,
       points: this.deviceCurves.get(l.id)!,
       dimmed: deviceDimmed(l),
-      boost: boost(l),
+      boost: boost(l) * depthCue(this.deviceCurves.get(l.id)!),
     }));
     const path = focus
       ? [
@@ -699,7 +731,7 @@ export class NetworkSceneController implements SceneController {
       networkParticlePlan(
         area.map((l) => ({ ...l, state: traffic(l.state) })),
         devices,
-        { dim: (id) => dims.get(id) ?? 1, areaOnly: this.tier === 'low' },
+        { dim: (id) => dims.get(id) ?? 1 },
       ),
       this.time,
     );
@@ -809,4 +841,19 @@ export class NetworkSceneController implements SceneController {
     this.items.clear();
     this.registry.disposeAll();
   }
+}
+
+/**
+ * Depth cue of an arc (NETWORK §5): links whose midpoint faces away from the default network
+ * camera are drawn fainter, so foreground and background connections separate.
+ */
+function depthCue(points: readonly Vec3[]): number {
+  const mid = points[Math.floor(points.length / 2)];
+  if (!mid) return 1;
+  const e = (NETWORK_LAYOUT.viewElevationDeg * Math.PI) / 180;
+  const n = globeNormal(mid);
+  const facing = n[1] * Math.sin(e) + n[2] * Math.cos(e);
+  const { back, front } = NETWORK_LINK.depth;
+  const t = Math.min(1, Math.max(0, (facing - 0.15) / 0.75));
+  return back + (front - back) * t;
 }

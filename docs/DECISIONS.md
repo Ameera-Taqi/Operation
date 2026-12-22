@@ -77,6 +77,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-22 | M6.2 decisions D-M6.2-01 … D-M6.2-08 below. M6.2 delivered, awaiting the owner's visual approval; no asset files changed (DS-18 reassessment in `docs/migration/m6.2/README.md` §7); M6.3 and the globe not started. | M6.2 implementation |
 | 2026-12-22 | **M6.2 technical completion approved** at `809140d`; final visual acceptance of the Infrastructure scene deferred to M6.4. **M6.3 authorized** (holographic Live Network and cybersecurity visualization, Design 03 primary reference; asset rail in both modes; two Playwright workers; port 4201); M6.4 not started. | Owner approval / authorization |
 | 2026-12-22 | M6.3 decisions D-M6.3-01 … D-M6.3-10 below. M6.3 delivered (holographic Live Network globe, infrastructure platform, cybersecurity incident encoding), awaiting the owner's visual approval; no asset files changed; M6.4 not started. | M6.3 implementation |
+| 2026-12-22 | **M6.3 functional and technical completion approved** at `f3b141a`; final visual approval pending. **M6.4A authorized** (cinematic scene composition and visual refinement: globe composition, connections, platform, Design 02 refinement, development-only orthographic/perspective comparison, smart labels, separate incident indicator, dashboard fixes, performance); M6.4B, M6.4C and M7 not started. | Owner approval / authorization |
+| 2026-12-22 | M6.4A decisions D-M6.4A-01 … D-M6.4A-09 below; D-M6.3-08 revised (Low tier keeps every pulse). M6.4A delivered, awaiting the owner's visual approval; no asset files changed. | M6.4A implementation |
 
 ## M1 technical decisions
 
@@ -431,7 +433,8 @@ detecting devices only. Closing the details panel keeps the selection (legacy be
 **D-M6.3-08 — Quality tiers never remove monitoring information.** Tiers change only decorative
 density (lattice 5000 / 3500 / 2000 points, shell segments) and, at Low, device-link pulses
 (area-link pulses remain). Nodes, links, labels, status rings and incident marks are drawn at every
-tier.
+tier. *Revised in M6.4A (D-M6.4A-09): Low no longer omits device-link pulses; every pulse is kept
+at every tier.*
 
 **D-M6.3-09 — Decorative globe below the bloom threshold.** Shell rim 1.02 × (alpha 0.45),
 atmosphere 0.55, graticule 0.10 / 0.18, lattice 0.5 front / 0.08 back, orbit rings 0.12 / 0.09,
@@ -443,6 +446,66 @@ base produced NaN pixels that bloom spread over the frame).
 `supplementary-translations.json` and `npm run i18n:extract` (D-M3-03); existing keys are used for
 the other tags (`confidence.confirmed`, `alerts.suspected`, `alertStatus.*`). `viz.pending` is no
 longer displayed; it is kept until its removal is approved (as with `chart.pending` in M5).
+
+## M6.4A technical decisions
+
+**D-M6.4A-01 — Screen-space globe layout.** Nodes are placed on the visible disc of the globe as
+seen from the default network camera (elevation 18°, unit = globe radius) and projected back onto
+the sphere (`discToGlobe`). The Data Center group occupies a centre ring (0.27); the other groups
+get angular sectors (weights as D-M6.3-02, starting at 228°) with hubs on a ring at 0.58 ± 0.06
+and devices from the legacy radial tree scaled by 0.0225 disc units per degree, fanned outward,
+inside radius 0.92. Placement remains status-independent and identical in all scenarios.
+Supersedes the longitude/latitude band of D-M6.3-02.
+
+**D-M6.4A-02 — Network over shell.** The shell, atmosphere, graticule, lattice and orbit rings are
+dimmed (rim alpha 0.45 → 0.2, fresnel exponent 3.4); area and device links are wider and brighter,
+arcs higher, pulses larger, and far-side links fade to 45 % of their opacity. Link colours, dashes
+and states are unchanged (refines D-M6.3-09).
+
+**D-M6.4A-03 — Projection base and horseshoe platform.** A projection base with a light column
+(2 additive draws) and concentric floor rings sit under the globe. The Data Center stands in front
+of the base as the focal point (rim 1.75). The other ten areas form a shallow horseshoe on two
+depths (0.85 R / 0.42 R, bend 0.03 x², neighbours on different rows may overlap 55 % of their
+summed radii), in group order front to back, models at 0.58 scale, turned 0.18 × their angle
+toward the axis. Supersedes the arc of D-M6.3-05; GLB files unchanged.
+
+**D-M6.4A-04 — Design 02 refinement without asset changes.** Tighter `design02` framing
+(fitMargin 0.035, spread x 1.55), brighter Data Center rim, stronger contact shadows (1.3 / 0.95),
+a front light strip in the environment for metal highlights, and a localized floor-grid glow under
+up to 12 plinths (one uniform array in the floor shader, no extra draw call).
+
+**D-M6.4A-05 — Obstacle-aware label placement.** `declutterLabels` evaluates candidates (anchor,
+above its own model, sideways at four heights, downward steps) and takes the one with the least
+overlap with projected model boxes (inset 18 %); overlap with other labels and leaving the
+viewport (6 px edge) are not allowed. Priority: selected +20, open incident +3, dimmed −5. Moved
+labels get a CSS leader line to their anchor. Declutter runs on structure, layer, status, selection
+or focus changes and after camera moves settle, not on hover.
+
+**D-M6.4A-06 — Incident indicator separate from health.** Each area carries
+`incidents: { count, severity }` from the domain `alertsFor(area)` filtered to unresolved alerts;
+labels in both views show a chip (`!` + count, highest severity colour) and the asset-rail button
+appends "— Open incidents: n" (`viz.openIncidents`, the only new translation key). Area health,
+status rings and status icons are never changed by the indicator; monitoring rules are unchanged.
+
+**D-M6.4A-07 — Panel safe-area framing.** When the details panel opens from the home view (or the
+scene was already fitted), the camera fits the content into the area left of the panel with an
+orthographic zoom floor of 0.5 (OrbitControls' `minZoom` is lowered while the panel is open);
+otherwise it only ensures the selection is visible. Closing the panel restores the zoom limits and
+the previous pose. Labels switch to their compact form at the reduced zoom.
+
+**D-M6.4A-08 — Development-only perspective comparison.** With `isDevMode()` and
+`localStorage['omc.dev.camera'] = 'persp'`, `CameraRig` drives a perspective camera (fov 30°) at
+the same pose, distance = visible half-height / tan(fov / 2); picking, labels and post-processing
+use the active view, point sprites divide by `gl_Position.w`. The orthographic preset remains the
+only production camera (D-M6.3-01). Recommendation recorded in `docs/migration/m6.4a/README.md` §4.
+
+**D-M6.4A-09 — Low tier keeps every pulse.** The governor's Low tier now reduces only decorative
+globe density (lattice, shell segments); all 133 pulses remain (revises D-M6.3-08), so the
+direction of traffic is readable at every tier.
+
+Dashboard compaction (not a separate decision, disclosed): alert cards use less vertical padding
+and line height 1.25 (font sizes unchanged), the xl bottom row is 240 px (was 256), and the focus
+banner starts after the asset rail. Group captions equal to a hub name are not drawn.
 
 ## Decisions not available
 

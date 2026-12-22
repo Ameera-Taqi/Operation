@@ -45,7 +45,8 @@
     "viz.webglUnavailable": "العرض ثلاثي الأبعاد غير متاح: المتصفح لا يدعم WebGL أو أنه معطّل.",
     "viz.sceneError": "تعذّر تحميل العرض ثلاثي الأبعاد.",
     "viz.contextLost": "توقف العرض ثلاثي الأبعاد مؤقتًا لفقدان سياق الرسوميات، وجارٍ استعادته…",
-    "viz.detectionPoint": "نقطة الرصد"
+    "viz.detectionPoint": "نقطة الرصد",
+    "viz.openIncidents": "الحوادث المفتوحة: {{n}}"
   },
   "en": {
     "app.subtitle": "Infrastructure, network and cybersecurity monitoring",
@@ -92,6 +93,7 @@
     "viz.webglUnavailable": "3D view unavailable: this browser does not support WebGL or it is turned off.",
     "viz.sceneError": "The 3D view could not be loaded.",
     "viz.contextLost": "3D view paused because the graphics context was lost; restoring…",
-    "viz.detectionPoint": "Detection point"
+    "viz.detectionPoint": "Detection point",
+    "viz.openIncidents": "Open incidents: {{n}}"
   }
 }

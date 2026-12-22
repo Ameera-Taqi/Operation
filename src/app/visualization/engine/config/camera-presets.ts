@@ -23,7 +23,7 @@ export const CAMERA_PRESETS: Readonly<Record<CameraPresetId, IsoCameraPreset>> =
     elevationDeg: 42,
     targetY: 0.6,
     targetOffset: [0, 0],
-    fitMargin: 0.06,
+    fitMargin: 0.035,
     zoomRange: [0.8, 2.6],
     orbitAzimuthLimitDeg: 35,
     elevationRangeDeg: [25, 60],

@@ -71,7 +71,7 @@ varying vec3 vColor;
 void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   float breathe = mix(1.0, 0.78 + 0.22 * sin(6.2831853 * uTime / ${PULSE_PERIOD_S.toFixed(2)}), uPulse);
-  gl_PointSize = aSize * projectionMatrix[1][1] * uViewportHeight * 0.5;
+  gl_PointSize = aSize * projectionMatrix[1][1] * uViewportHeight * 0.5 / gl_Position.w;
   vColor = aColor * breathe;
 }`;
 
