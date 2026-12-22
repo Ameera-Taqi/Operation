@@ -1,10 +1,14 @@
+import { NETWORK_GROUPS } from '../../core/domain/mock-data';
 import type {
+  AlertStatus,
   AssetType,
   ConnectionKind,
+  DeviceKind,
   IncidentFocus,
   MonitoringState,
   OperationalStatus,
   PathKind,
+  Severity,
 } from '../../core/models';
 import type { SceneLayers, VisualizationMode } from '../../core/state/ui-state';
 import { LIBRARY_ID, type LibraryId } from './config/asset-library';
@@ -34,10 +38,59 @@ export interface SceneLink {
 }
 
 export interface SceneFocus {
+  readonly alertId: string;
   readonly ids: ReadonlySet<string>;
   readonly areaIds: ReadonlySet<string>;
   readonly connIds: ReadonlySet<string>;
+  /** Reported path relationships at area and device level. */
+  readonly linkIds: ReadonlySet<string>;
   readonly pathKind: PathKind | null | undefined;
+  readonly threat: SceneThreat;
+}
+
+/** Facts of the focused incident that the network view shows (NETWORK §8). */
+export interface SceneThreat {
+  readonly security: boolean;
+  readonly severity: Severity;
+  /** Only `confidence: 'confirmed'` is confirmed; everything else is suspected. */
+  readonly confirmed: boolean;
+  readonly lifecycle: AlertStatus;
+  /** Affected entities that reported the detection (from the alert's own source). */
+  readonly detectionIds: readonly string[];
+}
+
+/** Monitored system as a network node (NETWORK §4). */
+export interface SceneDevice {
+  readonly id: string;
+  readonly label: string;
+  readonly labelKey: string | undefined;
+  readonly kind: DeviceKind;
+  /** Infrastructure area (hub). */
+  readonly parent: string;
+  readonly uplinks: readonly string[];
+  readonly status: OperationalStatus;
+}
+
+export interface SceneDeviceLink {
+  readonly id: string;
+  readonly from: string;
+  readonly to: string;
+  readonly state: LinkState;
+}
+
+export interface SceneGroup {
+  readonly id: string;
+  readonly labelKey: string;
+  readonly hubs: readonly string[];
+}
+
+/** Live Network Topology data; `null` in the Infrastructure view. */
+export interface SceneNetwork {
+  readonly groups: readonly SceneGroup[];
+  readonly devices: readonly SceneDevice[];
+  readonly deviceLinks: readonly SceneDeviceLink[];
+  /** Entities directly connected to the selection through defined relationships. */
+  readonly connected: ReadonlySet<string>;
 }
 
 export interface SceneEmphasis {
@@ -56,6 +109,7 @@ export interface SceneInput {
   readonly links: readonly SceneLink[];
   readonly emphasis: SceneEmphasis;
   readonly layers: SceneLayers;
+  readonly network: SceneNetwork | null;
 }
 
 export interface SceneUiInput {
@@ -77,6 +131,69 @@ export function linkState(conn: {
   if (conn.abnormal) return 'critical';
   if (conn.kind === 'edge' || conn.kind === 'security' || conn.kind === 'data') return 'traffic';
   return 'healthy';
+}
+
+/** Legacy topology link state: healthy device links carry the traffic colour. */
+export function deviceLinkState(link: {
+  status: OperationalStatus;
+  disconnected?: boolean;
+}): LinkState {
+  if (link.disconnected || link.status === 'unavailable') return 'unavailable';
+  if (link.status === 'critical') return 'critical';
+  if (link.status === 'warning') return 'warning';
+  return 'traffic';
+}
+
+/**
+ * Detection sources whose sensors are monitored devices of one area. Other sources (database,
+ * server, application and synthetic monitoring, NMS) are not drawn entities, so they mark nothing.
+ */
+const DETECTION_SOURCE_AREA: Readonly<Record<string, string>> = {
+  'source.firewall': 'firewall',
+  'source.ids': 'ids-ips',
+};
+
+/**
+ * Affected entities that belong to the alert's detection source: its devices when the alert
+ * names any, otherwise the source area itself if affected. Never inferred beyond the alert.
+ */
+export function detectionPoints(
+  alert: { sourceKey: string; assetIds: readonly string[] },
+  parentOf: (id: string) => string | undefined,
+): string[] {
+  const area = DETECTION_SOURCE_AREA[alert.sourceKey];
+  if (!area) return [];
+  const devices = alert.assetIds.filter((id) => parentOf(id) === area);
+  if (devices.length) return devices;
+  return alert.assetIds.includes(area) ? [area] : [];
+}
+
+function mapNetwork(state: MonitoringState): SceneNetwork {
+  const selected = state.selectedAssetId;
+  const connected = new Set<string>();
+  const deviceLinks: SceneDeviceLink[] = [];
+  for (const l of state.links) {
+    if (selected) {
+      if (l.from === selected) connected.add(l.to);
+      else if (l.to === selected) connected.add(l.from);
+    }
+    if (l.level === 'device')
+      deviceLinks.push({ id: l.id, from: l.from, to: l.to, state: deviceLinkState(l) });
+  }
+  return {
+    groups: NETWORK_GROUPS,
+    devices: state.devices.map((d) => ({
+      id: d.id,
+      label: d.label,
+      labelKey: d.labelKey,
+      kind: d.kind,
+      parent: d.parent,
+      uplinks: d.uplinks,
+      status: d.status,
+    })),
+    deviceLinks,
+    connected,
+  };
 }
 
 /**
@@ -129,14 +246,24 @@ export function mapSceneInput(
       hoveredAreaId: drawnAreaOf(ui.hoveredId),
       focus: focus
         ? {
+            alertId: focus.alert.id,
             ids: focus.ids,
             areaIds: focus.areaIds,
             connIds: focus.connIds,
+            linkIds: focus.linkIds,
             pathKind: focus.pathKind,
+            threat: {
+              security: focus.alert.category === 'security',
+              severity: focus.alert.severity,
+              confirmed: focus.alert.confidence === 'confirmed',
+              lifecycle: focus.alert.status,
+              detectionIds: detectionPoints(focus.alert, (id) => devices.get(id)),
+            },
           }
         : null,
     },
     layers: ui.layers,
+    network: ui.vizMode === 'topology' ? mapNetwork(state) : null,
   };
 }
 
@@ -153,18 +280,30 @@ export function diffSceneInput(prev: SceneInput | null, next: SceneInput): Scene
   if (!prev) return { structure: true, status: true, emphasis: true, layers: true, mode: true };
   const sameIds = (a: readonly { id: string }[], b: readonly { id: string }[]) =>
     a.length === b.length && a.every((x, i) => x.id === b[i]!.id);
+  const n1 = prev.network;
+  const n2 = next.network;
   const structure =
     !sameIds(prev.areas, next.areas) ||
     !sameIds(prev.links, next.links) ||
-    prev.areas.some((a, i) => a.x !== next.areas[i]!.x || a.z !== next.areas[i]!.z);
+    prev.areas.some((a, i) => a.x !== next.areas[i]!.x || a.z !== next.areas[i]!.z) ||
+    !n1 !== !n2 ||
+    (!!n1 &&
+      !!n2 &&
+      (!sameIds(n1.devices, n2.devices) || !sameIds(n1.deviceLinks, n2.deviceLinks)));
   const status =
     structure ||
     prev.areas.some((a, i) => a.status !== next.areas[i]!.status) ||
-    prev.links.some((l, i) => l.state !== next.links[i]!.state);
+    prev.links.some((l, i) => l.state !== next.links[i]!.state) ||
+    (!!n1 &&
+      !!n2 &&
+      (n1.devices.some((d, i) => d.status !== n2.devices[i]!.status) ||
+        n1.deviceLinks.some((l, i) => l.state !== n2.deviceLinks[i]!.state)));
   const e1 = prev.emphasis;
   const e2 = next.emphasis;
   const emphasis =
-    e1.selectedId !== e2.selectedId || e1.hoveredId !== e2.hoveredId || e1.focus !== e2.focus;
+    e1.selectedId !== e2.selectedId ||
+    e1.hoveredId !== e2.hoveredId ||
+    (e1.focus?.alertId ?? null) !== (e2.focus?.alertId ?? null);
   const layers = (Object.keys(next.layers) as (keyof SceneLayers)[]).some(
     (k) => prev.layers[k] !== next.layers[k],
   );

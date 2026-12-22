@@ -1,0 +1,18 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+main-VVBEHL3E.js    | main            | 434.18 kB |               104.61 kB
+chunk-QGGRFXGO.js   | -               |  18.74 kB |                 4.87 kB
+styles-WHF36TKJ.css | styles          |  17.93 kB |                 3.20 kB
+chunk-EOULDKCD.js   | -               | 725 bytes |               725 bytes
+
+                    | Initial total   | 471.58 kB |               113.41 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-MTSX33SR.js   | scene-engine    | 733.54 kB |               159.05 kB
+chunk-LIE7LA6S.js   | echarts-runtime | 560.17 kB |               163.41 kB
+
+Application bundle generation complete. [2.835 seconds] - 2026-12-22T16:10:40.961Z
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

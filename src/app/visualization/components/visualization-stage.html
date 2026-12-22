@@ -12,14 +12,14 @@
       @if (ui.layers().grid) {
         <div class="floor" aria-hidden="true"></div>
       }
-      @if (ui.vizMode() === 'topology' || viewport.notice() === null) {
+      @if (viewport.notice() === null) {
         <div class="pending" data-testid="scene-pending">
           <omc-icon [name]="ui.vizMode() === 'infrastructure' ? 'cubes' : 'chart-network'" [size]="22" />
           <p class="pending-mode" [attr.dir]="i18n.direction()">
             {{ i18n.translate(ui.vizMode() === 'infrastructure' ? 'viz.infra' : 'viz.topology') }}
           </p>
           <p class="pending-text" [attr.dir]="i18n.direction()">
-            {{ i18n.translate(ui.vizMode() === 'infrastructure' ? 'viz.loading3d' : 'viz.pending') }}
+            {{ i18n.translate('viz.loading3d') }}
           </p>
         </div>
       }
@@ -32,9 +32,7 @@
     <omc-focus-chip class="focus" data-scene-inset="top" />
   </div>
 
-  @if (ui.vizMode() === 'infrastructure') {
-    <omc-asset-rail class="rail" data-scene-inset="side" />
-  }
+  <omc-asset-rail class="rail" data-scene-inset="side" />
 
   <omc-viz-toolbar class="tools" data-scene-inset="side" [target]="stage" [viewport]="viewport" />
 

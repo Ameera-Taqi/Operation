@@ -79,7 +79,7 @@ export function supportsWebGL(doc: Document): boolean {
       </p>
     }
   `,
-  styleUrl: './scene-viewport.scss',
+  styleUrls: ['./scene-viewport.scss', './scene-network-labels.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -98,13 +98,10 @@ export class SceneViewportComponent {
   protected readonly stats = signal<EngineStats | null>(null);
   private readonly engine = signal<SceneEngineApi | null>(null);
 
-  /** The 3D view is drawing (Infrastructure mode, engine ready). */
-  readonly active = computed(
-    () => this.ui.vizMode() === 'infrastructure' && this.stats()?.state === 'ready',
-  );
-  /** Message shown instead of the 3D view in Infrastructure mode, if any. */
+  /** The 3D view is drawing (either mode, engine ready). */
+  readonly active = computed(() => this.stats()?.state === 'ready');
+  /** Message shown instead of the 3D view, if any. */
   readonly notice = computed(() => {
-    if (this.ui.vizMode() !== 'infrastructure') return null;
     const state = this.stats()?.state;
     if (this.status() === 'unsupported') return 'viz.webglUnavailable';
     if (this.status() === 'error' || state === 'error') return 'viz.sceneError';

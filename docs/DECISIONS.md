@@ -75,6 +75,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-22 | M6.1 decisions D-M6.1-01 … D-M6.1-07 below (including Neutral tone mapping per the THREEJS §6 rule). M6.1 delivered, awaiting owner approval; M6.2 not started. | M6.1 implementation |
 | 2026-12-22 | **M6.1 approved** at `31d31b6` based on the reported checks and successful local rendering. **M6.2 authorized** (cinematic Infrastructure scene, Design 02 as primary reference); M6.3 and the globe not started. Startup issue investigated: port 4200 is held by an unrelated project's dev server; this app runs on 4201 (no code change). | Owner approval / authorization |
 | 2026-12-22 | M6.2 decisions D-M6.2-01 … D-M6.2-08 below. M6.2 delivered, awaiting the owner's visual approval; no asset files changed (DS-18 reassessment in `docs/migration/m6.2/README.md` §7); M6.3 and the globe not started. | M6.2 implementation |
+| 2026-12-22 | **M6.2 technical completion approved** at `809140d`; final visual acceptance of the Infrastructure scene deferred to M6.4. **M6.3 authorized** (holographic Live Network and cybersecurity visualization, Design 03 primary reference; asset rail in both modes; two Playwright workers; port 4201); M6.4 not started. | Owner approval / authorization |
+| 2026-12-22 | M6.3 decisions D-M6.3-01 … D-M6.3-10 below. M6.3 delivered (holographic Live Network globe, infrastructure platform, cybersecurity incident encoding), awaiting the owner's visual approval; no asset files changed; M6.4 not started. | M6.3 implementation |
 
 ## M1 technical decisions
 
@@ -374,6 +376,73 @@ Asset files are unchanged.
 **D-M6.2-08 — Status badge inside the label; no separate type icon.** The label pill carries the
 status badge (✓ / ! / ×) and the localized name; the asset type is already visible as the 3D model
 and in the asset rail. Critical areas add the beacon column and a red pill glow (THREEJS §12).
+
+## M6.3 technical decisions
+
+**D-M6.3-01 — Orthographic network camera.** NETWORK §10 describes a perspective camera
+(fov 32°). The Live Network view reuses the orthographic `CameraRig` with a `network` preset
+(azimuth 0°, elevation 18°, orbit ±60°, elevation 2–40°, zoom 0.8–2.6), so framing into the usable
+rectangle, overlay insets, panel-aware panning, incident focus (72 % fill, zoom 1–1.25), reset and
+toolbar zoom behave exactly as in the Infrastructure view. The globe silhouette is an exact circle;
+depth comes from the shell fresnel, the back-facing lattice and graticule fade and the platform in
+front. `ContentBounds` gained an optional `minY` so focus boxes of raised nodes exclude the floor.
+
+**D-M6.3-02 — Deterministic node placement.** Group sectors split the front hemisphere
+(longitude ±66°) in group order, in screen space (sine of longitude) so limb sectors are not
+compressed; widths are 0.6 × √(devices) + 1.2 × hubs. Hubs sit at the sector centre, stepped over
+latitude ±26° with a small longitude stagger; devices use the legacy topology radial tree
+(`_computeLayout`) in angular degrees (first ring 6–10°, second 4 + 0.4 n°, deeper 3°). Placement
+never depends on status, so positions are identical in all ten scenarios (unit-tested).
+
+**D-M6.3-03 — Detection points only from the alert's own source.** `source.firewall` marks the
+affected firewall devices and `source.ids` the affected IDS/IPS devices (or the area itself when the
+alert names no device of it). Database, server, application, synthetic and NMS sources are not
+drawn entities and mark nothing. Nothing is inferred beyond `assetIds` and `sourceKey`.
+
+**D-M6.3-04 — Incident encoding.** Security incidents get segmented threat rings: confirmed →
+solid, red when critical; suspected (any confidence other than `confirmed`) → dashed amber with a
+"Suspected" tag. Asset failures (non-security) get a plain ring in the severity colour and no
+security tags. The incident path is drawn only from `pathConnIds`: failed red, confirmed critical
+security activity red, otherwise amber; suspected paths use short dashes, confirmed long dashes.
+Contained or resolved incidents do not pulse or scroll and carry their lifecycle tag
+("Contained"); no route or defensive success is implied beyond the alert's own status and path.
+Unrelated nodes and links are dimmed (hubs 0.3, devices 0.16, links 0.12, pulses 0.08), never
+hidden.
+
+**D-M6.3-05 — Infrastructure platform beneath the globe.** All eleven library models are cloned
+(asset files unchanged) at a uniform 0.42 scale together with their plinths, status rings and
+beacons, on a front arc spaced by footprint radius (minimum radius 1.45 R, half-span ≤ 82°), Data
+Center centred, each rotated by half its arc angle. Platform captions appear only for hovered,
+selected or incident-affected areas (hub labels on the globe already name every area). A dashed
+animated tether links the hovered/selected platform model to its hub. The `platform` layer hides
+the platform, its captions and its picking proxies.
+
+**D-M6.3-06 — Asset rail and camera tools in both modes.** The topology placeholder is removed; the
+asset rail, camera tools and layer popover serve both 3D views (the "available later" note shows
+only while the 3D view is unavailable). E2E assertions that encoded the placeholder were updated
+(`scene.e2e.ts` camera tools and VA-3D4 loop, `m3-integration.e2e.ts` asset rail).
+
+**D-M6.3-07 — Selection emphasis.** Without an incident focus, a selection keeps the selected
+node, the entities connected to it through `state.links`, and its group membership (a hub's own
+devices, a device's hub) at full brightness; everything else steps back to 0.5, links touching the
+selection are boosted 1.9×. A temporary device label appears for selected, hovered, affected and
+detecting devices only. Closing the details panel keeps the selection (legacy behaviour).
+
+**D-M6.3-08 — Quality tiers never remove monitoring information.** Tiers change only decorative
+density (lattice 5000 / 3500 / 2000 points, shell segments) and, at Low, device-link pulses
+(area-link pulses remain). Nodes, links, labels, status rings and incident marks are drawn at every
+tier.
+
+**D-M6.3-09 — Decorative globe below the bloom threshold.** Shell rim 1.02 × (alpha 0.45),
+atmosphere 0.55, graticule 0.10 / 0.18, lattice 0.5 front / 0.08 back, orbit rings 0.12 / 0.09,
+scanner floor 0.13; only status-coloured nodes, beacons, marks and pulses exceed it. Healthy area
+links use the traffic colour (NETWORK §5). The fresnel exponent base is clamped at 0 (a negative
+base produced NaN pixels that bloom spread over the frame).
+
+**D-M6.3-10 — One new translation key.** `viz.detectionPoint` (ar/en) via
+`supplementary-translations.json` and `npm run i18n:extract` (D-M3-03); existing keys are used for
+the other tags (`confidence.confirmed`, `alerts.suspected`, `alertStatus.*`). `viz.pending` is no
+longer displayed; it is kept until its removal is approved (as with `chart.pending` in M5).
 
 ## Decisions not available
 

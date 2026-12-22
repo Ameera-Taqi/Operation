@@ -7,7 +7,7 @@ import type { SceneArea, SceneInput, SceneLink } from '../scene-input';
 import type { ControllerContext } from './controller-context';
 import { DisposalRegistry } from './disposal';
 import { InfrastructureFoundationController } from './infrastructure-foundation';
-import { LinkLayer, type LinkDrawSpec } from './links';
+import { LinkLayer, PATH_COLOR, type LinkDrawSpec } from './links';
 import { ParticleLayer } from './particles';
 import { PlinthLayer, type PlinthSpec } from './plinths';
 import { beaconTexture, plinthFaceTexture, radialTexture } from './scene-textures';
@@ -177,7 +177,7 @@ export class InfrastructureSceneController extends InfrastructureFoundationContr
     this.links.build(
       specs,
       path.map((l) => this.curves.get(l.id)!),
-      focus?.pathKind ?? null,
+      focus?.pathKind ? { color: PATH_COLOR[focus.pathKind], animated: true } : null,
     );
     this.particles.build(
       drawn.map((l) => this.curves.get(l.id)!),

@@ -1,0 +1,84 @@
+/* Live Network (Design 03): compact hub pills, temporary device pills, group captions on the
+   globe and quiet platform captions; status tags for incident facts. Unencapsulated like
+   scene-viewport.scss. */
+omc-scene-viewport {
+  .omc-scene-label--hub .omc-scene-label__pill {
+    gap: 5px;
+    padding: 2px 9px 2px 3px;
+    font-size: 11px;
+  }
+  .omc-scene-label--hub .omc-scene-label__badge {
+    width: 14px;
+    height: 14px;
+  }
+  .omc-scene-label--hub .omc-scene-label__badge::after {
+    left: 4px;
+    top: 2px;
+  }
+  .omc-scene-label--device .omc-scene-label__pill {
+    gap: 4px;
+    padding: 1px 8px 1px 2px;
+    border-color: rgb(64 150 210 / 0.6);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .omc-scene-label--device .omc-scene-label__badge {
+    transform: scale(0.75);
+  }
+  .omc-scene-label--group .omc-scene-label__pill {
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid rgb(39 197 255 / 0.35);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: rgb(150 220 255 / 0.85);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgb(2 7 15 / 0.9);
+  }
+  .omc-scene-label--group .omc-scene-label__badge {
+    display: none;
+  }
+  .omc-scene-label--caption .omc-scene-label__pill {
+    gap: 4px;
+    padding: 0 6px 0 1px;
+    border-color: rgb(64 150 210 / 0.25);
+    background: rgb(5 16 30 / 0.55);
+    box-shadow: none;
+    color: var(--omc-text-muted);
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .omc-scene-label--caption .omc-scene-label__badge {
+    transform: scale(0.65);
+  }
+  .omc-scene-label__tag {
+    --tag: var(--omc-accent);
+    padding: 0 6px;
+    border: 1px solid color-mix(in srgb, var(--tag) 70%, transparent);
+    border-radius: var(--omc-radius-pill);
+    background: color-mix(in srgb, var(--tag) 18%, transparent);
+    color: var(--tag);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    &[data-tone='critical'] {
+      --tag: var(--omc-status-critical);
+    }
+    &[data-tone='warning'] {
+      --tag: var(--omc-status-warning);
+    }
+    &[data-tone='neutral'] {
+      --tag: var(--omc-text-muted);
+    }
+  }
+
+  .omc-scene-labels.is-compact .omc-scene-label--group .omc-scene-label__text,
+  .omc-scene-labels.is-compact .omc-scene-label--device .omc-scene-label__text {
+    display: inline;
+  }
+}

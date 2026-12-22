@@ -97,9 +97,11 @@ test.describe('3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene)', () 
     await page.getByTestId('viz-reset').click();
     await expect.poll(async () => Math.abs((await spread()) - before)).toBeLessThan(2);
 
+    // The Live Network view (M6.3) is 3D as well: the camera tools stay enabled.
     await page.getByTestId('mode-topo').click();
+    await expect(viewport(page)).toHaveAttribute('data-engine-state', 'ready');
     for (const id of ['viz-reset', 'viz-zoom-in', 'viz-zoom-out']) {
-      await expect(page.getByTestId(id)).toHaveAttribute('aria-disabled', 'true');
+      await expect(page.getByTestId(id)).not.toHaveAttribute('aria-disabled', 'true');
     }
   });
 
@@ -122,9 +124,10 @@ test.describe('3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene)', () 
     };
     for (let i = 0; i < 10; i++) {
       await page.getByTestId('mode-topo').click();
-      await expect(viewport(page)).toHaveAttribute('data-loop', 'paused');
-      await expect(page.getByTestId('scene-pending')).toBeVisible();
+      await expect(page.locator('.omc-scene-label--hub')).toHaveCount(11);
+      await expect(viewport(page)).toHaveAttribute('data-engine-state', 'ready');
       await page.getByTestId('mode-infra').click();
+      await expect(page.locator('.omc-scene-label--hub')).toHaveCount(0);
       await expect(viewport(page)).toHaveAttribute('data-engine-state', 'ready');
     }
     const select = page.getByTestId('scenario-select');

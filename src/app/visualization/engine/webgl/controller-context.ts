@@ -1,6 +1,7 @@
 import type * as THREE from 'three';
 
 import type { ContentBounds, Vec3 } from '../framing';
+import type { QualityTier } from '../quality-governor';
 import type { AssetLibraryService } from './asset-library';
 import type { LabelLayer } from './label-layer';
 
@@ -22,4 +23,7 @@ export interface ControllerContext {
   /** Keeps a world point (the selection) inside the usable rectangle; `null` releases it. */
   ensureVisible(point: Vec3 | null): void;
   reducedMotion(): boolean;
+  /** Current quality tier and renderer pixel ratio (density of decorative geometry). */
+  tier(): QualityTier;
+  pixelRatio(): number;
 }

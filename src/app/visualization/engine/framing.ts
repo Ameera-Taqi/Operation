@@ -7,6 +7,8 @@ export interface ContentBounds {
   readonly minZ: number;
   readonly maxZ: number;
   readonly height: number;
+  /** Lowest point (default 0, the floor); focus boxes of raised nodes start above it. */
+  readonly minY?: number;
 }
 
 /** Overlay insets in CSS pixels, measured from the stage edges. */
@@ -72,7 +74,7 @@ export function fitOrthographic(
   let minV = Infinity;
   let maxV = -Infinity;
   for (const x of [bounds.minX, bounds.maxX]) {
-    for (const y of [0, bounds.height]) {
+    for (const y of [bounds.minY ?? 0, bounds.height]) {
       for (const z of [bounds.minZ, bounds.maxZ]) {
         const p: Vec3 = [x - base[0], y - base[1], z - base[2]];
         const u = dot(p, right);

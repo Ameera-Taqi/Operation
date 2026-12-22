@@ -169,7 +169,8 @@ test.describe('Dashboard integration (language, scenarios, selection, focus)', (
     await page.keyboard.press('ArrowRight');
     await expect(page.getByTestId('mode-topo')).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByTestId('mode-topo')).toBeFocused();
-    await expect(page.getByTestId('asset-rail')).toHaveCount(0);
+    // M6.3: the asset rail serves both 3D views.
+    await expect(page.getByTestId('asset-rail')).toBeVisible();
     await page.keyboard.press('ArrowLeft');
     await expect(page.getByTestId('mode-infra')).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByTestId('asset-rail')).toBeVisible();

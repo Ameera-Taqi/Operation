@@ -1,0 +1,188 @@
+[
+ {
+  "viewport": "1440x900",
+  "switchToNetworkMs": [
+   627,
+   603,
+   598
+  ],
+  "steady": {
+   "frames": 300,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p95Ms": 16.8,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "183",
+    "shadowDrawCalls": "146",
+    "triangles": "317960",
+    "geometries": "174",
+    "textures": "20",
+    "programs": "59",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "440",
+    "contextLosses": "0",
+    "firstFrame": "368"
+   }
+  },
+  "cyberFocus": {
+   "frames": 297,
+   "fps": 59.4,
+   "meanMs": 16.83,
+   "p95Ms": 16.8,
+   "maxMs": 50,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "195",
+    "shadowDrawCalls": "146",
+    "triangles": "320636",
+    "geometries": "178",
+    "textures": "20",
+    "programs": "55",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "833",
+    "contextLosses": "0",
+    "firstFrame": "368"
+   }
+  }
+ },
+ {
+  "viewport": "1920x1080",
+  "switchToNetworkMs": [
+   602,
+   596,
+   596
+  ],
+  "steady": {
+   "frames": 300,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p95Ms": 16.7,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "183",
+    "shadowDrawCalls": "146",
+    "triangles": "317960",
+    "geometries": "174",
+    "textures": "20",
+    "programs": "59",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "435",
+    "contextLosses": "0",
+    "firstFrame": "370"
+   }
+  },
+  "cyberFocus": {
+   "frames": 299,
+   "fps": 59.8,
+   "meanMs": 16.72,
+   "p95Ms": 16.8,
+   "maxMs": 33.2,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "195",
+    "shadowDrawCalls": "146",
+    "triangles": "320636",
+    "geometries": "178",
+    "textures": "20",
+    "programs": "55",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.8",
+    "loop": "continuous",
+    "frames": "858",
+    "contextLosses": "0",
+    "firstFrame": "370"
+   }
+  }
+ },
+ {
+  "viewport": "2560x1440",
+  "switchToNetworkMs": [
+   597,
+   596,
+   596
+  ],
+  "steady": {
+   "frames": 300,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p95Ms": 16.7,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "183",
+    "shadowDrawCalls": "146",
+    "triangles": "317960",
+    "geometries": "174",
+    "textures": "20",
+    "programs": "59",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "438",
+    "contextLosses": "0",
+    "firstFrame": "381"
+   }
+  },
+  "cyberFocus": {
+   "frames": 300,
+   "fps": 60,
+   "meanMs": 16.67,
+   "p95Ms": 16.7,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "195",
+    "shadowDrawCalls": "146",
+    "triangles": "320636",
+    "geometries": "178",
+    "textures": "20",
+    "programs": "55",
+    "particles": "133",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "835",
+    "contextLosses": "0",
+    "firstFrame": "381"
+   }
+  }
+ }
+]

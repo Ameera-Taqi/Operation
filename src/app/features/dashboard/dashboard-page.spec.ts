@@ -247,7 +247,8 @@ describe('DashboardPageComponent', () => {
     await stable();
     expect(ui.vizMode()).toBe('topology');
     expect(el('mode-topo').getAttribute('aria-checked')).toBe('true');
-    expect(el('asset-rail')).toBeNull();
+    // M6.3: the asset rail serves both 3D views.
+    expect(el('asset-rail')).not.toBeNull();
     expect(el('viz-stage').dataset['mode']).toBe('topology');
 
     el('mode-topo').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));

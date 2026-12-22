@@ -4,6 +4,8 @@ import type { PickResult } from '../scene-controller';
 
 /** Pointer travel (px) above which a press is a drag, not a click. */
 const CLICK_SLOP_PX = 5;
+/** World depth behind the nearest hit within which a device proxy takes precedence. */
+const DEVICE_PRIORITY_DEPTH = 0.8;
 
 /**
  * Proxy picking (THREEJS §14): raycasts only against invisible proxy objects registered by the
@@ -48,7 +50,10 @@ export class PickingService {
     element.addEventListener('pointerup', this.onUp);
   }
 
-  /** Proxies carry `userData.pick: PickResult`. */
+  /**
+   * Proxies carry `userData.pick: PickResult`; instanced proxies carry `userData.picks` indexed by
+   * instance. A device just behind the nearest hit wins over the larger area proxy around it.
+   */
   setProxies(proxies: THREE.Object3D[]): void {
     this.proxies = proxies;
     this.setHovered(null);
@@ -58,8 +63,19 @@ export class PickingService {
     if (!this.proxies.length) return null;
     this.ndc.set(x, y);
     this.raycaster.setFromCamera(this.ndc, this.getCamera());
-    const hit = this.raycaster.intersectObjects(this.proxies, false)[0];
-    return (hit?.object.userData['pick'] as PickResult | undefined) ?? null;
+    const hits = this.raycaster.intersectObjects(this.proxies, false);
+    const pickOf = (hit: THREE.Intersection): PickResult | undefined => {
+      const picks = hit.object.userData['picks'] as readonly PickResult[] | undefined;
+      return picks && hit.instanceId !== undefined
+        ? picks[hit.instanceId]
+        : (hit.object.userData['pick'] as PickResult | undefined);
+    };
+    const first = hits[0];
+    if (!first) return null;
+    const device = hits.find(
+      (h) => h.distance - first.distance < DEVICE_PRIORITY_DEPTH && pickOf(h)?.kind === 'device',
+    );
+    return pickOf(device ?? first) ?? null;
   }
 
   dispose(): void {

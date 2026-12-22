@@ -58,7 +58,9 @@
             <span>{{ i18n.translate('viz.layer.' + layer) }}</span>
           </label>
         }
-        <p class="popover-note">{{ i18n.translate('viz.pendingControl') }}</p>
+        @if (!cameraEnabled()) {
+          <p class="popover-note">{{ i18n.translate('viz.pendingControl') }}</p>
+        }
       </div>
     }
   </div>

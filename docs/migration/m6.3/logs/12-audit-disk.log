@@ -1,0 +1,12 @@
+# npm audit (read-only) Tue Dec 22 19:39:38 +03 2026
+16 vulnerabilities (15 moderate, 1 high) — dev tooling, accepted with monitoring (D-M1-03); unchanged
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+## --omit=dev
+found 0 vulnerabilities
+## disk
+/dev/disk3s1s1   228Gi    12Gi    12Gi    49%    459k  130M    0%   /

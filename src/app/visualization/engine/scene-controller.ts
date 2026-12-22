@@ -6,9 +6,9 @@ import type { SceneChange, SceneInput } from './scene-input';
 export type CameraCommand =
   'zoom-in' | 'zoom-out' | 'reset' | 'pan-left' | 'pan-right' | 'pan-up' | 'pan-down';
 
-/** Result of a pointer pick: the area or link under the pointer. */
+/** Result of a pointer pick: the area, monitored device or link under the pointer. */
 export interface PickResult {
-  readonly kind: 'area' | 'link';
+  readonly kind: 'area' | 'device' | 'link';
   readonly id: string;
 }
 

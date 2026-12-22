@@ -24,6 +24,7 @@ import type { ControllerContext } from './controller-context';
 import { SceneEnvironment } from './environment';
 import { InfrastructureSceneController } from './infrastructure-scene';
 import { LabelLayer } from './label-layer';
+import { NetworkSceneController } from './network-scene';
 import { PickingService } from './picking';
 import { PostFxPipeline } from './post-fx';
 import { RendererHost } from './renderer-host';
@@ -45,6 +46,11 @@ const MAX_SAMPLE_MS = 250;
 /** Layout re-spread runs this long after the last resize. */
 const RELAYOUT_DELAY_MS = 250;
 
+/** What the engine needs from either mode's controller. */
+type ModeController = (InfrastructureSceneController | NetworkSceneController) & {
+  setTier?(tier: QualityTier): void;
+};
+
 /**
  * Orchestrates the shared engine services and the active scene controller: one renderer and
  * canvas for the stage lifetime, render loop per `MotionPolicy`, adaptive quality, disposal on
@@ -60,7 +66,7 @@ export class SceneEngine implements SceneEngineApi {
   private readonly assets: AssetLibraryService;
   private readonly governor: QualityGovernor;
   private environment: SceneEnvironment;
-  private controller: InfrastructureSceneController | null = null;
+  private controller: ModeController | null = null;
   private insets: Insets = NO_INSETS;
   private relayoutTimer: ReturnType<typeof setTimeout> | undefined;
   private input: SceneInput | null = null;
@@ -285,6 +291,8 @@ export class SceneEngine implements SceneEngineApi {
         this.schedule();
       },
       reducedMotion: () => this.reducedMotion,
+      tier: () => this.governor.tier,
+      pixelRatio: () => this.host.pixelRatio,
     };
   }
 
@@ -293,14 +301,15 @@ export class SceneEngine implements SceneEngineApi {
     this.controller?.unmount();
     this.controller = null;
     this.picking.setProxies([]);
-    if (input.mode !== 'infrastructure') {
-      // Live Network Topology is M6.3; nothing is drawn and the loop pauses.
-      this.setState('ready');
-      this.schedule();
-      return;
-    }
+    this.labels.clear();
+    this.rig.setPreset(
+      CAMERA_PRESETS[input.mode === 'topology' ? 'network' : DEFAULT_CAMERA_PRESET],
+    );
     this.setState('loading');
-    const controller = new InfrastructureSceneController(this.context());
+    const controller: ModeController =
+      input.mode === 'topology'
+        ? new NetworkSceneController(this.context())
+        : new InfrastructureSceneController(this.context());
     this.mounting = controller.mount(input);
     try {
       await this.mounting;
@@ -401,6 +410,7 @@ export class SceneEngine implements SceneEngineApi {
     const settings = qualitySettings(tier, globalThis.devicePixelRatio || 1);
     this.post.setBloomScale(settings.bloomScale);
     this.host.setShadows(settings.shadowMap);
+    this.controller?.setTier?.(tier);
     // Toggling shadows changes shader variants.
     this.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;

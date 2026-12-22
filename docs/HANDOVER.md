@@ -2,7 +2,7 @@
 
 For whoever (person or agent) continues this project from `~/Developer/Operation`.
 Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `ROADMAP.md` →
-`design-system/README.md` → `ARCHITECTURE.md` → `migration/m6.1/README.md` → `migration/m5/README.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
+`design-system/README.md` → `ARCHITECTURE.md` → `migration/m6.3/README.md` → `migration/m6.2/README.md` → `migration/m6.1/README.md` → `migration/m5/README.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
 `migration/relocation/RELOCATION-REPORT.md`.
 
 ## Where things stand (2026-12-22)
@@ -22,10 +22,13 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   `31d31b6` (2026-12-22); evidence in `docs/migration/m6.1/`. The 11 library GLBs are served from
   `public/assets/models/library/` (`npm run assets:check`); the engine lives in
   `src/app/visualization/engine/` (pure modules + lazy `webgl/` chunk).
-- **M6.2 (cinematic Infrastructure scene, Design 02):** delivered 2026-12-22, **awaiting the
-  owner's visual approval**; evidence, Design 02 comparison and DS-18 asset reassessment in
-  `docs/migration/m6.2/`. No asset files changed. **Do not begin M6.3 or the globe until the owner
-  gives visual approval of M6.2.**
+- **M6.2 (cinematic Infrastructure scene, Design 02):** technical completion **approved** at
+  `809140d` (2026-12-22); final visual acceptance in M6.4. Evidence, Design 02 comparison and
+  DS-18 asset reassessment in `docs/migration/m6.2/`. M6.3 authorized 2026-12-22.
+- **M6.3 (holographic Live Network and cybersecurity visualization, Design 03):** delivered
+  2026-12-22, **awaiting the owner's visual approval**; evidence, Design 03 comparison,
+  performance and the M6.2 visual issues carried to M6.4 in `docs/migration/m6.3/`. No asset
+  files changed. **Do not begin M6.4 until the owner gives visual approval of M6.3.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
   (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
   uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
@@ -38,9 +41,11 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   on the approved design system (`src/styles/tokens/`). Analytics charts are ECharts (M5,
   `src/app/shared/charts/`). The Infrastructure view is the M6.2 Design 02 scene (plinths, status
   rings and beacons, links, data-flow particles, hover/selection/incident focus); Live Network
-  Topology is a labelled placeholder until M6.3. The M3 integration harness was removed in M4.1.
+  Topology is the M6.3 Design 03 holographic globe (11 hubs, 142 devices, links, pulses,
+  cybersecurity incident encoding) above the 11-model infrastructure platform, in the same
+  engine. The M3 integration harness was removed in M4.1.
 - Root dependencies installed (588 packages) from the committed lockfile; no new dependencies in
-  M4–M6.2. Builds, unit tests (739) and E2E tests (34, development and production) are green.
+  M4–M6.3. Builds, unit tests (751) and E2E tests (45, development and production) are green.
 - Port 4200 may be held by an unrelated local project's dev server; run this app with
   `npx ng serve --port 4201` and E2E with `OMC_E2E_PORT=4201`. Under heavy iCloud sync load use
   `npx playwright test --workers=2` (M6.2 README §5).
@@ -71,13 +76,15 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `9a229b2` | M5 ECharts directive and runtime, analytics charts, tests, screenshots and evidence (`docs/migration/m5/`) |
 | `f5bbdf2` | Unused `chart.pending` key removed; M5 approval and M6 split recorded |
 | `31d31b6` | M6.1 library GLB copies and `assets:check`, engine foundation, scene viewport, spike, tests, screenshots and evidence (`docs/migration/m6.1/`) |
-| M6.2 commit | M6.1 approval recorded; Design 02 Infrastructure scene (plinths, status indicators, links, particles, emphasis, panel-aware camera), tests, screenshots, close-ups, comparison and evidence (`docs/migration/m6.2/`) |
+| `809140d` | M6.1 approval recorded; Design 02 Infrastructure scene (plinths, status indicators, links, particles, emphasis, panel-aware camera), tests, screenshots, close-ups, comparison and evidence (`docs/migration/m6.2/`) |
+| M6.3 commit | M6.2 approval recorded; Design 03 Live Network globe, infrastructure platform, cybersecurity incident encoding, network E2E suite, tests, screenshots, comparison and evidence (`docs/migration/m6.3/`) |
 
 ## Before doing anything else
 
-1. M6.2 awaits the owner's visual approval; **do not begin M6.3 (network scene) or the globe
-   until the owner approves M6.2.** Asset changes proposed in `docs/migration/m6.2/README.md` §7
-   need separate approval.
+1. M6.3 awaits the owner's visual approval; **do not begin M6.4 until the owner approves
+   M6.3.** M6.2 visual acceptance is deferred to M6.4 (open issues in
+   `docs/migration/m6.3/README.md` §8). Asset changes proposed in `docs/migration/m6.2/README.md`
+   §7 need separate approval.
 2. Later milestones follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Open M4 items are listed
    in `docs/migration/m4/README.md` → Deferred / outstanding.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the
@@ -132,7 +139,7 @@ only `legacy/node_modules`.
 
 ## Known open items
 
-- Disk: 8.2–8.6 GiB free during M5, 12–16 GiB after the 2026-12-22 restart; 8 GiB safety threshold. Avoid further downloads; free
+- Disk: 8.2–8.6 GiB free during M5, 12–16 GiB after the 2026-12-22 restart, 11–12 GiB during M6.3; 8 GiB safety threshold. Avoid further downloads; free
   space before the asset- and browser-heavy milestones. The full legacy regression has been
   deferred since M2; E2E runs against both the development server and the production build (M4.1).
 - Translation files are generated (`npm run i18n:extract`); add non-legacy keys to

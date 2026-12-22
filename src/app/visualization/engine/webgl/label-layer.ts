@@ -10,6 +10,14 @@ export interface LabelSpec {
   /** World anchor (below the plinth front edge, THREEJS §13). */
   readonly anchor: THREE.Vector3;
   readonly priority: number;
+  /** Style modifier (`omc-scene-label--<variant>`): network hubs, groups, devices, captions. */
+  readonly variant?: string;
+}
+
+/** Short status tag next to the label text (incident confidence, detection point). */
+export interface LabelTag {
+  readonly text: string;
+  readonly tone: 'critical' | 'warning' | 'neutral' | 'accent';
 }
 
 /** Emphasis classes of one label (THREEJS §14). */
@@ -57,28 +65,67 @@ export class LabelLayer {
   /** Replaces all labels (rebuild). */
   setLabels(specs: readonly LabelSpec[]): void {
     this.clear();
-    for (const spec of specs) {
-      const element = this.renderer.domElement.ownerDocument.createElement('div');
-      element.className = 'omc-scene-label';
-      element.dataset['id'] = spec.id;
-      element.dataset['status'] = spec.status;
-      const doc = element.ownerDocument;
-      const pill = doc.createElement('div');
-      pill.className = 'omc-scene-label__pill';
-      const badge = doc.createElement('span');
-      badge.className = 'omc-scene-label__badge';
-      const text = doc.createElement('span');
-      text.className = 'omc-scene-label__text';
-      text.dir = this.direction;
-      text.textContent = spec.text;
-      pill.append(badge, text);
-      element.appendChild(pill);
-      const object = new CSS2DObject(element);
-      object.position.copy(spec.anchor);
-      object.center.set(0.5, 0);
-      this.root.add(object);
-      this.labels.set(spec.id, { object, element, priority: spec.priority });
+    for (const spec of specs) this.addLabel(spec);
+  }
+
+  /** Adds or replaces one label (temporary device labels in the network view). */
+  addLabel(spec: LabelSpec): void {
+    this.removeLabel(spec.id);
+    const element = this.renderer.domElement.ownerDocument.createElement('div');
+    element.className = 'omc-scene-label';
+    if (spec.variant) element.classList.add(`omc-scene-label--${spec.variant}`);
+    element.dataset['id'] = spec.id;
+    element.dataset['status'] = spec.status;
+    const doc = element.ownerDocument;
+    const pill = doc.createElement('div');
+    pill.className = 'omc-scene-label__pill';
+    const badge = doc.createElement('span');
+    badge.className = 'omc-scene-label__badge';
+    const text = doc.createElement('span');
+    text.className = 'omc-scene-label__text';
+    text.dir = this.direction;
+    text.textContent = spec.text;
+    pill.append(badge, text);
+    element.appendChild(pill);
+    const object = new CSS2DObject(element);
+    object.position.copy(spec.anchor);
+    object.center.set(0.5, 0);
+    this.root.add(object);
+    this.labels.set(spec.id, { object, element, priority: spec.priority });
+  }
+
+  removeLabel(id: string): void {
+    const label = this.labels.get(id);
+    if (!label) return;
+    label.object.removeFromParent();
+    label.element.remove();
+    this.labels.delete(id);
+  }
+
+  has(id: string): boolean {
+    return this.labels.has(id);
+  }
+
+  /** Status tags after the text; an empty list removes them. */
+  setTags(id: string, tags: readonly LabelTag[]): void {
+    const label = this.labels.get(id);
+    if (!label) return;
+    const pill = label.element.querySelector('.omc-scene-label__pill')!;
+    for (const old of pill.querySelectorAll('.omc-scene-label__tag')) old.remove();
+    for (const tag of tags) {
+      const el = label.element.ownerDocument.createElement('span');
+      el.className = 'omc-scene-label__tag';
+      el.dataset['tone'] = tag.tone;
+      el.dir = this.direction;
+      el.textContent = tag.text;
+      pill.appendChild(el);
     }
+  }
+
+  /** Hides one label without removing it (layer visibility). */
+  setHidden(id: string, hidden: boolean): void {
+    const label = this.labels.get(id);
+    if (label) label.object.visible = !hidden;
   }
 
   /** Updates text and status in place (language or scenario change). */
@@ -107,7 +154,11 @@ export class LabelLayer {
   /** Label text follows the active language; anchor positions never mirror (THREEJS §13). */
   setDirection(direction: 'ltr' | 'rtl'): void {
     this.direction = direction;
-    for (const { element } of this.labels.values()) this.textOf(element).dir = direction;
+    for (const { element } of this.labels.values()) {
+      this.textOf(element).dir = direction;
+      for (const tag of element.querySelectorAll<HTMLElement>('.omc-scene-label__tag'))
+        tag.dir = direction;
+    }
   }
 
   private textOf(element: HTMLElement): HTMLElement {

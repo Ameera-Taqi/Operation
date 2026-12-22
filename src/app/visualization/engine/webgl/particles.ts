@@ -54,7 +54,7 @@ export class ParticleLayer {
   private material: THREE.ShaderMaterial | null = null;
   private readonly viewport = new THREE.Vector4();
 
-  constructor() {
+  constructor(private readonly size: number = PARTICLE.size) {
     this.root.name = 'particles';
   }
 
@@ -88,7 +88,7 @@ export class ParticleLayer {
       link[i] = s.linkIndex;
       phase[i] = s.phase;
       speed[i] = s.speed;
-      c.set(LINK_COLOR[s.color]).multiplyScalar(PARTICLE.intensity);
+      c.set(LINK_COLOR[s.color]).multiplyScalar(PARTICLE.intensity * (s.dim ?? 1));
       color.set([c.r, c.g, c.b], i * 3);
     });
     const geometry = this.registry.track(new THREE.BufferGeometry());
@@ -106,7 +106,7 @@ export class ParticleLayer {
           uCurves: { value: texture },
           uCurveSize: { value: new THREE.Vector2(samples, curves.length) },
           uTime: { value: time },
-          uSize: { value: PARTICLE.size },
+          uSize: { value: this.size },
           uViewportHeight: { value: 1 },
         },
         transparent: true,

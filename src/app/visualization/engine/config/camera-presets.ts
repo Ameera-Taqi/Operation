@@ -15,7 +15,7 @@ export interface IsoCameraPreset {
   readonly elevationRangeDeg: readonly [min: number, max: number];
 }
 
-export type CameraPresetId = 'design02' | 'legacy';
+export type CameraPresetId = 'design02' | 'legacy' | 'network';
 
 export const CAMERA_PRESETS: Readonly<Record<CameraPresetId, IsoCameraPreset>> = {
   design02: {
@@ -37,6 +37,21 @@ export const CAMERA_PRESETS: Readonly<Record<CameraPresetId, IsoCameraPreset>> =
     zoomRange: [0.8, 2.6],
     orbitAzimuthLimitDeg: 35,
     elevationRangeDeg: [25, 60],
+  },
+  /**
+   * Live Network Topology (Design 03): near-frontal view of the globe above the platform arc.
+   * Orthographic like the Infrastructure view so framing, insets and focus behave identically
+   * (D-M6.3-01; NETWORK §10 describes a perspective camera).
+   */
+  network: {
+    azimuthDeg: 0,
+    elevationDeg: 18,
+    targetY: 4,
+    targetOffset: [0, 0],
+    fitMargin: 0.03,
+    zoomRange: [0.8, 2.6],
+    orbitAzimuthLimitDeg: 60,
+    elevationRangeDeg: [2, 40],
   },
 };
 

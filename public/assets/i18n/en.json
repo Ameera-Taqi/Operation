@@ -372,5 +372,6 @@
   "viz.loading3d": "Loading the 3D view…",
   "viz.webglUnavailable": "3D view unavailable: this browser does not support WebGL or it is turned off.",
   "viz.sceneError": "The 3D view could not be loaded.",
-  "viz.contextLost": "3D view paused because the graphics context was lost; restoring…"
+  "viz.contextLost": "3D view paused because the graphics context was lost; restoring…",
+  "viz.detectionPoint": "Detection point"
 }

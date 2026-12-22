@@ -128,6 +128,8 @@ export interface ParticleSpec {
   readonly speed: number;
   /** Colour class: healthy links pulse in the traffic colour (legacy). */
   readonly color: 'traffic' | 'warning' | 'critical';
+  /** Brightness factor (dimmed outside a focus); 1 when omitted. */
+  readonly dim?: number;
 }
 
 /**
