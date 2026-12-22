@@ -71,6 +71,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | M4/M4.1 functional and technical completion approved (`6503a6a`); final integrated visual acceptance after M6. M5 authorized: interactive analytics with the existing `echarts` dependency through a reusable directive; actual store data only (no generated history or invented metrics); keep effective widgets; Arabic/English with LTR time axes; no other chart libraries, no budget increases, no Three.js/globe, no M6. | Owner M5 instructions |
 | 2026-12-20 | M5 decisions D-M5-01 … D-M5-08 below. M5 delivered, awaiting owner approval. | M5 implementation |
 | 2026-12-20 | M5 functional and technical completion approved (`9a229b2`); final integrated visual acceptance after M6. Unused `chart.pending` key removed (authorized). M6 split into separately approved milestones: M6.1 Three.js engine foundation and asset pipeline; M6.2 cinematic infrastructure scene (Design 02); M6.3 holographic network and cybersecurity scene (Design 03); M6.4 cinematic refinement, integrated visual acceptance and performance validation. M3.5 visual architecture and all functionality preserved. M6.1 waits for explicit authorization. | Owner M5 approval |
+| 2026-12-22 | After the restart pre-flight (workspace clean, disk 16 GiB, references and GLB/blend checksums OK), **M6.1 authorized**: engine foundation and asset pipeline (IMPLEMENTATION-PLAN §M6 items 1, 2 and 7). | Owner authorization |
+| 2026-12-22 | M6.1 decisions D-M6.1-01 … D-M6.1-07 below (including Neutral tone mapping per the THREEJS §6 rule). M6.1 delivered, awaiting owner approval; M6.2 not started. | M6.1 implementation |
 
 ## M1 technical decisions
 
@@ -290,6 +292,44 @@ progress bars and the summary numbers stay text; a chart would add no informatio
 
 **D-M5-08 — Chart typography follows the UI scale.** Axis and tooltip text use the caption/body
 sizes times `--omc-ui-scale` (read by `UiScale`) with the 12 px floor of the typography tokens.
+
+## M6.1 technical decisions
+
+**D-M6.1-01 — Engine in a lazy chunk behind a pure boundary.** Only `visualization/engine/webgl/`
+imports `three`; it is reached by one dynamic import from `SceneViewportComponent` after first
+render and only when a WebGL 2 context can be created (lazy `scene-engine` chunk, 634.77 kB raw /
+134.58 kB transfer; initial bundle +11.41 kB). Mapper, framing, presets, governor, motion policy and
+declutter are pure and unit-tested in jsdom. Without WebGL a localized notice replaces the 3D view.
+
+**D-M6.1-02 — Library GLBs copied from `blender/library/glb/`.** Byte-identical to
+`legacy/assets/models/library/`; verified by `npm run assets:check` against both the Blender export
+and the M0 manifest. Measured size 6.12 MB (the architecture documents' 4.9 MB estimate is
+corrected here).
+
+**D-M6.1-03 — Neutral tone mapping instead of ACES filmic.** THREEJS §6 adopts
+`NeutralToneMapping` only if it keeps rendered status hues within ± 6° of their tokens better than
+ACES. Spike: ACES shifts the healthy green by up to 23.5° (AgX 18.6°); Neutral stays within 6.0°
+for all statuses and the accent. Exposure 1.0 and the sRGB output are unchanged.
+
+**D-M6.1-04 — Luminance-selective bloom; no layer fallback.** HDR HalfFloat chain with
+`UnrealBloomPass` (threshold 1.0, strength 0.45, radius 0.4, half resolution; quarter in *Low*).
+Spike: about two thirds of the legacy layer-bloom cost and half its draw calls; with emissive
+materials off only 0.005 % of pixels exceed the threshold, so the material-swap fallback is not
+needed.
+
+**D-M6.1-05 — Overlay insets from marked elements.** Overlays carry `data-scene-inset`
+(`top` / `bottom` / `side`); side overlays count for the side they occupy, so RTL mirroring of the
+rail and panel needs no special case. The camera refits on stage resize, panel, mode and focus
+changes; while the user has not moved the camera, the home view follows.
+
+**D-M6.1-06 — Camera controls and picking enabled with the foundation.** Toolbar reset/zoom,
+orbit/pan/zoom within the preset limits and click-to-select (`UIStore.openEntity`) work as soon
+as the 3D view draws; hover sets `UIStore.hoveredId`. Hover/selection visuals follow in M6.2.
+
+**D-M6.1-07 — Engine statistics as data attributes.** The viewport publishes state, assets
+loaded, scene draw calls/triangles, GPU memory counts, DPR, tier, p95, loop mode, first-frame time
+and context losses (`data-*`, at most every 500 ms and on state changes) for E2E and performance
+logs; no globals or debug hooks.
 
 ## Decisions not available
 

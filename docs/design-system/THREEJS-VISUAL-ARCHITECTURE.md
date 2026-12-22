@@ -134,6 +134,8 @@ plinths → GLB assets → links and particles → status beacons → labels (DO
 Point lights per asset are not used (cost scales with assets). Tone mapping: ACES filmic,
 exposure 1.0 (legacy-proven); `NeutralToneMapping` evaluated in the M6 spike and only adopted if
 it preserves status colour accuracy better (measured: rendered status hue within ± 6° of token).
+**M6.1 spike result: Neutral adopted** — ACES shifted the healthy green by up to 23.5°, Neutral
+stayed within 6.0° (D-M6.1-03, `docs/migration/m6.1/README.md` §3).
 
 ## 7. Environment, background and shadows
 
@@ -282,7 +284,7 @@ and focus carry over (legacy).
 | Triangles | ≤ 350 k | ≈ 181 k (GLBs) + tubes |
 | Particles | ≤ 600 instances, 1 draw call | 11–33 meshes |
 | GPU textures | ≤ 64 MB | — |
-| GLB transfer | 4.9 MB (11 files), loaded after the shell paints, cached by the browser | same |
+| GLB transfer | 4.9 MB (11 files; **measured 6.12 MB in M6.1**, D-M6.1-02), loaded after the shell paints, cached by the browser | same |
 | Time to first 3D frame | ≤ 2.5 s after shell on a local production build | — |
 
 **Techniques:** static objects `matrixAutoUpdate = false`; shared geometries/materials across

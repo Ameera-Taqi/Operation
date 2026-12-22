@@ -1,0 +1,63 @@
+❯ Building...
+✔ Building...
+Initial chunk files                                      | Names                                                 |  Raw size
+chunk-CP6OV3FM.js                                        | -                                                     |   1.93 MB | 
+chunk-RAMLYBNP.js                                        | -                                                     | 385.24 kB | 
+spec-app-core-domain-parity-legacy-parity.js             | spec-app-core-domain-parity-legacy-parity             | 230.63 kB | 
+spec-app-core-i18n-i18n-parity.js                        | spec-app-core-i18n-i18n-parity                        | 165.15 kB | 
+chunk-BQH24K7F.js                                        | -                                                     |  75.42 kB | 
+chunk-67JR43VX.js                                        | -                                                     |  39.23 kB | 
+styles.css                                               | styles                                                |  21.72 kB | 
+spec-app-features-dashboard-dashboard-page.js            | spec-app-features-dashboard-dashboard-page            |  14.25 kB | 
+chunk-7HBJTDN4.js                                        | -                                                     |  12.31 kB | 
+spec-app-visualization-engine-engine-logic.js            | spec-app-visualization-engine-engine-logic            |   9.37 kB | 
+spec-app-core-providers-simulated-monitoring-provider.js | spec-app-core-providers-simulated-monitoring-provider |   8.50 kB | 
+chunk-O5KFBUDI.js                                        | -                                                     |   8.47 kB | 
+chunk-SMVJXLI7.js                                        | -                                                     |   8.27 kB | 
+spec-app-core-state-monitoring.store.js                  | spec-app-core-state-monitoring.store                  |   7.66 kB | 
+spec-app-features-dashboard-analytics-chart-options.js   | spec-app-features-dashboard-analytics-chart-options   |   7.60 kB | 
+spec-app-core-i18n-language.service.js                   | spec-app-core-i18n-language.service                   |   6.61 kB | 
+spec-app-core-state-ui.store.js                          | spec-app-core-state-ui.store                          |   6.05 kB | 
+chunk-LPAQAM7D.js                                        | -                                                     |   5.62 kB | 
+spec-app-visualization-engine-scene-input.js             | spec-app-visualization-engine-scene-input             |   5.57 kB | 
+spec-app-core-i18n-format.service.js                     | spec-app-core-i18n-format.service                     |   5.10 kB | 
+spec-app-shared-charts-chart.directive.js                | spec-app-shared-charts-chart.directive                |   4.97 kB | 
+chunk-RSTWSNOR.js                                        | -                                                     |   4.75 kB | 
+chunk-IBEFQD6X.js                                        | -                                                     |   4.11 kB | 
+spec-app-core-domain-mock-data.js                        | spec-app-core-domain-mock-data                        |   4.06 kB | 
+chunk-RG3PTHW2.js                                        | -                                                     |   4.02 kB | 
+spec-app-core-domain-selectors.js                        | spec-app-core-domain-selectors                        |   3.93 kB | 
+spec-app-app.js                                          | spec-app-app                                          |   3.42 kB | 
+chunk-YKQLTNAF.js                                        | -                                                     |   3.28 kB | 
+spec-app-core-domain-simulation.js                       | spec-app-core-domain-simulation                       |   3.26 kB | 
+spec-app-core-domain-monitoring-state.js                 | spec-app-core-domain-monitoring-state                 |   2.78 kB | 
+chunk-Z35FLBEX.js                                        | -                                                     |   2.77 kB | 
+chunk-AQ4HFYOA.js                                        | -                                                     |   2.66 kB | 
+chunk-AS6334W7.js                                        | -                                                     |   2.59 kB | 
+chunk-VN2IERIY.js                                        | -                                                     |   1.81 kB | 
+spec-app-core-domain-kpi-thresholds.js                   | spec-app-core-domain-kpi-thresholds                   |   1.59 kB | 
+chunk-XNQXWA64.js                                        | -                                                     |   1.50 kB | 
+init-testbed.js                                          | init-testbed                                          |   1.21 kB | 
+chunk-XMGM7WZ5.js                                        | -                                                     |   1.04 kB | 
+vitest-mock-patch.js                                     | vitest-mock-patch                                     | 974 bytes | 
+chunk-TKSGFUHT.js                                        | -                                                     | 946 bytes | 
+chunk-K5Q745EJ.js                                        | -                                                     | 691 bytes | 
+chunk-BKAUNV7X.js                                        | -                                                     |  43 bytes | 
+
+                                                         | Initial total                                         |   3.00 MB
+
+Lazy chunk files                                         | Names                                                 |  Raw size
+chunk-GI2RGZQM.js                                        | scene-engine                                          |  47.20 kB | 
+chunk-XTMCU5VK.js                                        | echarts-runtime                                       | 962 bytes | 
+
+Application bundle generation complete. [2.777 seconds] - 2026-12-22T10:29:21.072Z
+
+
+ RUN  v4.1.12 /Users/ameerataqi/Developer/Operation
+
+
+ Test Files  18 passed (18)
+      Tests  720 passed (720)
+   Start at  13:29:21
+   Duration  5.49s (transform 2.56s, setup 2.04s, import 4.42s, tests 7.08s, environment 15.58s)
+

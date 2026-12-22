@@ -1,0 +1,18 @@
+import type * as THREE from 'three';
+
+import type { ContentBounds } from '../framing';
+import type { AssetLibraryService } from './asset-library';
+import type { LabelLayer } from './label-layer';
+
+/** Shared services handed to a scene controller on mount (THREEJS §2). */
+export interface ControllerContext {
+  readonly scene: THREE.Scene;
+  readonly assets: AssetLibraryService;
+  readonly labels: LabelLayer;
+  readonly translate: (key: string) => string;
+  setProxies(proxies: THREE.Object3D[]): void;
+  setContentBounds(bounds: ContentBounds): void;
+  setAccent(position: { x: number; z: number } | null): void;
+  setGrid(visible: boolean): void;
+  invalidateShadows(): void;
+}

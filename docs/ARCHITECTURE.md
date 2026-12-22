@@ -76,7 +76,7 @@ No Angular, Node or npm upgrade before an explicit decision (D-M1-01).
 | `@angular/common`, `compiler`, `core`, `forms`, `platform-browser`, `router` | 21.2.28 | runtime |
 | `@ngx-translate/core`, `@ngx-translate/http-loader` | 18.2.0 | runtime (M3 localization) |
 | `echarts` | 6.1.0 | runtime (M5 charts; tree-shaken, lazy chunk via `shared/charts/echarts-runtime.ts`) |
-| `three` | 0.170.0 (same as legacy) | runtime (not used yet; M6) |
+| `three` | 0.170.0 (same as legacy) | runtime (M6.1 engine; only `visualization/engine/webgl/` imports it, lazy `scene-engine` chunk) |
 | `rxjs` / `tslib` | 7.8.2 / 2.8.1 | runtime |
 | `@angular/build`, `@angular/cli` | 21.2.34 | dev |
 | `@angular/compiler-cli` | 21.2.28 | dev |
@@ -123,11 +123,11 @@ src/
     app.ts|html|scss|spec.ts, app.config.ts, app.routes.ts
     core/                 models/ domain/ providers/ state/ i18n/ debug/
     shared/               components/ directives/ pipes/ presentation/ charts/ (M5)
-    visualization/        engine/ components/ (stage, mode switcher, toolbar, rail, details panel) services/
+    visualization/        engine/ (pure: scene-input, framing, config/, governor, motion, declutter; webgl/: Three.js services, M6.1) components/ (stage, scene viewport, mode switcher, toolbar, rail, details panel) services/
     features/             dashboard/ (page, header, health, incidents, analytics) infrastructure/ network/ cybersecurity/ alerts/ reports/
 public/
   favicon.ico
-  assets/                 models/ images/ i18n/ fonts/ (Cairo, Inter) icons/uicons/ (Flaticon)
+  assets/                 models/library/ (11 GLBs, M6.1) images/ i18n/ fonts/ (Cairo, Inter) icons/uicons/ (Flaticon)
 e2e/                      Playwright tests (*.e2e.ts), tsconfig.json
 playwright.config.ts
 ```
@@ -146,9 +146,11 @@ time injected, parity-tested against golden snapshots of the legacy modules — 
 engine's listener mechanics move to the M3 provider); `data-provider.js` + `SimulationEngine` →
 `core/providers`, `app.js` state and interaction rules → `core/state`, `translations.js` →
 `core/i18n` + `public/assets/i18n` (**done in M3** — D-M3-01…06; contracts in
-`docs/migration/m3/README.md`); planned:
-`infrastructure-view.js`, `network-topology.js`, `asset-factory.js`, `path-overlay.js` →
-`visualization/engine` (M6); GLBs → `public/assets/models` (M6, copied unchanged).
+`docs/migration/m3/README.md`); `asset-factory.js` library loading and the renderer/camera parts of
+`infrastructure-view.js` → `visualization/engine` (**foundation done in M6.1** — D-M6.1-01…07;
+`docs/migration/m6.1/README.md`), library GLBs → `public/assets/models/library` (M6.1, copied
+unchanged, `npm run assets:check`); planned: the rest of `infrastructure-view.js` (M6.2),
+`network-topology.js` (M6.3), `path-overlay.js` (M6.2/M6.3).
 
 ### Testing
 

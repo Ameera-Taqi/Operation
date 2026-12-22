@@ -40,7 +40,11 @@
     "attacks.activity": "نشاط الهجمات",
     "attacks.relative": "{{p}}% من ساعة الذروة",
     "attacks.currentShare": "الساعة الحالية عند {{p}}% من ساعة الذروة خلال آخر 24 ساعة",
-    "chart.now": "الآن"
+    "chart.now": "الآن",
+    "viz.loading3d": "جارٍ تحميل العرض ثلاثي الأبعاد…",
+    "viz.webglUnavailable": "العرض ثلاثي الأبعاد غير متاح: المتصفح لا يدعم WebGL أو أنه معطّل.",
+    "viz.sceneError": "تعذّر تحميل العرض ثلاثي الأبعاد.",
+    "viz.contextLost": "توقف العرض ثلاثي الأبعاد مؤقتًا لفقدان سياق الرسوميات، وجارٍ استعادته…"
   },
   "en": {
     "app.subtitle": "Infrastructure, network and cybersecurity monitoring",
@@ -82,6 +86,10 @@
     "attacks.activity": "Attack activity",
     "attacks.relative": "{{p}}% of the peak hour",
     "attacks.currentShare": "Current hour at {{p}}% of the peak hour in the last 24 hours",
-    "chart.now": "Now"
+    "chart.now": "Now",
+    "viz.loading3d": "Loading the 3D view…",
+    "viz.webglUnavailable": "3D view unavailable: this browser does not support WebGL or it is turned off.",
+    "viz.sceneError": "The 3D view could not be loaded.",
+    "viz.contextLost": "3D view paused because the graphics context was lost; restoring…"
   }
 }

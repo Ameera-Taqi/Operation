@@ -35,6 +35,12 @@ const STATES = [
       await page.getByTestId('area-row').first().click();
     },
   },
+  {
+    id: 'topology',
+    run: async (page) => {
+      await page.getByTestId('mode-topo').click();
+    },
+  },
 ];
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -59,9 +65,18 @@ try {
           const charts = document.querySelectorAll('[data-testid="chart"]');
           return [...charts].every((c) => c.hasAttribute('data-chart-ready'));
         });
+        // The 3D view is ready, or reported unavailable.
+        await page.waitForFunction(
+          () => {
+            const v = document.querySelector('[data-testid="scene-viewport"]');
+            return v?.dataset.engineState === 'ready' || ['unsupported', 'error'].includes(v?.dataset.status ?? '');
+          },
+          null,
+          { timeout: 30_000 },
+        );
         await state.run(page);
-        // Covers the 400 ms chart draw / 250 ms update animations.
-        await page.waitForTimeout(700);
+        // Covers the 400 ms chart draw / 250 ms update animations and the scene re-framing.
+        await page.waitForTimeout(900);
         await page.screenshot({ path: file, fullPage: width < 1280 });
         const scroll = await page.evaluate(() => ({
           x: document.documentElement.scrollWidth - innerWidth,

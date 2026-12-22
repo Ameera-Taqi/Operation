@@ -257,10 +257,14 @@ describe('DashboardPageComponent', () => {
     expect(el('asset-rail')).not.toBeNull();
   });
 
-  it('keeps camera controls disabled and stores layer visibility', async () => {
+  it('keeps camera controls disabled without WebGL and stores layer visibility', async () => {
     for (const id of ['viz-reset', 'viz-zoom-in', 'viz-zoom-out']) {
       expect(el(id).getAttribute('aria-disabled')).toBe('true');
     }
+    // jsdom has no WebGL: the engine chunk is never loaded and a notice replaces the 3D view.
+    expect(el('scene-notice')).not.toBeNull();
+    expect(el('scene-viewport').dataset['status']).toBe('unsupported');
+    expect(root().querySelector('canvas')).toBeNull();
     el('viz-layers').click();
     await stable();
     expect(el('viz-layers').getAttribute('aria-expanded')).toBe('true');

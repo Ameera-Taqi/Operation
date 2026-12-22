@@ -368,5 +368,9 @@
   "attacks.activity": "Attack activity",
   "attacks.relative": "{{p}}% of the peak hour",
   "attacks.currentShare": "Current hour at {{p}}% of the peak hour in the last 24 hours",
-  "chart.now": "Now"
+  "chart.now": "Now",
+  "viz.loading3d": "Loading the 3D view…",
+  "viz.webglUnavailable": "3D view unavailable: this browser does not support WebGL or it is turned off.",
+  "viz.sceneError": "The 3D view could not be loaded.",
+  "viz.contextLost": "3D view paused because the graphics context was lost; restoring…"
 }

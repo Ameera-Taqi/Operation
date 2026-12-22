@@ -1,0 +1,253 @@
+{
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+ "variants": {
+  "A-direct-no-post": {
+   "meanMs": 4.46,
+   "p95Ms": 3.9,
+   "drawCalls": 147
+  },
+  "B-hdr-no-bloom": {
+   "meanMs": 6.55,
+   "p95Ms": 6.2,
+   "drawCalls": 148
+  },
+  "C-luminance-bloom-half": {
+   "meanMs": 10.34,
+   "p95Ms": 11.4,
+   "drawCalls": 161
+  },
+  "D-luminance-bloom-quarter": {
+   "meanMs": 10.66,
+   "p95Ms": 10.3,
+   "drawCalls": 161
+  },
+  "E-layer-bloom-legacy": {
+   "meanMs": 15.59,
+   "p95Ms": 14.8,
+   "drawCalls": 309
+  },
+  "C+lines-24": {
+   "meanMs": 10.35,
+   "p95Ms": 9.9,
+   "drawCalls": 185
+  },
+  "C+lines-120": {
+   "meanMs": 10.45,
+   "p95Ms": 10,
+   "drawCalls": 281
+  }
+ },
+ "highlights": {
+  "allSurfacesAboveThresholdPct": 0.049,
+  "nonEmissiveAboveThresholdPct": 0.005
+ },
+ "toneMapping": {
+  "ACES": {
+   "worstChromaticDeltaHue": 23.5,
+   "samples": {
+    "healthy@1": {
+     "rgb": "#7bd781",
+     "dHue": 13.4
+    },
+    "healthy@1.6": {
+     "rgb": "#a8e7a5",
+     "dHue": 20.1
+    },
+    "healthy@3": {
+     "rgb": "#d1f4cd",
+     "dHue": 23.5
+    },
+    "warning@1": {
+     "rgb": "#e9bd4f",
+     "dHue": 6.9
+    },
+    "warning@1.6": {
+     "rgb": "#f5d674",
+     "dHue": 9.6
+    },
+    "warning@3": {
+     "rgb": "#fceaa6",
+     "dHue": 11.4
+    },
+    "critical@1": {
+     "rgb": "#f75053",
+     "dHue": 2.7
+    },
+    "critical@1.6": {
+     "rgb": "#ff7973",
+     "dHue": 6.4
+    },
+    "critical@3": {
+     "rgb": "#ffaca1",
+     "dHue": 10.8
+    },
+    "unavailable@1": {
+     "rgb": "#778ca3",
+     "dHue": 0.8
+    },
+    "unavailable@1.6": {
+     "rgb": "#9aaec2",
+     "dHue": 2.2
+    },
+    "unavailable@3": {
+     "rgb": "#c4d2df",
+     "dHue": 3.3
+    },
+    "accent@1": {
+     "rgb": "#6fcbe1",
+     "dHue": 4.5
+    },
+    "accent@1.6": {
+     "rgb": "#9edfed",
+     "dHue": 5.5
+    },
+    "accent@3": {
+     "rgb": "#cbf0f7",
+     "dHue": 6.6
+    }
+   }
+  },
+  "Neutral": {
+   "worstChromaticDeltaHue": 6,
+   "samples": {
+    "healthy@1": {
+     "rgb": "#16d75a",
+     "dHue": 3.8
+    },
+    "healthy@1.6": {
+     "rgb": "#3af370",
+     "dHue": 0.2
+    },
+    "healthy@3": {
+     "rgb": "#71fb90",
+     "dHue": 3.9
+    },
+    "warning@1": {
+     "rgb": "#f0a225",
+     "dHue": 0.9
+    },
+    "warning@1.6": {
+     "rgb": "#f9af54",
+     "dHue": 2.9
+    },
+    "warning@3": {
+     "rgb": "#fcc186",
+     "dHue": 6
+    },
+    "critical@1": {
+     "rgb": "#f02e3d",
+     "dHue": 0.8
+    },
+    "critical@1.6": {
+     "rgb": "#f95b62",
+     "dHue": 1.1
+    },
+    "critical@3": {
+     "rgb": "#fc8a8e",
+     "dHue": 1.7
+    },
+    "unavailable@1": {
+     "rgb": "#5e748d",
+     "dHue": 0.3
+    },
+    "unavailable@1.6": {
+     "rgb": "#7d96b2",
+     "dHue": 0.5
+    },
+    "unavailable@3": {
+     "rgb": "#aac9ec",
+     "dHue": 0.4
+    },
+    "accent@1": {
+     "rgb": "#22b9f0",
+     "dHue": 0.1
+    },
+    "accent@1.6": {
+     "rgb": "#52c5f9",
+     "dHue": 2.6
+    },
+    "accent@3": {
+     "rgb": "#84d1fc",
+     "dHue": 5.4
+    }
+   }
+  },
+  "AgX": {
+   "worstChromaticDeltaHue": 18.6,
+   "samples": {
+    "healthy@1": {
+     "rgb": "#7abb7d",
+     "dHue": 14.6
+    },
+    "healthy@1.6": {
+     "rgb": "#93ce94",
+     "dHue": 16.3
+    },
+    "healthy@3": {
+     "rgb": "#b2e1b1",
+     "dHue": 18.6
+    },
+    "warning@1": {
+     "rgb": "#cfa66b",
+     "dHue": 0.6
+    },
+    "warning@1.6": {
+     "rgb": "#dfba83",
+     "dHue": 0.1
+    },
+    "warning@3": {
+     "rgb": "#efd2a2",
+     "dHue": 1.4
+    },
+    "critical@1": {
+     "rgb": "#d96f6b",
+     "dHue": 6
+    },
+    "critical@1.6": {
+     "rgb": "#ea8782",
+     "dHue": 6.7
+    },
+    "critical@3": {
+     "rgb": "#fca6a0",
+     "dHue": 7.7
+    },
+    "unavailable@1": {
+     "rgb": "#7a8a99",
+     "dHue": 3.2
+    },
+    "unavailable@1.6": {
+     "rgb": "#90a0ae",
+     "dHue": 4.2
+    },
+    "unavailable@3": {
+     "rgb": "#adbbc8",
+     "dHue": 3.3
+    },
+    "accent@1": {
+     "rgb": "#76b7ce",
+     "dHue": 0.4
+    },
+    "accent@1.6": {
+     "rgb": "#90cade",
+     "dHue": 0.7
+    },
+    "accent@3": {
+     "rgb": "#b0deed",
+     "dHue": 1.4
+    }
+   }
+  }
+ },
+ "lines": {
+  "24": {
+   "meanMs": 10.35,
+   "p95Ms": 9.9,
+   "drawCalls": 185
+  },
+  "120": {
+   "meanMs": 10.45,
+   "p95Ms": 10,
+   "drawCalls": 281
+  }
+ }
+}

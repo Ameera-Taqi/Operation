@@ -9,11 +9,13 @@ import { DetailsPanelComponent } from './details-panel';
 import { FocusChipComponent } from './focus-chip';
 import { ModeSwitcherComponent } from './mode-switcher';
 import { ScenarioSelectorComponent } from './scenario-selector';
+import { SceneViewportComponent } from './scene-viewport';
 import { VizToolbarComponent } from './viz-toolbar';
 
 /**
  * Central visualization container. Holds the overlays (mode switcher, focus chip, rail, tools,
- * scenario, details panel) around a reserved canvas area where the M6 Three.js scene mounts.
+ * scenario, details panel) around the Three.js scene viewport; overlays marked
+ * `data-scene-inset` reduce the rectangle the camera frames into.
  * The scene area is not mirrored in RTL (DS-01); only the overlays follow the direction.
  */
 @Component({
@@ -27,6 +29,7 @@ import { VizToolbarComponent } from './viz-toolbar';
     ScenarioSelectorComponent,
     DetailsPanelComponent,
     LegendComponent,
+    SceneViewportComponent,
   ],
   templateUrl: './visualization-stage.html',
   styleUrl: './visualization-stage.scss',

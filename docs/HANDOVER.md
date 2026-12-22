@@ -2,10 +2,10 @@
 
 For whoever (person or agent) continues this project from `~/Developer/Operation`.
 Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `ROADMAP.md` →
-`design-system/README.md` → `ARCHITECTURE.md` → `migration/m5/README.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
+`design-system/README.md` → `ARCHITECTURE.md` → `migration/m6.1/README.md` → `migration/m5/README.md` → `migration/m4.1/README.md` → `migration/m4/README.md` → `migration/m3/README.md` → `migration/m2/README.md` → `migration/m1/README.md` →
 `migration/relocation/RELOCATION-REPORT.md`.
 
-## Where things stand (2026-12-20)
+## Where things stand (2026-12-22)
 
 - Working copy: `~/Developer/Operation` (local, not iCloud-synced). Original:
   `~/Desktop/Operation` (iCloud Desktop), left untouched; deleting it is the owner's manual decision.
@@ -17,7 +17,12 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   visual acceptance follows M6.
 - **M5 (ECharts analytics):** functional and technical completion approved (`9a229b2`); evidence
   in `docs/migration/m5/`. M6 is split into M6.1–M6.4 (see `ROADMAP.md`), each separately
-  approved. **Do not begin M6.1 until the owner authorizes it.**
+  approved.
+- **M6.1 (Three.js engine foundation and asset pipeline):** delivered 2026-12-22, **awaiting owner
+  approval**; evidence in `docs/migration/m6.1/`. The 11 library GLBs are served from
+  `public/assets/models/library/` (`npm run assets:check`); the engine lives in
+  `src/app/visualization/engine/` (pure modules + lazy `webgl/` chunk). **Do not begin M6.2 until
+  the owner approves M6.1.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
   (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
   uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
@@ -28,10 +33,11 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   `docs/migration/m3/README.md`.
 - The app renders the M4 dashboard (`src/app/features/dashboard/`, `src/app/visualization/components/`)
   on the approved design system (`src/styles/tokens/`). Analytics charts are ECharts (M5,
-  `src/app/shared/charts/`); the 3D scene (M6) is a labelled placeholder. The M3 integration
-  harness was removed in M4.1.
+  `src/app/shared/charts/`). The Infrastructure view renders the 11 library models with the M6.1
+  engine foundation (cinematic scene in M6.2); Live Network Topology is a labelled placeholder until
+  M6.3. The M3 integration harness was removed in M4.1.
 - Root dependencies installed (588 packages) from the committed lockfile; no new dependencies in
-  M4–M5. Builds, unit tests (687) and E2E tests (22, development and production) are green.
+  M4–M6.1. Builds, unit tests (720) and E2E tests (30, development and production) are green.
 - Bundled third-party assets (fonts, icons) are listed in `THIRD-PARTY-NOTICES.md`; the
   "Uicons by Flaticon" credit in the help popover must stay.
 
@@ -56,11 +62,13 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `4b1ea85` | Design specification revised per the owner's conditions (DS-01, 06, 09, 11, 13, 18); M3.5 marked approved |
 | `880806c` | M4 dashboard shell and widgets, tokens, fonts, icons, tests, screenshots and evidence (`docs/migration/m4/`) |
 | `6503a6a` | M4.1 harness removal, production E2E, stylesheet warning fix, visual refinement, evidence (`docs/migration/m4.1/`) |
-| M5 commit | ECharts directive and runtime, analytics charts, tests, screenshots and evidence (`docs/migration/m5/`) |
+| `9a229b2` | M5 ECharts directive and runtime, analytics charts, tests, screenshots and evidence (`docs/migration/m5/`) |
+| `f5bbdf2` | Unused `chart.pending` key removed; M5 approval and M6 split recorded |
+| M6.1 commit | Library GLB copies and `assets:check`, engine foundation, scene viewport, spike, tests, screenshots and evidence (`docs/migration/m6.1/`) |
 
 ## Before doing anything else
 
-1. M5 is approved; **do not begin M6.1 until the owner authorizes it.**
+1. M6.1 awaits approval; **do not begin M6.2 until the owner approves M6.1.**
 2. Later milestones follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Open M4 items are listed
    in `docs/migration/m4/README.md` → Deferred / outstanding.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the
@@ -86,6 +94,8 @@ OMC_E2E_CHANNEL=chrome npm run e2e                          # installed Google C
 PLAYWRIGHT_BROWSERS_PATH=/path/to/ms-playwright npm run e2e  # existing Playwright 1.66 cache
 OMC_E2E_CHANNEL=chrome npm run e2e:prod                     # production build, served by tools/e2e/serve-static.mjs on :4300
 npm run tokens:check                                        # status colours: domain vs SCSS tokens
+npm run assets:check                                        # library GLB copies vs blender/library/glb and the M0 manifest
+OMC_E2E_PORT=4201 OMC_E2E_CHANNEL=chrome npm run e2e        # if :4200 is used by another local server
 
 cd ~/Developer/Operation/legacy && npx --yes serve -l 4173 .   # legacy dashboard → http://localhost:4173
 cd ~/Developer/Operation && tools/backup/verify-backup.sh 2026-12-19   # backup integrity (extracts into backups/_restore-test-*, removed afterwards)
@@ -113,7 +123,7 @@ only `legacy/node_modules`.
 
 ## Known open items
 
-- Disk: 8.2–8.6 GiB free during M5 (system fluctuation); 8 GiB safety threshold. Avoid further downloads; free
+- Disk: 8.2–8.6 GiB free during M5, 12–16 GiB after the 2026-12-22 restart; 8 GiB safety threshold. Avoid further downloads; free
   space before the asset- and browser-heavy milestones. The full legacy regression has been
   deferred since M2; E2E runs against both the development server and the production build (M4.1).
 - Translation files are generated (`npm run i18n:extract`); add non-legacy keys to

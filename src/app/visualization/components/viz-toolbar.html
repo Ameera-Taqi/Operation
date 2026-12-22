@@ -18,10 +18,11 @@
     <button
       type="button"
       class="omc-icon-btn"
-      aria-disabled="true"
+      [attr.aria-disabled]="cameraEnabled() ? null : true"
       [attr.data-testid]="tool.testId"
-      [attr.aria-label]="i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
-      [omcTooltip]="i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
+      [attr.aria-label]="cameraEnabled() ? i18n.translate(tool.key) : i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
+      [omcTooltip]="cameraEnabled() ? i18n.translate(tool.key) : i18n.translate(tool.key) + ' — ' + i18n.translate('viz.pendingControl')"
+      (click)="camera(tool.command)"
     >
       <omc-icon [name]="tool.icon" />
     </button>

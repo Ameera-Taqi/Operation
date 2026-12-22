@@ -48,7 +48,11 @@
   "attacks.activity",
   "attacks.relative",
   "attacks.currentShare",
-  "chart.now"
+  "chart.now",
+  "viz.loading3d",
+  "viz.webglUnavailable",
+  "viz.sceneError",
+  "viz.contextLost"
  ],
  "keyMap": {
   "app.title": {

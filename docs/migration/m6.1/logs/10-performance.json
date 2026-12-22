@@ -1,0 +1,134 @@
+[
+ {
+  "viewport": "1920x1080",
+  "firstFrame": [
+   {
+    "fcp": 264,
+    "firstFrame": 498,
+    "afterShell": 234
+   },
+   {
+    "fcp": 132,
+    "firstFrame": 319,
+    "afterShell": 187
+   },
+   {
+    "fcp": 148,
+    "firstFrame": 334,
+    "afterShell": 186
+   }
+  ],
+  "steady": {
+   "frames": 300,
+   "meanMs": 16.67,
+   "p95Ms": 16.8,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "148",
+    "triangles": "190368",
+    "geometries": "149",
+    "textures": "16",
+    "programs": "22",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.8",
+    "loop": "continuous",
+    "frames": "397",
+    "contextLosses": "0",
+    "firstFrame": "334"
+   }
+  }
+ },
+ {
+  "viewport": "2560x1440",
+  "firstFrame": [
+   {
+    "fcp": 152,
+    "firstFrame": 363,
+    "afterShell": 211
+   },
+   {
+    "fcp": 128,
+    "firstFrame": 322,
+    "afterShell": 194
+   },
+   {
+    "fcp": 132,
+    "firstFrame": 332,
+    "afterShell": 200
+   }
+  ],
+  "steady": {
+   "frames": 300,
+   "meanMs": 16.67,
+   "p95Ms": 16.8,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "148",
+    "triangles": "190368",
+    "geometries": "149",
+    "textures": "16",
+    "programs": "22",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.8",
+    "loop": "continuous",
+    "frames": "399",
+    "contextLosses": "0",
+    "firstFrame": "332"
+   }
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "firstFrame": [
+   {
+    "fcp": 148,
+    "firstFrame": 339,
+    "afterShell": 191
+   },
+   {
+    "fcp": 132,
+    "firstFrame": 323,
+    "afterShell": 191
+   },
+   {
+    "fcp": 140,
+    "firstFrame": 331,
+    "afterShell": 191
+   }
+  ],
+  "steady": {
+   "frames": 300,
+   "meanMs": 16.67,
+   "p95Ms": 16.7,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "148",
+    "triangles": "190368",
+    "geometries": "149",
+    "textures": "16",
+    "programs": "22",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "370",
+    "contextLosses": "0",
+    "firstFrame": "331"
+   }
+  }
+ }
+]
