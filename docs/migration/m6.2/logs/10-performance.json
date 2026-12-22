@@ -1,0 +1,140 @@
+[
+ {
+  "viewport": "1920x1080",
+  "firstFrame": [
+   {
+    "fcp": 232,
+    "firstFrame": 504,
+    "afterShell": 272
+   },
+   {
+    "fcp": 148,
+    "firstFrame": 365,
+    "afterShell": 217
+   },
+   {
+    "fcp": 136,
+    "firstFrame": 433,
+    "afterShell": 297
+   }
+  ],
+  "steady": {
+   "frames": 300,
+   "meanMs": 16.67,
+   "p95Ms": 16.8,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "167",
+    "shadowDrawCalls": "146",
+    "triangles": "241144",
+    "geometries": "158",
+    "textures": "20",
+    "programs": "40",
+    "particles": "21",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.8",
+    "loop": "continuous",
+    "frames": "399",
+    "contextLosses": "0",
+    "firstFrame": "433"
+   }
+  }
+ },
+ {
+  "viewport": "2560x1440",
+  "firstFrame": [
+   {
+    "fcp": 164,
+    "firstFrame": 427,
+    "afterShell": 263
+   },
+   {
+    "fcp": 144,
+    "firstFrame": 384,
+    "afterShell": 240
+   },
+   {
+    "fcp": 140,
+    "firstFrame": 405,
+    "afterShell": 265
+   }
+  ],
+  "steady": {
+   "frames": 301,
+   "meanMs": 16.67,
+   "p95Ms": 16.7,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "167",
+    "shadowDrawCalls": "146",
+    "triangles": "241144",
+    "geometries": "158",
+    "textures": "20",
+    "programs": "40",
+    "particles": "21",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "400",
+    "contextLosses": "0",
+    "firstFrame": "405"
+   }
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "firstFrame": [
+   {
+    "fcp": 148,
+    "firstFrame": 376,
+    "afterShell": 228
+   },
+   {
+    "fcp": 132,
+    "firstFrame": 354,
+    "afterShell": 222
+   },
+   {
+    "fcp": 136,
+    "firstFrame": 364,
+    "afterShell": 228
+   }
+  ],
+  "steady": {
+   "frames": 300,
+   "meanMs": 16.67,
+   "p95Ms": 16.8,
+   "maxMs": 16.8,
+   "engine": {
+    "testid": "scene-viewport",
+    "status": "ready",
+    "engineState": "ready",
+    "assetsLoaded": "11",
+    "drawCalls": "167",
+    "shadowDrawCalls": "146",
+    "triangles": "241144",
+    "geometries": "158",
+    "textures": "20",
+    "programs": "40",
+    "particles": "21",
+    "dpr": "1",
+    "tier": "balanced",
+    "p95": "16.7",
+    "loop": "continuous",
+    "frames": "370",
+    "contextLosses": "0",
+    "firstFrame": "364"
+   }
+  }
+ }
+]

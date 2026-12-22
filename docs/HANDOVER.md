@@ -18,11 +18,14 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 - **M5 (ECharts analytics):** functional and technical completion approved (`9a229b2`); evidence
   in `docs/migration/m5/`. M6 is split into M6.1–M6.4 (see `ROADMAP.md`), each separately
   approved.
-- **M6.1 (Three.js engine foundation and asset pipeline):** delivered 2026-12-22, **awaiting owner
-  approval**; evidence in `docs/migration/m6.1/`. The 11 library GLBs are served from
+- **M6.1 (Three.js engine foundation and asset pipeline):** **approved by the owner** at
+  `31d31b6` (2026-12-22); evidence in `docs/migration/m6.1/`. The 11 library GLBs are served from
   `public/assets/models/library/` (`npm run assets:check`); the engine lives in
-  `src/app/visualization/engine/` (pure modules + lazy `webgl/` chunk). **Do not begin M6.2 until
-  the owner approves M6.1.**
+  `src/app/visualization/engine/` (pure modules + lazy `webgl/` chunk).
+- **M6.2 (cinematic Infrastructure scene, Design 02):** delivered 2026-12-22, **awaiting the
+  owner's visual approval**; evidence, Design 02 comparison and DS-18 asset reassessment in
+  `docs/migration/m6.2/`. No asset files changed. **Do not begin M6.3 or the globe until the owner
+  gives visual approval of M6.2.**
 - Official visual references: `docs/design-references/design-02.png` and `design-03.png`
   (committed in `7f88cde`, checksums in `design-system/README.md`), plus the original JPEG
   uploads `design-0{2,3}-original.jpg` (`7e6e3c0`). The approved references take precedence over
@@ -33,11 +36,14 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
   `docs/migration/m3/README.md`.
 - The app renders the M4 dashboard (`src/app/features/dashboard/`, `src/app/visualization/components/`)
   on the approved design system (`src/styles/tokens/`). Analytics charts are ECharts (M5,
-  `src/app/shared/charts/`). The Infrastructure view renders the 11 library models with the M6.1
-  engine foundation (cinematic scene in M6.2); Live Network Topology is a labelled placeholder until
-  M6.3. The M3 integration harness was removed in M4.1.
+  `src/app/shared/charts/`). The Infrastructure view is the M6.2 Design 02 scene (plinths, status
+  rings and beacons, links, data-flow particles, hover/selection/incident focus); Live Network
+  Topology is a labelled placeholder until M6.3. The M3 integration harness was removed in M4.1.
 - Root dependencies installed (588 packages) from the committed lockfile; no new dependencies in
-  M4–M6.1. Builds, unit tests (720) and E2E tests (30, development and production) are green.
+  M4–M6.2. Builds, unit tests (739) and E2E tests (34, development and production) are green.
+- Port 4200 may be held by an unrelated local project's dev server; run this app with
+  `npx ng serve --port 4201` and E2E with `OMC_E2E_PORT=4201`. Under heavy iCloud sync load use
+  `npx playwright test --workers=2` (M6.2 README §5).
 - Bundled third-party assets (fonts, icons) are listed in `THIRD-PARTY-NOTICES.md`; the
   "Uicons by Flaticon" credit in the help popover must stay.
 
@@ -64,11 +70,14 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `6503a6a` | M4.1 harness removal, production E2E, stylesheet warning fix, visual refinement, evidence (`docs/migration/m4.1/`) |
 | `9a229b2` | M5 ECharts directive and runtime, analytics charts, tests, screenshots and evidence (`docs/migration/m5/`) |
 | `f5bbdf2` | Unused `chart.pending` key removed; M5 approval and M6 split recorded |
-| M6.1 commit | Library GLB copies and `assets:check`, engine foundation, scene viewport, spike, tests, screenshots and evidence (`docs/migration/m6.1/`) |
+| `31d31b6` | M6.1 library GLB copies and `assets:check`, engine foundation, scene viewport, spike, tests, screenshots and evidence (`docs/migration/m6.1/`) |
+| M6.2 commit | M6.1 approval recorded; Design 02 Infrastructure scene (plinths, status indicators, links, particles, emphasis, panel-aware camera), tests, screenshots, close-ups, comparison and evidence (`docs/migration/m6.2/`) |
 
 ## Before doing anything else
 
-1. M6.1 awaits approval; **do not begin M6.2 until the owner approves M6.1.**
+1. M6.2 awaits the owner's visual approval; **do not begin M6.3 (network scene) or the globe
+   until the owner approves M6.2.** Asset changes proposed in `docs/migration/m6.2/README.md` §7
+   need separate approval.
 2. Later milestones follow `docs/design-system/IMPLEMENTATION-PLAN.md`. Open M4 items are listed
    in `docs/migration/m4/README.md` → Deferred / outstanding.
 3. An explicit visual approval of the legacy dashboard is not recorded; the legacy app is the

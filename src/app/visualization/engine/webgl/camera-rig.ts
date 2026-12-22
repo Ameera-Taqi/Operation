@@ -10,6 +10,7 @@ import {
   ZOOM_STEP,
   type IsoCameraPreset,
 } from '../config/camera-presets';
+import { EMPHASIS } from '../config/scene-style';
 import {
   NO_INSETS,
   easeInOutCubic,
@@ -24,12 +25,21 @@ const DEG = Math.PI / 180;
 /** Pan limit: content bounds plus this fraction (THREEJS §3). */
 const PAN_SLACK = 0.15;
 
+interface Pose {
+  target: THREE.Vector3;
+  position: THREE.Vector3;
+  zoom: number;
+}
+
 interface Tween {
-  from: { target: THREE.Vector3; position: THREE.Vector3; zoom: number };
-  to: { target: THREE.Vector3; position: THREE.Vector3; zoom: number };
+  from: Pose;
+  to: Pose;
   start: number;
   duration: number;
 }
+
+/** Selected areas closer than this fraction to the usable-rectangle edge are panned into view. */
+const VISIBLE_MARGIN = 0.08;
 
 /**
  * Orthographic isometric camera (THREEJS §3, §15): preset-driven framing into the usable
@@ -44,10 +54,16 @@ export class CameraRig {
   private preset: IsoCameraPreset;
   private bounds: ContentBounds | null = null;
   private insets: Insets = NO_INSETS;
+  /** `insets` plus the open details panel. */
+  private panelInsets: Insets = NO_INSETS;
+  private visiblePoint: THREE.Vector3 | null = null;
+  private prePanelPose: Pose | null = null;
   private viewport = { width: 1, height: 1 };
   private halfHeight = 10;
   private home = { target: new THREE.Vector3(), position: new THREE.Vector3(), zoom: 1 };
   private tween: Tween | null = null;
+  private beforeFocus: Pose | null = null;
+  private focusBounds: ContentBounds | null = null;
   private interacting = false;
   private readonly onStart = () => {
     this.tween = null;
@@ -100,9 +116,36 @@ export class CameraRig {
     this.refit(false);
   }
 
-  setInsets(insets: Insets): void {
+  /**
+   * The details panel never shrinks the default framing (legacy `setPanelInset`): while it is
+   * open the selection is panned into view, and closing it restores the previous view.
+   */
+  setInsets(insets: Insets, withPanel: Insets = insets, now = performance.now()): void {
+    const panelWas = this.panelOpen;
     this.insets = insets;
+    this.panelInsets = withPanel;
     this.refit(false);
+    if (this.focusBounds) return;
+    if (this.panelOpen && this.visiblePoint) {
+      this.prePanelPose ??= this.pose();
+      this.ensureVisible(this.visiblePoint, now, true);
+    } else if (panelWas && !this.panelOpen && this.prePanelPose) {
+      const p = this.prePanelPose;
+      this.prePanelPose = null;
+      this.animateTo(p.target, p.position, p.zoom, CAMERA_DURATION.pan, now);
+    }
+  }
+
+  /** Keeps the selection visible next to the panel; `null` releases it. */
+  keepVisible(point: THREE.Vector3 | null, now: number): void {
+    this.visiblePoint = point;
+    if (point) this.ensureVisible(point, now, true);
+  }
+
+  private get panelOpen(): boolean {
+    const a = this.insets;
+    const b = this.panelInsets;
+    return b.left > a.left + 1 || b.right > a.right + 1;
   }
 
   setBounds(bounds: ContentBounds): void {
@@ -177,6 +220,94 @@ export class CameraRig {
     }
   }
 
+  /**
+   * Incident focus (THREEJS §14): frames the focused areas into 72 % of the usable rectangle with
+   * the zoom clamped to [1, 1.25] (850 ms); `null` returns to the view before focus (650 ms).
+   */
+  focus(bounds: ContentBounds | null, now: number): void {
+    this.focusBounds = bounds;
+    if (!bounds) {
+      const previous = this.beforeFocus;
+      this.beforeFocus = null;
+      if (previous)
+        this.animateTo(
+          previous.target,
+          previous.position,
+          previous.zoom,
+          CAMERA_DURATION.reset,
+          now,
+        );
+      return;
+    }
+    if (!this.bounds) return;
+    this.beforeFocus ??= this.pose();
+    const preset = { ...this.preset, fitMargin: (1 - EMPHASIS.focusFill) / 2 };
+    this.prePanelPose = null;
+    const needed = fitOrthographic(bounds, preset, this.viewport, this.panelInsets);
+    const [min, max] = EMPHASIS.focusZoom;
+    const zoom = THREE.MathUtils.clamp(this.halfHeight / needed.halfHeight, min, max);
+    const fit = fitOrthographic(
+      bounds,
+      preset,
+      this.viewport,
+      this.panelInsets,
+      this.halfHeight / zoom,
+    );
+    const target = new THREE.Vector3(...fit.target);
+    const dir = new THREE.Vector3(
+      ...viewDirection(this.preset.azimuthDeg, this.preset.elevationDeg),
+    );
+    this.animateTo(
+      target,
+      target.clone().addScaledVector(dir, CAMERA_DISTANCE),
+      zoom,
+      CAMERA_DURATION.focus,
+      now,
+    );
+  }
+
+  /** Pans so a world point lies inside the usable rectangle (selection behind an overlay). */
+  ensureVisible(point: THREE.Vector3, now: number, fromPose = false): void {
+    if (!this.bounds) return;
+    if (this.tween && !fromPose) return;
+    const { width, height } = this.viewport;
+    // Project from the pose the camera is heading to, so repeated calls do not overshoot.
+    const pose = this.pose();
+    const camera = this.camera.clone();
+    camera.position.copy(pose.position);
+    camera.zoom = pose.zoom;
+    camera.lookAt(pose.target);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    const ndc = point.clone().project(camera);
+    const px = ((ndc.x + 1) / 2) * width;
+    const py = ((1 - ndc.y) / 2) * height;
+    const i = this.panelInsets;
+    const mx = (width - i.left - i.right) * VISIBLE_MARGIN;
+    const my = (height - i.top - i.bottom) * VISIBLE_MARGIN;
+    const inside =
+      px >= i.left + mx &&
+      px <= width - i.right - mx &&
+      py >= i.top + my &&
+      py <= height - i.bottom - my;
+    if (inside) return;
+    const cx = (i.left + width - i.right) / 2;
+    const cy = (i.top + height - i.bottom) / 2;
+    const unitsPerPx = (2 * camera.top) / camera.zoom / height;
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const delta = right
+      .multiplyScalar((px - cx) * unitsPerPx)
+      .addScaledVector(up, -(py - cy) * unitsPerPx);
+    this.animateTo(
+      pose.target.clone().add(delta),
+      pose.position.clone().add(delta),
+      pose.zoom,
+      CAMERA_DURATION.pan,
+      now,
+    );
+  }
+
   dispose(): void {
     this.controls.removeEventListener('start', this.onStart);
     this.controls.removeEventListener('end', this.onEnd);
@@ -215,6 +346,18 @@ export class CameraRig {
     this.handlers.changed();
   }
 
+  /** Current pose, or the destination of a running tween. */
+  private pose(): Pose {
+    const t = this.tween;
+    return t
+      ? { target: t.to.target.clone(), position: t.to.position.clone(), zoom: t.to.zoom }
+      : {
+          target: this.controls.target.clone(),
+          position: this.camera.position.clone(),
+          zoom: this.camera.zoom,
+        };
+  }
+
   private applyLimits(): void {
     const p = this.preset;
     this.controls.minZoom = p.zoomRange[0];
@@ -245,6 +388,7 @@ export class CameraRig {
     const position = target.clone().addScaledVector(new THREE.Vector3(...dir), CAMERA_DISTANCE);
     const atHome = this.isAtHome();
     this.home = { target, position, zoom: 1 };
+    if (resetView) this.beforeFocus = this.focusBounds = this.prePanelPose = null;
     if (resetView || atHome) {
       this.tween = null;
       this.controls.target.copy(target);
@@ -253,6 +397,8 @@ export class CameraRig {
     }
     this.camera.updateProjectionMatrix();
     this.controls.update();
+    // The details panel usually opens with the focus: re-frame for the new usable rectangle.
+    if (!resetView && this.focusBounds) this.focus(this.focusBounds, performance.now());
   }
 
   private isAtHome(): boolean {

@@ -44,7 +44,7 @@ export const libraryUrl = (id: LibraryId) => `${LIBRARY_URL}/${id}_v01.glb`;
 /** Template scale (legacy calibration) × display scale (apparent size only). */
 export const LIBRARY_SCALE: Readonly<Partial<Record<LibraryId, number>>> = { data_center: 1.22 };
 export const LIBRARY_DEFAULT_SCALE = 1.04;
-export const ASSET_DISPLAY_SCALE = 1.16;
+export const ASSET_DISPLAY_SCALE = 1.3;
 
 export const modelScale = (id: LibraryId) =>
   (LIBRARY_SCALE[id] ?? LIBRARY_DEFAULT_SCALE) * ASSET_DISPLAY_SCALE;
@@ -76,10 +76,10 @@ export const EMISSIVE_FALLBACK = { factor: 0.32, max: 1 } as const;
 
 /** Environment reflection strength by material family (THREEJS §5 table). */
 export function envIntensityFor(name: string, metalness: number, transparent: boolean): number {
-  if (transparent || name.includes('Glass')) return 0.8;
-  if (name.startsWith('OMC_LED_') || name.includes('Emit') || name.includes('Screen')) return 0.2;
-  if (name.includes('Steel')) return 0.6;
-  return metalness >= 0.5 ? 0.45 : 0.2;
+  if (transparent || name.includes('Glass')) return 1.0;
+  if (name.startsWith('OMC_LED_') || name.includes('Emit') || name.includes('Screen')) return 0.3;
+  if (name.includes('Steel')) return 1.1;
+  return metalness >= 0.5 ? 0.95 : 0.45;
 }
 
 export function emissiveFor(name: string, authored: number): number {

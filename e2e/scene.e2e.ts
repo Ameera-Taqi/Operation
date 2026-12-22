@@ -24,7 +24,16 @@ const labelCentre = (page: Page, id: string) =>
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
 
-test.describe('3D engine foundation (M6.1)', () => {
+/** Label rectangles of the 3D scene, for overlap checks. */
+const labelRects = (page: Page) =>
+  page.locator('.omc-scene-label__pill').evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left, y: r.top, right: r.right, bottom: r.bottom };
+    }),
+  );
+
+test.describe('3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene)', () => {
   test('renders the eleven library models in one WebGL context within budget', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -124,6 +133,8 @@ test.describe('3D engine foundation (M6.1)', () => {
       .evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value));
     expect(scenarios).toHaveLength(10);
     for (const scenario of scenarios) await select.selectOption(scenario);
+    // Status-dependent resources (beacons, dashed rings) follow the scene: back to the baseline.
+    await select.selectOption('normal');
     await expect(page.locator('canvas')).toHaveCount(1);
     await expect.poll(() => stat(page, 'geometries')).toBe(baseline.geometries);
     await expect.poll(() => stat(page, 'textures')).toBe(baseline.textures);
@@ -190,5 +201,82 @@ test.describe('3D engine foundation (M6.1)', () => {
     await page.locator('input[data-layer="labels"]').click();
     await expect(page.getByTestId('scene-labels')).toBeVisible();
     await expect(viewport(page)).toHaveAttribute('data-assets-loaded', '11');
+  });
+
+  test('draws traffic pulses and status indicators from the monitoring state', async ({ page }) => {
+    await open(page);
+    await expect.poll(() => stat(page, 'particles')).toBeGreaterThan(0);
+    const normal = await stat(page, 'particles');
+    await expect(page.locator('.omc-scene-label[data-status="healthy"]')).toHaveCount(11);
+
+    await page.getByTestId('scenario-select').selectOption('dbOutage');
+    await expect(page.locator('.omc-scene-label[data-id="databases"]')).toHaveAttribute(
+      'data-status',
+      'unavailable',
+    );
+    await expect(page.locator('.omc-scene-label[data-id="applications"]')).toHaveAttribute(
+      'data-status',
+      'critical',
+    );
+    // Unavailable links carry no pulses; critical links carry three.
+    await expect.poll(() => stat(page, 'particles')).not.toBe(normal);
+    expect(await stat(page, 'draw-calls')).toBeLessThanOrEqual(MAX_DRAW_CALLS);
+  });
+
+  test('keeps scene labels apart at desktop sizes', async ({ page }) => {
+    for (const size of [
+      { width: 1920, height: 1080 },
+      { width: 1440, height: 900 },
+    ]) {
+      await open(page, 'en', size);
+      await page.waitForTimeout(600);
+      const rects = await labelRects(page);
+      let overlaps = 0;
+      for (let i = 0; i < rects.length; i++)
+        for (let j = i + 1; j < rects.length; j++) {
+          const a = rects[i]!;
+          const b = rects[j]!;
+          if (a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom) overlaps++;
+        }
+      expect(overlaps, `${size.width}x${size.height}`).toBe(0);
+    }
+  });
+
+  test('highlights hover and selection and frames an incident focus', async ({ page }) => {
+    await open(page);
+    const dc = await labelCentre(page, 'dc-core');
+    await page.mouse.move(dc.x, dc.y - 60);
+    await expect(page.locator('.omc-scene-label[data-id="dc-core"]')).toHaveClass(/is-hovered/);
+    await expect(page.getByTestId('scene-canvas')).toHaveCSS('cursor', 'pointer');
+    await page.mouse.click(dc.x, dc.y - 60);
+    await expect(page.locator('.omc-scene-label[data-id="dc-core"]')).toHaveClass(/is-selected/);
+    await page.mouse.move(5, 5);
+
+    await page.getByTestId('scenario-select').selectOption('dbOutage');
+    const before = await labelCentre(page, 'databases');
+    await page.getByTestId('alert').first().click();
+    await expect(page.locator('.omc-scene-label.is-dimmed')).not.toHaveCount(0);
+    await expect(page.locator('.omc-scene-label[data-id="databases"]')).not.toHaveClass(
+      /is-dimmed/,
+    );
+    // The camera frames the focused areas.
+    await expect
+      .poll(async () => {
+        const now = await labelCentre(page, 'databases');
+        return Math.hypot(now.x - before.x, now.y - before.y);
+      })
+      .toBeGreaterThan(20);
+
+    await page.getByTestId('panel-exit-focus').click();
+    await expect(page.locator('.omc-scene-label.is-dimmed')).toHaveCount(0);
+  });
+
+  test('renders on demand with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    await expect(viewport(page)).toHaveAttribute('data-loop', 'on-demand');
+    const frames = await stat(page, 'frames');
+    await page.waitForTimeout(1500);
+    expect(await stat(page, 'frames')).toBeLessThanOrEqual(frames + 2);
   });
 });

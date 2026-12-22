@@ -31,10 +31,11 @@ describe('asset library configuration', () => {
     expect(emissiveFor('OMC_CyanEmit', 10)).toBe(0.9);
     expect(emissiveFor('OMC_Unknown', 2)).toBeCloseTo(0.64);
     expect(emissiveFor('OMC_Unknown', 10)).toBe(1);
-    expect(envIntensityFor('OMC_CloudGlass', 0, true)).toBe(0.8);
-    expect(envIntensityFor('OMC_Steel', 1, false)).toBe(0.6);
-    expect(envIntensityFor('OMC_NavyMetal', 0.9, false)).toBe(0.45);
-    expect(envIntensityFor('OMC_Plastic', 0.1, false)).toBe(0.2);
+    expect(envIntensityFor('OMC_CloudGlass', 0, true)).toBe(1.0);
+    expect(envIntensityFor('OMC_Steel', 1, false)).toBe(1.1);
+    expect(envIntensityFor('OMC_NavyMetal', 0.9, false)).toBe(0.95);
+    expect(envIntensityFor('OMC_Plastic', 0.1, false)).toBe(0.45);
+    expect(envIntensityFor('OMC_LED_Green', 0, false)).toBe(0.3);
   });
 });
 

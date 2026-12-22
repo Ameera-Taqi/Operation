@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 
 import { CAMERA_PRESETS, DEFAULT_CAMERA_PRESET } from '../config/camera-presets';
-import type { ContentBounds, Insets } from '../framing';
+import { LABEL_COMPACT_ZOOM } from '../config/scene-style';
+import { NO_INSETS, type ContentBounds, type Insets } from '../framing';
 import { loopMode, type LoopMode } from '../motion-policy';
 import {
   QualityGovernor,
@@ -21,7 +22,7 @@ import { AssetLibraryService } from './asset-library';
 import { CameraRig } from './camera-rig';
 import type { ControllerContext } from './controller-context';
 import { SceneEnvironment } from './environment';
-import { InfrastructureFoundationController } from './infrastructure-foundation';
+import { InfrastructureSceneController } from './infrastructure-scene';
 import { LabelLayer } from './label-layer';
 import { PickingService } from './picking';
 import { PostFxPipeline } from './post-fx';
@@ -41,6 +42,8 @@ export interface SceneEngineOptions extends SceneEngineCallbacks {
 const STATS_INTERVAL_MS = 500;
 /** Frame intervals above this are pauses (tab switch, debugger), not frame cost. */
 const MAX_SAMPLE_MS = 250;
+/** Layout re-spread runs this long after the last resize. */
+const RELAYOUT_DELAY_MS = 250;
 
 /**
  * Orchestrates the shared engine services and the active scene controller: one renderer and
@@ -57,7 +60,9 @@ export class SceneEngine implements SceneEngineApi {
   private readonly assets: AssetLibraryService;
   private readonly governor: QualityGovernor;
   private environment: SceneEnvironment;
-  private controller: InfrastructureFoundationController | null = null;
+  private controller: InfrastructureSceneController | null = null;
+  private insets: Insets = NO_INSETS;
+  private relayoutTimer: ReturnType<typeof setTimeout> | undefined;
   private input: SceneInput | null = null;
   private mounting: Promise<void> | null = null;
   private mountToken = 0;
@@ -100,6 +105,7 @@ export class SceneEngine implements SceneEngineApi {
     this.rig = new CameraRig(this.host.canvas, CAMERA_PRESETS[DEFAULT_CAMERA_PRESET], {
       changed: () => this.requestFrame(),
       settled: () => {
+        this.labels.setCompact(this.rig.zoom < LABEL_COMPACT_ZOOM);
         this.needsDeclutter = true;
         this.requestFrame();
         this.options.onCameraChange?.(this.rig.zoom);
@@ -156,8 +162,10 @@ export class SceneEngine implements SceneEngineApi {
     this.requestFrame();
   }
 
-  setInsets(insets: Insets): void {
-    this.rig.setInsets(insets);
+  setInsets(insets: Insets, withPanel: Insets = insets): void {
+    this.insets = insets;
+    this.rig.setInsets(insets, withPanel, performance.now());
+    this.schedule();
     this.needsDeclutter = true;
     this.requestFrame();
   }
@@ -193,6 +201,13 @@ export class SceneEngine implements SceneEngineApi {
       this.labels.setSize(w, h);
       this.rig.setViewport(w, h);
       this.needsDeclutter = true;
+      clearTimeout(this.relayoutTimer);
+      this.relayoutTimer = setTimeout(() => {
+        if (this.controller && !this.mounting && this.controller.relayout()) {
+          this.needsDeclutter = true;
+          this.requestFrame();
+        }
+      }, RELAYOUT_DELAY_MS);
     }
     this.requestFrame();
   }
@@ -203,10 +218,12 @@ export class SceneEngine implements SceneEngineApi {
       state: this.state,
       assetsLoaded: this.assets.loaded,
       drawCalls: this.post.sceneCalls,
+      shadowDrawCalls: this.post.shadowCalls,
       triangles: this.post.sceneTriangles,
       geometries: info.memory.geometries,
       textures: info.memory.textures,
       programs: info.programs?.length ?? 0,
+      particles: this.controller?.particleCount ?? 0,
       dpr: this.host.pixelRatio,
       tier: this.governor.tier,
       p95: Math.round(this.governor.p95 * 10) / 10,
@@ -221,6 +238,7 @@ export class SceneEngine implements SceneEngineApi {
     if (this.destroyed) return;
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
+    clearTimeout(this.relayoutTimer);
     this.resizeObserver.disconnect();
     this.intersectionObserver?.disconnect();
     this.element.ownerDocument.removeEventListener('visibilitychange', this.onVisibility);
@@ -254,6 +272,19 @@ export class SceneEngine implements SceneEngineApi {
         this.requestFrame();
       },
       invalidateShadows: () => this.host.invalidateShadows(),
+      usableAspect: () => {
+        const { clientWidth: w, clientHeight: h } = this.element;
+        return w / Math.max(1, h - this.insets.top - this.insets.bottom);
+      },
+      focusCamera: (bounds) => {
+        this.rig.focus(bounds, performance.now());
+        this.schedule();
+      },
+      ensureVisible: (point) => {
+        this.rig.keepVisible(point && new THREE.Vector3(...point), performance.now());
+        this.schedule();
+      },
+      reducedMotion: () => this.reducedMotion,
     };
   }
 
@@ -269,7 +300,7 @@ export class SceneEngine implements SceneEngineApi {
       return;
     }
     this.setState('loading');
-    const controller = new InfrastructureFoundationController(this.context());
+    const controller = new InfrastructureSceneController(this.context());
     this.mounting = controller.mount(input);
     try {
       await this.mounting;

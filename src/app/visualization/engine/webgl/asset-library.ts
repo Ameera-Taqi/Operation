@@ -26,6 +26,9 @@ export interface ModelTemplate {
   readonly triangles: number;
 }
 
+const RETRY_DELAY_MS = 400;
+const FALLBACK_ANCHORS: ModelAnchors = { halfX: 0.8, halfZ: 0.8, platformY: 0, top: 0.9 };
+
 export type LibraryStatus = 'idle' | 'loading' | 'ready' | 'partial' | 'failed';
 
 /**
@@ -61,6 +64,11 @@ export class AssetLibraryService {
     return this.templates.get(id);
   }
 
+  /** Anchors of a loaded model, or of the procedural fallback. */
+  anchorsOf(id: LibraryId | null): ModelAnchors {
+    return (id && this.templates.get(id)?.anchors) || FALLBACK_ANCHORS;
+  }
+
   /** A clone sharing GPU resources with the template, or the procedural fallback. */
   instantiate(id: LibraryId | null): {
     object: THREE.Object3D;
@@ -82,7 +90,7 @@ export class AssetLibraryService {
     const object = new THREE.Mesh(this.fallbackGeometry, this.fallbackMaterial);
     object.castShadow = object.receiveShadow = true;
     object.name = `fallback:${id ?? 'none'}`;
-    return { object, anchors: { halfX: 0.8, halfZ: 0.8, platformY: 0, top: 0.9 }, fromGlb: false };
+    return { object, anchors: FALLBACK_ANCHORS, fromGlb: false };
   }
 
   dispose(): void {
@@ -106,8 +114,16 @@ export class AssetLibraryService {
     this.status = 'loading';
     await Promise.all(
       LIBRARY_IDS.map(async (id) => {
+        const url = new URL(libraryUrl(id), this.baseHref).href;
         try {
-          const gltf = await this.loader.loadAsync(new URL(libraryUrl(id), this.baseHref).href);
+          // One retry absorbs a transient network failure before falling back.
+          const gltf = await this.loader
+            .loadAsync(url)
+            .catch(() =>
+              new Promise((r) => setTimeout(r, RETRY_DELAY_MS)).then(() =>
+                this.loader.loadAsync(url),
+              ),
+            );
           this.templates.set(id, prepareTemplate(id, gltf.scene));
         } catch (error) {
           console.error(`[scene] ${id}_v01.glb unavailable, using the procedural fallback:`, error);

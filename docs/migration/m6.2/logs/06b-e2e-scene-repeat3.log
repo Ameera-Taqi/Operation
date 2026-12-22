@@ -1,0 +1,53 @@
+
+Running 36 tests using 2 workers
+
+(node:82828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › e2e/scene.e2e.ts:37:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders the eleven library models in one WebGL context within budget (1.8s)
+  ✓   1 [chromium] › e2e/scene.e2e.ts:57:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › frames every area inside the usable rectangle of the stage (2.9s)
+  ✓   4 [chromium] › e2e/scene.e2e.ts:106:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › selecting a model opens its details (927ms)
+  ✓   3 [chromium] › e2e/scene.e2e.ts:84:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › enables camera controls in the 3D view and zooms with the toolbar (2.9s)
+  ✓   5 [chromium] › e2e/scene.e2e.ts:114:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › releases scene resources across 20 mode switches and 10 scenario changes (VA-3D4) (3.3s)
+  ✓   6 [chromium] › e2e/scene.e2e.ts:144:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › pauses rendering while the tab is hidden (VA-3D10) (3.4s)
+  ✓   7 [chromium] › e2e/scene.e2e.ts:172:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › recovers from a lost WebGL context (VA-3D11) (1.2s)
+  ✓   8 [chromium] › e2e/scene.e2e.ts:193:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › shows labels in the active language and follows the labels layer (1.2s)
+  ✓   9 [chromium] › e2e/scene.e2e.ts:206:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › draws traffic pulses and status indicators from the monitoring state (1.5s)
+  ✓  11 [chromium] › e2e/scene.e2e.ts:245:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › highlights hover and selection and frames an incident focus (1.9s)
+  ✓  10 [chromium] › e2e/scene.e2e.ts:226:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › keeps scene labels apart at desktop sizes (3.2s)
+(node:82953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [chromium] › e2e/scene.e2e.ts:274:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders on demand with reduced motion (2.5s)
+(node:82971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [chromium] › e2e/scene.e2e.ts:37:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders the eleven library models in one WebGL context within budget (2.1s)
+  ✓  14 [chromium] › e2e/scene.e2e.ts:57:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › frames every area inside the usable rectangle of the stage (4.8s)
+  ✓  15 [chromium] › e2e/scene.e2e.ts:84:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › enables camera controls in the 3D view and zooms with the toolbar (4.3s)
+  ✓  16 [chromium] › e2e/scene.e2e.ts:106:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › selecting a model opens its details (1.6s)
+  ✓  17 [chromium] › e2e/scene.e2e.ts:114:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › releases scene resources across 20 mode switches and 10 scenario changes (VA-3D4) (4.1s)
+  ✓  18 [chromium] › e2e/scene.e2e.ts:144:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › pauses rendering while the tab is hidden (VA-3D10) (4.4s)
+  ✓  19 [chromium] › e2e/scene.e2e.ts:172:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › recovers from a lost WebGL context (VA-3D11) (2.0s)
+  ✓  20 [chromium] › e2e/scene.e2e.ts:193:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › shows labels in the active language and follows the labels layer (1.8s)
+  ✓  21 [chromium] › e2e/scene.e2e.ts:206:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › draws traffic pulses and status indicators from the monitoring state (2.1s)
+  ✓  22 [chromium] › e2e/scene.e2e.ts:226:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › keeps scene labels apart at desktop sizes (3.8s)
+  ✓  23 [chromium] › e2e/scene.e2e.ts:245:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › highlights hover and selection and frames an incident focus (2.5s)
+(node:83127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 [chromium] › e2e/scene.e2e.ts:274:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders on demand with reduced motion (2.7s)
+  ✓  25 [chromium] › e2e/scene.e2e.ts:37:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders the eleven library models in one WebGL context within budget (1.2s)
+(node:83150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  26 [chromium] › e2e/scene.e2e.ts:84:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › enables camera controls in the 3D view and zooms with the toolbar (2.5s)
+  ✓  27 [chromium] › e2e/scene.e2e.ts:57:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › frames every area inside the usable rectangle of the stage (2.8s)
+  ✓  28 [chromium] › e2e/scene.e2e.ts:106:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › selecting a model opens its details (3.2s)
+  ✓  29 [chromium] › e2e/scene.e2e.ts:114:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › releases scene resources across 20 mode switches and 10 scenario changes (VA-3D4) (6.2s)
+  ✓  30 [chromium] › e2e/scene.e2e.ts:144:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › pauses rendering while the tab is hidden (VA-3D10) (5.1s)
+  ✓  31 [chromium] › e2e/scene.e2e.ts:172:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › recovers from a lost WebGL context (VA-3D11) (2.0s)
+  ✓  32 [chromium] › e2e/scene.e2e.ts:193:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › shows labels in the active language and follows the labels layer (2.5s)
+  ✓  33 [chromium] › e2e/scene.e2e.ts:206:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › draws traffic pulses and status indicators from the monitoring state (2.8s)
+  ✓  34 [chromium] › e2e/scene.e2e.ts:226:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › keeps scene labels apart at desktop sizes (6.6s)
+  ✓  35 [chromium] › e2e/scene.e2e.ts:245:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › highlights hover and selection and frames an incident focus (5.6s)
+  ✓  36 [chromium] › e2e/scene.e2e.ts:274:3 › 3D Infrastructure scene (M6.1 engine, M6.2 Design 02 scene) › renders on demand with reduced motion (3.0s)
+
+  36 passed (1.0m)

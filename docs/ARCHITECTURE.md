@@ -123,7 +123,7 @@ src/
     app.ts|html|scss|spec.ts, app.config.ts, app.routes.ts
     core/                 models/ domain/ providers/ state/ i18n/ debug/
     shared/               components/ directives/ pipes/ presentation/ charts/ (M5)
-    visualization/        engine/ (pure: scene-input, framing, config/, governor, motion, declutter; webgl/: Three.js services, M6.1) components/ (stage, scene viewport, mode switcher, toolbar, rail, details panel) services/
+    visualization/        engine/ (pure: scene-input, framing, layout, config/, governor, motion, declutter; webgl/: Three.js services, M6.1–M6.2) components/ (stage, scene viewport, mode switcher, toolbar, rail, details panel) services/
     features/             dashboard/ (page, header, health, incidents, analytics) infrastructure/ network/ cybersecurity/ alerts/ reports/
 public/
   favicon.ico
@@ -149,8 +149,11 @@ engine's listener mechanics move to the M3 provider); `data-provider.js` + `Simu
 `docs/migration/m3/README.md`); `asset-factory.js` library loading and the renderer/camera parts of
 `infrastructure-view.js` → `visualization/engine` (**foundation done in M6.1** — D-M6.1-01…07;
 `docs/migration/m6.1/README.md`), library GLBs → `public/assets/models/library` (M6.1, copied
-unchanged, `npm run assets:check`); planned: the rest of `infrastructure-view.js` (M6.2),
-`network-topology.js` (M6.3), `path-overlay.js` (M6.2/M6.3).
+unchanged, `npm run assets:check`); the rest of `infrastructure-view.js` and the infrastructure
+part of `path-overlay.js` → `engine/webgl/infrastructure-scene.ts` with `plinths.ts`, `links.ts`,
+`particles.ts` and the pure `engine/layout.ts` / `config/scene-style.ts` (**done in M6.2** —
+D-M6.2-01…08; `docs/migration/m6.2/README.md`); planned: `network-topology.js` and the network
+part of `path-overlay.js` (M6.3).
 
 ### Testing
 

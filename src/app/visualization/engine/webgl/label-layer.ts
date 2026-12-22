@@ -12,6 +12,14 @@ export interface LabelSpec {
   readonly priority: number;
 }
 
+/** Emphasis classes of one label (THREEJS §14). */
+export interface LabelState {
+  readonly selected: boolean;
+  readonly hovered: boolean;
+  /** Outside the incident focus. */
+  readonly dimmed: boolean;
+}
+
 /**
  * CSS2D labels (THREEJS §13): real DOM text that follows the active language, `aria-hidden`
  * (the asset rail and area list are the accessible equivalents), decluttered only when asked
@@ -54,11 +62,17 @@ export class LabelLayer {
       element.className = 'omc-scene-label';
       element.dataset['id'] = spec.id;
       element.dataset['status'] = spec.status;
-      const text = element.ownerDocument.createElement('span');
+      const doc = element.ownerDocument;
+      const pill = doc.createElement('div');
+      pill.className = 'omc-scene-label__pill';
+      const badge = doc.createElement('span');
+      badge.className = 'omc-scene-label__badge';
+      const text = doc.createElement('span');
       text.className = 'omc-scene-label__text';
       text.dir = this.direction;
       text.textContent = spec.text;
-      element.appendChild(text);
+      pill.append(badge, text);
+      element.appendChild(pill);
       const object = new CSS2DObject(element);
       object.position.copy(spec.anchor);
       object.center.set(0.5, 0);
@@ -72,15 +86,32 @@ export class LabelLayer {
     const label = this.labels.get(id);
     if (!label) return;
     label.element.dataset['status'] = status;
-    const span = label.element.firstElementChild as HTMLElement;
+    const span = this.textOf(label.element);
     if (span.textContent !== text) span.textContent = text;
+  }
+
+  setState(id: string, state: LabelState): void {
+    const label = this.labels.get(id);
+    if (!label) return;
+    const list = label.element.classList;
+    list.toggle('is-selected', state.selected);
+    list.toggle('is-hovered', state.hovered);
+    list.toggle('is-dimmed', state.dimmed);
+  }
+
+  /** Below the LOD zoom labels show the status badge only (THREEJS §13). */
+  setCompact(compact: boolean): void {
+    this.renderer.domElement.classList.toggle('is-compact', compact);
   }
 
   /** Label text follows the active language; anchor positions never mirror (THREEJS §13). */
   setDirection(direction: 'ltr' | 'rtl'): void {
     this.direction = direction;
-    for (const { element } of this.labels.values())
-      (element.firstElementChild as HTMLElement).dir = direction;
+    for (const { element } of this.labels.values()) this.textOf(element).dir = direction;
+  }
+
+  private textOf(element: HTMLElement): HTMLElement {
+    return element.querySelector<HTMLElement>('.omc-scene-label__text')!;
   }
 
   render(scene: THREE.Scene, camera: THREE.Camera): void {

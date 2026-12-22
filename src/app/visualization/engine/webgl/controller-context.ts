@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 
-import type { ContentBounds } from '../framing';
+import type { ContentBounds, Vec3 } from '../framing';
 import type { AssetLibraryService } from './asset-library';
 import type { LabelLayer } from './label-layer';
 
@@ -15,4 +15,11 @@ export interface ControllerContext {
   setAccent(position: { x: number; z: number } | null): void;
   setGrid(visible: boolean): void;
   invalidateShadows(): void;
+  /** Width / height of the stage minus top and bottom overlays (layout spread). */
+  usableAspect(): number;
+  /** Incident-focus framing; `null` returns to the view before focus (THREEJS §14). */
+  focusCamera(bounds: ContentBounds | null): void;
+  /** Keeps a world point (the selection) inside the usable rectangle; `null` releases it. */
+  ensureVisible(point: Vec3 | null): void;
+  reducedMotion(): boolean;
 }

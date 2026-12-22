@@ -7,10 +7,32 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 /** Bloom parameters (THREEJS §8): luminance-selective, only linear values above 1.0 bloom. */
 export const BLOOM = { threshold: 1.0, strength: 0.45, radius: 0.4 } as const;
 
-/** Render pass that records the scene's own draw calls and triangles (VA-3D3). */
+/**
+ * Render pass that records the scene's own draw calls and triangles (VA-3D3). The on-demand
+ * shadow-map pass (rebuilds and selection only) is counted separately, so the published figures
+ * describe a steady-state frame.
+ */
 class CountingRenderPass extends RenderPass {
   sceneCalls = 0;
   sceneTriangles = 0;
+  shadowCalls = 0;
+  private shadowFrameCalls = 0;
+  private shadowFrameTriangles = 0;
+  private wrapped = false;
+
+  private wrapShadowMap(renderer: THREE.WebGLRenderer): void {
+    if (this.wrapped) return;
+    this.wrapped = true;
+    const shadowMap = renderer.shadowMap;
+    const render = shadowMap.render.bind(shadowMap);
+    shadowMap.render = (...args: Parameters<typeof render>) => {
+      const calls = renderer.info.render.calls;
+      const triangles = renderer.info.render.triangles;
+      render(...args);
+      this.shadowFrameCalls += renderer.info.render.calls - calls;
+      this.shadowFrameTriangles += renderer.info.render.triangles - triangles;
+    };
+  }
 
   override render(
     renderer: THREE.WebGLRenderer,
@@ -19,11 +41,14 @@ class CountingRenderPass extends RenderPass {
     deltaTime: number,
     maskActive: boolean,
   ): void {
+    this.wrapShadowMap(renderer);
+    this.shadowFrameCalls = this.shadowFrameTriangles = 0;
     const calls = renderer.info.render.calls;
     const triangles = renderer.info.render.triangles;
     super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
-    this.sceneCalls = renderer.info.render.calls - calls;
-    this.sceneTriangles = renderer.info.render.triangles - triangles;
+    if (this.shadowFrameCalls) this.shadowCalls = this.shadowFrameCalls;
+    this.sceneCalls = renderer.info.render.calls - calls - this.shadowFrameCalls;
+    this.sceneTriangles = renderer.info.render.triangles - triangles - this.shadowFrameTriangles;
   }
 }
 
@@ -68,6 +93,11 @@ export class PostFxPipeline {
 
   get sceneTriangles(): number {
     return this.renderPass.sceneTriangles;
+  }
+
+  /** Draw calls of the last shadow-map update. */
+  get shadowCalls(): number {
+    return this.renderPass.shadowCalls;
   }
 
   setCamera(camera: THREE.Camera): void {

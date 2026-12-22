@@ -20,7 +20,7 @@ export type CameraPresetId = 'design02' | 'legacy';
 export const CAMERA_PRESETS: Readonly<Record<CameraPresetId, IsoCameraPreset>> = {
   design02: {
     azimuthDeg: 0,
-    elevationDeg: 35,
+    elevationDeg: 42,
     targetY: 0.6,
     targetOffset: [0, 0],
     fitMargin: 0.06,

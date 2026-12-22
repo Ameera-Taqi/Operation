@@ -73,6 +73,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-20 | M5 functional and technical completion approved (`9a229b2`); final integrated visual acceptance after M6. Unused `chart.pending` key removed (authorized). M6 split into separately approved milestones: M6.1 Three.js engine foundation and asset pipeline; M6.2 cinematic infrastructure scene (Design 02); M6.3 holographic network and cybersecurity scene (Design 03); M6.4 cinematic refinement, integrated visual acceptance and performance validation. M3.5 visual architecture and all functionality preserved. M6.1 waits for explicit authorization. | Owner M5 approval |
 | 2026-12-22 | After the restart pre-flight (workspace clean, disk 16 GiB, references and GLB/blend checksums OK), **M6.1 authorized**: engine foundation and asset pipeline (IMPLEMENTATION-PLAN §M6 items 1, 2 and 7). | Owner authorization |
 | 2026-12-22 | M6.1 decisions D-M6.1-01 … D-M6.1-07 below (including Neutral tone mapping per the THREEJS §6 rule). M6.1 delivered, awaiting owner approval; M6.2 not started. | M6.1 implementation |
+| 2026-12-22 | **M6.1 approved** at `31d31b6` based on the reported checks and successful local rendering. **M6.2 authorized** (cinematic Infrastructure scene, Design 02 as primary reference); M6.3 and the globe not started. Startup issue investigated: port 4200 is held by an unrelated project's dev server; this app runs on 4201 (no code change). | Owner approval / authorization |
+| 2026-12-22 | M6.2 decisions D-M6.2-01 … D-M6.2-08 below. M6.2 delivered, awaiting the owner's visual approval; no asset files changed (DS-18 reassessment in `docs/migration/m6.2/README.md` §7); M6.3 and the globe not started. | M6.2 implementation |
 
 ## M1 technical decisions
 
@@ -330,6 +332,48 @@ as the 3D view draws; hover sets `UIStore.hoveredId`. Hover/selection visuals fo
 loaded, scene draw calls/triangles, GPU memory counts, DPR, tier, p95, loop mode, first-frame time
 and context losses (`data-*`, at most every 500 ms and on state changes) for E2E and performance
 logs; no globals or debug hooks.
+
+## M6.2 technical decisions
+
+**D-M6.2-01 — Plinth size from the model base, status ring on the floor.** THREEJS §9's
+0.62 × footprint diagonal made neighbouring plinths overlap at the legacy positions. Disc radius
+is 0.95 × the half-diagonal of the model base (minimum 0.95, height 0.16, Data Center 1.25× and
+two-tier); the status ring sits on the floor just outside the disc (radius 1.11 ×) instead of
+inside it, so the identity rim and the status colour never compete.
+
+**D-M6.2-02 — Composition: elevation 42°, display scale 1.3, base spread.** `design02` elevation
+35° → 42° (tuned against Design 02: models upright, rear labels clear of the Data Center);
+`ASSET_DISPLAY_SCALE` 1.16 → 1.3; adaptive spread starts at x 1.15 / z 1.32 and grows to at most
+1.4 / 1.5 for the usable stage aspect (legacy `_bestSpread` rule, larger limits for the plinths).
+
+**D-M6.2-03 — Lighting, environment and grid calibrated.** Key 1.6 → 2.6, fill 0.3 → 0.55, rim
+0.6 → 1.1, hemisphere 0.35 → 0.6, spot 0.8 → 1.6; environment intensity per material (glass 1.0,
+emissive 0.3, steel 1.1, metals 0.95, other 0.45). Grid alpha 0.18/0.28 → 0.03/0.085 with the
+fade at 9–22 units ("subtle floor grid"). Compensates the dark asset colours (L2) without asset
+changes.
+
+**D-M6.2-04 — Links in world units; particles as one `Points` draw.** `LineSegments2` with
+`worldUnits` (core 0.034, emphasis 0.05, halo 0.11) so widths scale with zoom like the models;
+all links in four batched draws. Particles use a single `Points` object (point sprites) instead of
+an `InstancedMesh` quad: same data-texture approach and counts, one draw, no per-frame CPU work.
+
+**D-M6.2-05 — Panel-aware framing (legacy).** The details panel (`data-scene-inset="panel"`) no
+longer shrinks the camera frame; the camera pans only as far as needed to keep the selected area
+clear of the panel and restores the previous view when the panel closes. Incident focus frames the
+focused areas inside the panel-reduced rectangle (72 % fill, zoom 1–1.25).
+
+**D-M6.2-06 — Shadow-pass draws reported separately.** The shadow map is rendered only when the
+scene is rebuilt or a model is rescaled; its draws (146) are counted in `shadowDrawCalls` and
+excluded from the per-frame scene draw calls checked against VA-3D3. Emphasis changes no longer
+invalidate the shadow map unless a model scale changes.
+
+**D-M6.2-07 — One GLB retry before the proxy fallback.** Under parallel load a model request can
+fail transiently; the asset library retries once after 400 ms before using the fallback anchors.
+Asset files are unchanged.
+
+**D-M6.2-08 — Status badge inside the label; no separate type icon.** The label pill carries the
+status badge (✓ / ! / ×) and the localized name; the asset type is already visible as the 3D model
+and in the asset rail. Critical areas add the beacon column and a red pill glow (THREEJS §12).
 
 ## Decisions not available
 

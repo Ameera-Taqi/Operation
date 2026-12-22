@@ -78,7 +78,9 @@ Commands: VisualizationCommands (reset, zoomIn, zoomOut, fullscreen) — UI even
   for comparison. Values are starting points: **the final `design02` framing is tuned in M6 and
   must be visually validated against Design 02** (side-by-side capture at 1920 × 1080, owner
   sign-off, VA-3D13). Changing a preset requires no code change elsewhere; no user-facing camera
-  setting is added.
+  setting is added. **M6.2:** `design02` elevation tuned to 42°, display scale 1.3, spread limits
+  x 1.15–1.4 / z 1.32–1.5 (D-M6.2-02); the details panel pans instead of shrinking the frame
+  (D-M6.2-05).
 - **Default view:** `design02` reproduces D02's symmetric ring with Internet at the top and user
   services at the bottom (the domain positions already form this ring), Data Center centred.
 - **Framing:** fit the bounding box of all area plinths + label heights into the *usable
@@ -136,6 +138,8 @@ exposure 1.0 (legacy-proven); `NeutralToneMapping` evaluated in the M6 spike and
 it preserves status colour accuracy better (measured: rendered status hue within ± 6° of token).
 **M6.1 spike result: Neutral adopted** — ACES shifted the healthy green by up to 23.5°, Neutral
 stayed within 6.0° (D-M6.1-03, `docs/migration/m6.1/README.md` §3).
+**M6.2 calibration:** key 2.6, fill 0.55, rim 1.1, hemisphere 0.6, spot 1.6; per-material
+environment intensities revised (D-M6.2-03).
 
 ## 7. Environment, background and shadows
 
@@ -158,7 +162,8 @@ stayed within 6.0° (D-M6.1-03, `docs/migration/m6.1/README.md` §3).
 - **Floor:** 60 × 60 plane, `MeshStandardMaterial` roughness 0.85 / metalness 0.2, colour
   `#06111e`; grid drawn in a shader (0.5 unit minor, 2.5 unit major lines, `rgba(64,150,210)` at
   0.18/0.28 alpha) with radial fade — one draw call, no z-fighting layers (legacy stacked planes at
-  0.002 spacing). Soft reflections come from the PMREM (roughness 0.85 keeps them diffuse); no
+  0.002 spacing). **M6.2:** alpha 0.03/0.085, fade 9–22 (subtle grid, D-M6.2-03); the plinth
+  sub-grid and the shimmer are not implemented. Soft reflections come from the PMREM (roughness 0.85 keeps them diffuse); no
   screen-space or planar reflection pass.
 - **Realistic shadows:** key light `PCFSoftShadowMap`, 2048² map, shadow camera fitted to the
   content bounds each rebuild, `bias −0.0002`, `normalBias 0.02`. Because assets are static,
@@ -194,6 +199,8 @@ a **runtime plinth** under each area (no asset modification):
   unavailable grey 0.3 and dashed. This replaces the legacy cyan "healthy" under-glow, aligning
   healthy = green with the standing colour semantics.
 - The Data Center plinth is 1.25 × larger and two-tiered (D02 raised centre platform).
+- **M6.2:** radius 0.95 × half-diagonal of the model base (min 0.95), height 0.16; status ring on
+  the floor outside the disc (1.11 ×) (D-M6.2-01).
 
 ## 10. Connection paths
 
@@ -202,7 +209,8 @@ a **runtime plinth** under each area (no asset modification):
 - Rendering: `Line2` / `LineMaterial` (three addons, constant screen-space width) — core 2.0 px
   (critical/warning 3.0 px) with HDR colour × 1.6 so it blooms; halo as a second line 7 px at
   0.12 opacity. Unavailable: dashed `LineMaterial` (dash 0.16, gap 0.12) at 2 px, grey, no
-  particles — readable unlike legacy 1 px lines.
+  particles — readable unlike legacy 1 px lines. **M6.2:** `LineSegments2` widths in world units
+  (core 0.034, emphasis 0.05, halo 0.11), four batched draws (D-M6.2-04).
 - Colours (legacy semantics): healthy `#35db65`, normal traffic `#27c5ff`, warning `#ffad32`,
   critical `#ff414d`, unavailable `#6d8096`. Link state from `status`, `abnormal`,
   `disconnected`, `kind` exactly as legacy.
@@ -214,7 +222,8 @@ a **runtime plinth** under each area (no asset modification):
 - One `InstancedMesh` (billboarded quad with soft-disc shader) for all pulses; per-instance
   attributes: link index, phase, speed, colour. Link curves are sampled into a `DataTexture`
   (48 points × links); the vertex shader interpolates position from `uTime`, so the CPU does no
-  per-frame work.
+  per-frame work. **M6.2:** implemented as one `Points` draw (point sprites) with the same data
+  texture (D-M6.2-04).
 - Counts and speeds keep the legacy rules: 1 per link, 2 for edge/data links, 3 when critical;
   speed 0.26 (normal), 0.16 (warning), 0.42 (critical) curve-units per second, ± 10 % deterministic
   jitter (hash of link id, not `Math.random`, so renders are reproducible in tests).

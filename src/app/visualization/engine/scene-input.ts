@@ -43,6 +43,9 @@ export interface SceneFocus {
 export interface SceneEmphasis {
   readonly selectedId: string | null;
   readonly hoveredId: string | null;
+  /** Area drawn as selected / hovered: racks and devices resolve to their parent area. */
+  readonly selectedAreaId: string | null;
+  readonly hoveredAreaId: string | null;
   readonly focus: SceneFocus | null;
 }
 
@@ -100,6 +103,12 @@ export function mapSceneInput(
   const drawn = new Set(areas.map((a) => a.id));
   const parentOf = new Map(state.assets.filter((a) => a.parent).map((a) => [a.id, a.parent!]));
   const areaOf = (id: string) => parentOf.get(id) ?? id;
+  const devices = new Map(state.devices.map((d) => [d.id, d.parent]));
+  const drawnAreaOf = (id: string | null): string | null => {
+    if (!id) return null;
+    const area = areaOf(devices.get(id) ?? id);
+    return drawn.has(area) ? area : null;
+  };
 
   const links: SceneLink[] = [];
   for (const conn of state.connections) {
@@ -116,6 +125,8 @@ export function mapSceneInput(
     emphasis: {
       selectedId: state.selectedAssetId,
       hoveredId: ui.hoveredId,
+      selectedAreaId: drawnAreaOf(state.selectedAssetId),
+      hoveredAreaId: drawnAreaOf(ui.hoveredId),
       focus: focus
         ? {
             ids: focus.ids,

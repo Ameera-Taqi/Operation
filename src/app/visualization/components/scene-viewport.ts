@@ -59,10 +59,12 @@ export function supportsWebGL(doc: Document): boolean {
       [attr.data-engine-state]="stats()?.state ?? null"
       [attr.data-assets-loaded]="stats()?.assetsLoaded ?? null"
       [attr.data-draw-calls]="stats()?.drawCalls ?? null"
+      [attr.data-shadow-draw-calls]="stats()?.shadowDrawCalls ?? null"
       [attr.data-triangles]="stats()?.triangles ?? null"
       [attr.data-geometries]="stats()?.geometries ?? null"
       [attr.data-textures]="stats()?.textures ?? null"
       [attr.data-programs]="stats()?.programs ?? null"
+      [attr.data-particles]="stats()?.particles ?? null"
       [attr.data-dpr]="stats()?.dpr ?? null"
       [attr.data-tier]="stats()?.tier ?? null"
       [attr.data-p95]="stats()?.p95 ?? null"
@@ -176,11 +178,11 @@ export class SceneViewportComponent {
       this.ui.panel();
       this.monitoring.focusAlertId();
       const engine = this.engine();
-      if (engine) engine.setInsets(this.measureInsets());
+      if (engine) engine.setInsets(...this.measureInsets());
     });
 
     afterNextRender(() => {
-      const observer = new ResizeObserver(() => this.engine()?.setInsets(this.measureInsets()));
+      const observer = new ResizeObserver(() => this.engine()?.setInsets(...this.measureInsets()));
       observer.observe(this.stage());
       destroyRef.onDestroy(() => observer.disconnect());
     });
@@ -192,15 +194,21 @@ export class SceneViewportComponent {
 
   /**
    * Overlay rectangles → insets. `top`/`bottom` overlays reduce the top/bottom edge; `side`
-   * overlays reduce whichever side they sit on (RTL mirrors the rail and panel).
+   * overlays reduce whichever side they sit on (RTL mirrors the rail and panel). The details
+   * `panel` never shrinks the default framing (legacy): it is returned separately, for incident
+   * framing and keeping the selection visible.
    */
-  private measureInsets(): Insets {
+  private measureInsets(): [frame: Insets, withPanel: Insets] {
     const stage = this.stage().getBoundingClientRect();
     const insets = { top: 0, right: 0, bottom: 0, left: 0 };
+    const panels: DOMRect[] = [];
     for (const el of this.stage().querySelectorAll<HTMLElement>('[data-scene-inset]')) {
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       switch (el.dataset['sceneInset']) {
+        case 'panel':
+          panels.push(r);
+          break;
         case 'top':
           insets.top = Math.max(insets.top, r.bottom - stage.top);
           break;
@@ -213,6 +221,12 @@ export class SceneViewportComponent {
           else insets.right = Math.max(insets.right, stage.right - r.left);
       }
     }
-    return insets;
+    const withPanel = { ...insets };
+    for (const r of panels) {
+      if (r.left + r.width / 2 < stage.left + stage.width / 2)
+        withPanel.left = Math.max(withPanel.left, r.right - stage.left);
+      else withPanel.right = Math.max(withPanel.right, stage.right - r.left);
+    }
+    return [insets, withPanel];
   }
 }

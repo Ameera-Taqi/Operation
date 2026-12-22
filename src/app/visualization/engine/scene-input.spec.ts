@@ -75,6 +75,21 @@ describe('mapSceneInput', () => {
     expect(input.emphasis.focus!.areaIds).toBe(focus.areaIds);
     expect(input.emphasis.focus!.connIds).toBe(focus.connIds);
     expect(input.layers.grid).toBe(false);
+    expect(input.emphasis.selectedAreaId).toBe('databases');
+    expect(input.emphasis.hoveredAreaId).toBe('firewall');
+  });
+
+  it('resolves racks and devices to the drawn area they belong to (legacy _areaOf)', () => {
+    const state = build('normal');
+    const rack = state.assets.find((a) => a.parent)!;
+    const device = state.devices.find((d) => d.kind !== 'rack')!;
+    const forSelection = (id: string | null) =>
+      mapSceneInput({ ...state, selectedAssetId: id }, { ...ui, hoveredId: id }, null).emphasis;
+    expect(forSelection(rack.id).selectedAreaId).toBe(rack.parent);
+    expect(forSelection(device.id).selectedAreaId).toBe(device.parent);
+    expect(forSelection(device.id).hoveredAreaId).toBe(device.parent);
+    expect(forSelection('unknown').selectedAreaId).toBeNull();
+    expect(forSelection(null).selectedAreaId).toBeNull();
   });
 });
 

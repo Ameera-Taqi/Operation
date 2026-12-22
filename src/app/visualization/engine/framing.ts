@@ -53,13 +53,15 @@ export interface OrthoFraming {
 /**
  * Fits the content box into the usable rectangle (viewport minus overlay insets, minus the preset
  * margin) for an orthographic camera, and shifts the target so the content centre sits at the
- * usable-rectangle centre (THREEJS §3 "Framing").
+ * usable-rectangle centre (THREEJS §3 "Framing"). With `fixedHalfHeight` the scale is given
+ * (focus framing at a clamped zoom) and only the target is computed.
  */
 export function fitOrthographic(
   bounds: ContentBounds,
   preset: IsoCameraPreset,
   viewport: { width: number; height: number },
   insets: Insets = NO_INSETS,
+  fixedHalfHeight?: number,
 ): OrthoFraming {
   const dir = viewDirection(preset.azimuthDeg, preset.elevationDeg);
   const { right, up } = viewBasis(dir);
@@ -90,7 +92,9 @@ export function fitOrthographic(
   const contentW = Math.max(1e-3, maxU - minU);
   const contentH = Math.max(1e-3, maxV - minV);
   // World units per CSS pixel needed for each axis; the larger one wins.
-  const unitsPerPx = Math.max(contentW / usableW, contentH / usableH);
+  const unitsPerPx = fixedHalfHeight
+    ? (2 * fixedHalfHeight) / height
+    : Math.max(contentW / usableW, contentH / usableH);
   const halfHeight = (height * unitsPerPx) / 2;
 
   // Content centre in view space, then offset so it lands on the usable-rectangle centre.

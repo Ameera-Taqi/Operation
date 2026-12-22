@@ -34,10 +34,14 @@ export interface EngineStats {
   readonly state: EngineState;
   readonly assetsLoaded: number;
   readonly drawCalls: number;
+  /** Draw calls of the last on-demand shadow-map update (not part of every frame). */
+  readonly shadowDrawCalls: number;
   readonly triangles: number;
   readonly geometries: number;
   readonly textures: number;
   readonly programs: number;
+  /** Traffic pulses currently drawn (THREEJS §11). */
+  readonly particles: number;
   readonly dpr: number;
   readonly tier: QualityTier;
   readonly p95: number;
@@ -54,7 +58,8 @@ export interface SceneEngineApi {
   setInput(input: SceneInput): void;
   /** Language change: re-applies label text and direction. */
   relabel(direction: 'ltr' | 'rtl'): void;
-  setInsets(insets: Insets): void;
+  /** Default framing insets, and the same plus the open details panel. */
+  setInsets(frame: Insets, withPanel?: Insets): void;
   setQualityMode(mode: QualityMode): void;
   setReducedMotion(reduced: boolean): void;
   setStageVisible(visible: boolean): void;
