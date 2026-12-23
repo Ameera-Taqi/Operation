@@ -35,7 +35,6 @@
   "viz.layer.traffic",
   "viz.layer.grid",
   "viz.layer.platform",
-  "viz.pending",
   "viz.pendingControl",
   "viz.iconCredit",
   "viz.legend.dependency",

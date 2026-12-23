@@ -6,6 +6,14 @@ node_modules/
 /dist/
 /out-tsc/
 /coverage/
+*.tsbuildinfo
+
+# Package manager logs
+npm-debug.log*
+
+# Local environment files and credentials
+.env
+.env.*
 
 # Test runner output
 /test-results/

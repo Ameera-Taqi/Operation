@@ -79,6 +79,8 @@ requests. Decisions whose text is unavailable are listed at the end, not reconst
 | 2026-12-22 | M6.3 decisions D-M6.3-01 … D-M6.3-10 below. M6.3 delivered (holographic Live Network globe, infrastructure platform, cybersecurity incident encoding), awaiting the owner's visual approval; no asset files changed; M6.4 not started. | M6.3 implementation |
 | 2026-12-22 | **M6.3 functional and technical completion approved** at `f3b141a`; final visual approval pending. **M6.4A authorized** (cinematic scene composition and visual refinement: globe composition, connections, platform, Design 02 refinement, development-only orthographic/perspective comparison, smart labels, separate incident indicator, dashboard fixes, performance); M6.4B, M6.4C and M7 not started. | Owner approval / authorization |
 | 2026-12-22 | M6.4A decisions D-M6.4A-01 … D-M6.4A-09 below; D-M6.3-08 revised (Low tier keeps every pulse). M6.4A delivered, awaiting the owner's visual approval; no asset files changed. | M6.4A implementation |
+| 2026-12-23 | Repository pushed to `github.com/Ameera-Taqi/Operation` (`main` at `c58b9db`, tag `baseline/pre-angular`) on the owner's explicit instruction. | Owner instruction |
+| 2026-12-24 | Pre-redesign cleanup (owner authorization): generated outputs removed, Git objects packed, obsolete `.gitkeep` files and the dead `.omc-pending` style removed, `viz.pending` removed (closes the open item of D-M6.3-10), `.gitignore` extended; `@angular/forms` kept pending approval (uninstall would add unrelated packages). Checkpoint tag `checkpoint/pre-cleanup-2026-12-23`; report in `docs/migration/cleanup-2026-12/README.md`. Visual redesign awaits approval. | Cleanup |
 
 ## M1 technical decisions
 

@@ -1,0 +1,24 @@
+tsconfig.app.json: OK
+tsconfig.spec.json: OK
+e2e/tsconfig.json: OK
+ok   healthy      domain #35db65  scss #35db65
+ok   warning      domain #ffad32  scss #ffad32
+ok   critical     domain #ff414d  scss #ff414d
+ok   unavailable  domain #6d8096  scss #6d8096
+ok   chart.cyan         #27c5ff in _primitives.scss
+ok   chart.violet       #8b6cff in _primitives.scss
+ok   chart.textPrimary  #eef4fb in _primitives.scss
+ok   chart.textMuted    #8ea4ba in _primitives.scss
+ok   chart.border       #1c3a57 in _primitives.scss
+ok   applications_v01.glb       01d2d6914595  source =  M0 =
+ok   branches_v01.glb           858a00d90bd3  source =  M0 =
+ok   core_systems_v01.glb       4401d47ff856  source =  M0 =
+ok   corporate_network_v01.glb  b4526d69ae84  source =  M0 =
+ok   data_center_v01.glb        f8e075203c4e  source =  M0 =
+ok   databases_v01.glb          0bad4ab7d566  source =  M0 =
+ok   firewall_v01.glb           0b6884376716  source =  M0 =
+ok   ids_ips_v01.glb            0f59ed43a855  source =  M0 =
+ok   internet_v01.glb           6b6d8ac634d9  source =  M0 =
+ok   user_services_v01.glb      e02fb7a60379  source =  M0 =
+ok   vpn_v01.glb                94591cc35fb0  source =  M0 =
+11/11 models verified, 6.12 MB

@@ -1,0 +1,34 @@
+# Pre-redesign cleanup integrity verification — 2026-12-24 00:07:55 +0300
+## M0 baseline manifest (prototype/blender/ -> blender/, prototype/ -> legacy/; node_modules included)
+M0 manifest: 538/540 files match
+GLB: 28/28 match; .blend: 13/13 match; .blend1: 1/1 match
+differences: ["blender/DATA_CENTER_DELIVERABLES.md","blender/library/showcase/contact_sheet.html"]
+missing: []
+## git status legacy/ blender/ (expect empty)
+## tracked changes vs checkpoint/pre-cleanup-2026-12-23 in legacy/ blender/ (expect 0)
+       0
+## golden snapshots unchanged vs checkpoint/pre-cleanup-2026-12-23 (expect 0)
+       0
+## i18n golden (regenerated only by npm run i18n:extract for new supplementary keys)
+ 1 file changed, 1 deletion(-)
+## legacy translations source
+fdbf9241235b879f399caded2cd18bb57d4eec61fd39cab56e144ec04499f7b3  legacy/scripts/translations.js
+## vendored icons unchanged (cmp against legacy/vendor/uicons)
+same LICENSE
+same README.txt
+same css/regular/rounded.css
+same css/solid/rounded.css
+same css/uicons-regular-rounded-J3WOUERV.woff2
+same css/uicons-solid-rounded-IYSBBSWN.woff2
+## reference images
+4d9efa0f704f8f8c1e6433c598589afb036dee541f3c26caa51864bde5f144ed  docs/design-references/design-02.png
+b8aa251603a3cf51c9e077e909a935c516072a0d2c82923082343f3a162ec9b9  docs/design-references/design-03.png
+## library GLB copies (npm run assets:check)
+ok   vpn_v01.glb                94591cc35fb0  source =  M0 =
+11/11 models verified, 6.12 MB
+## docs/migration/m6.4a evidence unchanged vs checkpoint/pre-cleanup-2026-12-23 (expect 0)
+       0
+## archive checksum
+backups/omc-baseline-2026-12-19.tar.gz: OK
+## disk
+/dev/disk3s5   228Gi   186Gi    11Gi    95%    2.6M  111M    2%   /System/Volumes/Data

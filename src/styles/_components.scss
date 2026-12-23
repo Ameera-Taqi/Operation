@@ -343,21 +343,6 @@
   }
 }
 
-/* —— Reserved area for a later milestone (charts M5, 3D M6) —— */
-.omc-pending {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  border-radius: var(--omc-radius-sm);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 23px, rgb(64 150 210 / 0.06) 23px 24px),
-    rgb(2 7 15 / 0.3);
-  color: var(--omc-text-muted);
-  font-size: var(--omc-fs-caption);
-  text-align: center;
-  padding: var(--omc-space-4);
-}
-
 /* —— Chart host and chart tooltip (ChartDirective / chart-theme.ts) —— */
 .omc-chart {
   display: block;

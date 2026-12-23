@@ -1,0 +1,18 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size
+main.js             | main            |   1.01 MB | 
+chunk-TE7KAHLH.js   | -               | 917.98 kB | 
+styles.css          | styles          |  21.49 kB | 
+chunk-RQBZITXC.js   | -               |   1.59 kB | 
+
+                    | Initial total   |   1.95 MB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-KA24RCRN.js   | echarts-runtime |   1.43 MB | 
+chunk-XOHWJHBC.js   | scene-engine    |   1.31 MB | 
+
+Application bundle generation complete. [2.583 seconds] - 2026-12-23T21:05:32.070Z
+
+Output location: /Users/ameerataqi/Developer/Operation/dist/operations-monitoring-center
+

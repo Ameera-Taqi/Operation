@@ -355,7 +355,6 @@
   "viz.layer.traffic": "Traffic particles",
   "viz.layer.grid": "Floor grid",
   "viz.layer.platform": "Infrastructure platform",
-  "viz.pending": "Interactive 3D view available in a later phase",
   "viz.pendingControl": "Available with the 3D view in a later phase",
   "viz.iconCredit": "Uicons by Flaticon",
   "viz.legend.dependency": "Dependency",

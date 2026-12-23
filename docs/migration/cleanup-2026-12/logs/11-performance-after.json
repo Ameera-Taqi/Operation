@@ -1,0 +1,67 @@
+{
+  "loads": [
+    {
+      "domContentLoadedMs": 48,
+      "firstSceneFrameMs": 563,
+      "heapMB": 22.2,
+      "transferKB": 8888
+    },
+    {
+      "domContentLoadedMs": 30,
+      "firstSceneFrameMs": 510,
+      "heapMB": 22.2,
+      "transferKB": 8888
+    },
+    {
+      "domContentLoadedMs": 24,
+      "firstSceneFrameMs": 428,
+      "heapMB": 22.2,
+      "transferKB": 8888
+    }
+  ],
+  "runs": [
+    {
+      "mode": "infra",
+      "fps": 60,
+      "tier": "balanced",
+      "draws": 167,
+      "triangles": 241144,
+      "geometries": 158,
+      "textures": 20,
+      "programs": 40,
+      "canvases": 1
+    },
+    {
+      "mode": "topo",
+      "fps": 60,
+      "tier": "balanced",
+      "draws": 184,
+      "triangles": 318088,
+      "geometries": 175,
+      "textures": 20,
+      "programs": 61,
+      "canvases": 1
+    }
+  ],
+  "growth": {
+    "before": {
+      "tier": "balanced",
+      "draws": 184,
+      "triangles": 318088,
+      "geometries": 175,
+      "textures": 20,
+      "programs": 61,
+      "canvases": 1
+    },
+    "after": {
+      "tier": "balanced",
+      "draws": 184,
+      "triangles": 318088,
+      "geometries": 175,
+      "textures": 20,
+      "programs": 61,
+      "canvases": 1
+    },
+    "heapAfterSwitchesMB": 26.6
+  }
+}

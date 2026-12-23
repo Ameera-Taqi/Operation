@@ -62,8 +62,11 @@ Read in this order: this file → `PROJECT-CONTEXT.md` → `DECISIONS.md` → `R
 
 ## Git
 
-Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` → `e1adf4a`
-(unchanged).
+Branch `main`; remote `origin` = `github.com/Ameera-Taqi/Operation` over SSH
+(`git@github.com-ameera:Ameera-Taqi/Operation.git`, key alias in `~/.ssh/config`). Pushed once on
+the owner's instruction (2026-12-23, `c58b9db` and the baseline tag); push only when the owner asks.
+Tag `baseline/pre-angular` → `e1adf4a` (unchanged); local tag `checkpoint/pre-cleanup-2026-12-23`
+→ `c58b9db` (not pushed).
 
 | Commit | Content |
 |---|---|
@@ -86,10 +89,13 @@ Branch `main`, no remote; nothing has been pushed. Tag `baseline/pre-angular` �
 | `31d31b6` | M6.1 library GLB copies and `assets:check`, engine foundation, scene viewport, spike, tests, screenshots and evidence (`docs/migration/m6.1/`) |
 | `809140d` | M6.1 approval recorded; Design 02 Infrastructure scene (plinths, status indicators, links, particles, emphasis, panel-aware camera), tests, screenshots, close-ups, comparison and evidence (`docs/migration/m6.2/`) |
 | `f3b141a` | M6.2 approval recorded; Design 03 Live Network globe, infrastructure platform, cybersecurity incident encoding, network E2E suite, tests, screenshots, comparison and evidence (`docs/migration/m6.3/`) |
-| M6.4A commit | M6.3 approval recorded; screen-space globe layout, horseshoe platform, Design 02 refinement, smart labels, incident chips, dashboard fixes, dev perspective comparison, composition E2E suite, screenshots, comparisons, recording and evidence (`docs/migration/m6.4a/`) |
+| `c58b9db` | M6.3 approval recorded; screen-space globe layout, horseshoe platform, Design 02 refinement, smart labels, incident chips, dashboard fixes, dev perspective comparison, composition E2E suite, screenshots, comparisons, recording and evidence (`docs/migration/m6.4a/`) |
+| Cleanup commit | Pre-redesign cleanup: generated outputs removed, obsolete `.gitkeep`, dead `.omc-pending` style and `viz.pending` key removed, `.gitignore` extended, report and evidence (`docs/migration/cleanup-2026-12/`) |
 
 ## Before doing anything else
 
+0. The pre-redesign cleanup (`docs/migration/cleanup-2026-12/README.md`) awaits the owner's
+   approval; **do not begin the visual redesign before it.**
 1. M6.4A awaits the owner's visual approval (M6.3 and M6.2 final visual approval also pending);
    **do not begin M6.4B, M6.4C or M7 until the owner approves.** Remaining compromises in
    `docs/migration/m6.4a/README.md` §8. Asset changes proposed in `docs/migration/m6.2/README.md`
